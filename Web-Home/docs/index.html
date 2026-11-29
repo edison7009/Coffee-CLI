@@ -13,7 +13,7 @@
   <link rel="icon" type="image/x-icon" href="/icons/icon.ico">
   <link rel="preload" href="/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/style.css?v=0.8.4">
-  <link rel="stylesheet" href="/css/docs.css?v=1.0.3">
+  <link rel="stylesheet" href="/css/docs.css?v=1.0.4">
   <script>
     (function () {
       try {
@@ -523,6 +523,35 @@
             <div class="arch-node"><b>Web / Mobile</b><span>See and operate the same window from a phone or a browser</span></div>
             <figcaption>Every AI is the original tool, working in a tab you can see; Coffee CLI just links them into a team.</figcaption>
           </figure>
+
+          <h3>History: working on this since April 2026</h3>
+          <p>Coffee CLI has been building multi-agent collaboration since April 2026 and has tried several designs along the way. Every date below comes from our commit history.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Date</th><th>What we did</th></tr></thead>
+              <tbody>
+                <tr><td class="nw">2026-04-22</td><td>First multi-agent architecture design and our first multi-agent collaboration service (MCP)</td></tr>
+                <tr><td class="nw">2026-04-23</td><td>v1.0.0 ships "Multi-agent": four AIs on one screen handing work to each other, plus a "supervisor mode" where one AI checks another's result and sends it back up to 3 times</td></tr>
+                <tr><td class="nw">2026-04-24</td><td>"Sentinel mode": when an AI finishes it writes an agreed marker in its output, and Coffee CLI spots it and hands the result to the next AI; two- and three-agent teams</td></tr>
+                <tr><td class="nw">2026-04-25</td><td>Sentinel learns to hand work both ways between AIs, then becomes a hybrid of the collaboration service and Sentinel</td></tr>
+                <tr><td class="nw">2026-04-30</td><td>"Hyper-Agent": one AI acts as the boss and directs AIs in other tabs</td></tr>
+                <tr><td class="nw">2026-06-24</td><td>All of the above retired; only independent split views, with no coordination, remain</td></tr>
+                <tr><td class="nw">2026-10-27</td><td>Today's multi-agent collaboration ships</td></tr>
+                <tr><td class="nw">2026-11-01</td><td>Helpers get their own worktrees, course correction mid-task, automatic retries after passing failures, and recovery after a restart</td></tr>
+                <tr><td class="nw">2026-11-24</td><td>AIs on other computers can be helpers</td></tr>
+                <tr><td class="nw">2026-11-29</td><td>Helpers on other computers can use their own worktrees too; a helper you step into shows as "Taken over by you"</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Why we threw the old designs away</h3>
+          <ul>
+            <li><b>Guessing progress from the screen is unreliable.</b> The old designs read markers out of terminal output to guess whether an AI was done: a pause while it thought looked like "done", and a marker split across two chunks of output was missed.</li>
+            <li><b>Full automation meant skipping permission prompts.</b> For several AIs to hand work to each other unattended, every one of them had to run with approvals turned off, which hands them your computer.</li>
+            <li><b>It changed your global settings.</b> The old designs wrote their collaboration service into each tool's global configuration, which affected how you used those tools elsewhere.</li>
+            <li><b>Nothing kept the books.</b> AIs messaged each other directly, so nobody knew when a result was lost or a task was sent twice.</li>
+          </ul>
+          <p>Today's design does the opposite: whether work is done comes from each tool's own end-of-turn events (and waits for its background tasks to really finish), no permission prompt is ever bypassed, the collaboration service is given only to the current conversation, every task is recorded, and results come back on their own, with retries after failures and recovery after a restart. Of everything we have tried, it is the first that finishes on its own reliably without giving up your safety prompts.</p>
 
           <h3>Turn it on</h3>
           <ol class="steps">

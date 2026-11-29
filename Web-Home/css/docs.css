@@ -279,6 +279,7 @@ kbd {
 .docs-article th { background: var(--docs-soft); color: var(--text-highlight); font-weight: 600; white-space: nowrap; }
 .docs-article tr:last-child td { border-bottom: 0; }
 .docs-article td.c { text-align: center; }
+.docs-article td.nw { white-space: nowrap; }
 
 /* Screenshots */
 .shot { margin: 1.1rem 0 1.4rem; }

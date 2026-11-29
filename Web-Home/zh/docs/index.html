@@ -13,7 +13,7 @@
   <link rel="icon" type="image/x-icon" href="/icons/icon.ico">
   <link rel="preload" href="/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/style.css?v=0.8.4">
-  <link rel="stylesheet" href="/css/docs.css?v=1.0.3">
+  <link rel="stylesheet" href="/css/docs.css?v=1.0.4">
   <script>
     (function () {
       try {
@@ -523,6 +523,35 @@
             <div class="arch-node"><b>Web 端 / 移动端</b><span>在手机或浏览器里查看和操作同一个窗口</span></div>
             <figcaption>每个 AI 都是原装的工具，在你看得见的标签里干活；Coffee CLI 只负责把它们连成一队。</figcaption>
           </figure>
+
+          <h3>发展历程：从 2026 年 4 月做到现在</h3>
+          <p>Coffee CLI 从 2026 年 4 月起就在做多智能体协作，前后试过好几套方案。下面的日期都来自我们的代码提交记录。</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>日期</th><th>做了什么</th></tr></thead>
+              <tbody>
+                <tr><td class="nw">2026-04-22</td><td>写下第一份多智能体架构设计，做出第一个多智能体协作服务（MCP）</td></tr>
+                <tr><td class="nw">2026-04-23</td><td>v1.0.0 发布「多智能体」：四个 AI 同屏，互相派活；加入「监工模式」，一个 AI 检查另一个的结果，不合格最多打回 3 次</td></tr>
+                <tr><td class="nw">2026-04-24</td><td>「哨兵模式」：AI 做完后在输出里写一个约定标记，Coffee CLI 认出标记，自动把结果交给下一个 AI；同时支持二智能体、三智能体协作</td></tr>
+                <tr><td class="nw">2026-04-25</td><td>哨兵加入反向派活，AI 之间可以双向互派；随后改为协作服务与哨兵混合</td></tr>
+                <tr><td class="nw">2026-04-30</td><td>「Hyper-Agent」：让一个 AI 当总管，跨标签指挥其他标签里的 AI</td></tr>
+                <tr><td class="nw">2026-06-24</td><td>把以上方案全部下线，只保留不互相协调的独立分屏</td></tr>
+                <tr><td class="nw">2026-10-27</td><td>上线现在这套多智能体协作</td></tr>
+                <tr><td class="nw">2026-11-01</td><td>助手可以用独立工作树、中途纠偏、临时故障自动重试、重启后恢复</td></tr>
+                <tr><td class="nw">2026-11-24</td><td>其他电脑上的 AI 也能当助手</td></tr>
+                <tr><td class="nw">2026-11-29</td><td>其他电脑上的助手也能用独立工作树；你接手的助手显示为「已由你接管」</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>我们为什么推翻旧方案</h3>
+          <ul>
+            <li><b>靠读屏幕猜进度不可靠。</b>旧方案要从终端输出里认标记、猜 AI 是不是做完了：AI 思考时停顿一下会被误判为“做完了”，标记被输出切成两半就认不出来。</li>
+            <li><b>全自动就得跳过权限确认。</b>几个 AI 要无人值守地互相派活，只能都开“免确认”，等于把电脑交给它们。</li>
+            <li><b>改动了用户的全局配置。</b>旧方案要往各工具的全局设置里写协作服务，影响你在别处的正常使用。</li>
+            <li><b>没有统一记账。</b>AI 之间直接互发消息，结果丢了、活派重了，谁也不知道。</li>
+          </ul>
+          <p>现在这套反过来做：完成与否看各工具自己报告的结束事件（还会等后台任务真正做完），不绕过任何权限确认，协作服务只给当前对话用，每个任务都有记录，结果自动送回、失败会重试、重启能恢复。这是我们试过的方案里，第一套能稳定地自动跑完、又不需要放弃安全确认的。</p>
 
           <h3>开启</h3>
           <ol class="steps">
