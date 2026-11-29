@@ -13,7 +13,7 @@
   <link rel="icon" type="image/x-icon" href="/icons/icon.ico">
   <link rel="preload" href="/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/style.css?v=0.8.4">
-  <link rel="stylesheet" href="/css/docs.css?v=1.0.2">
+  <link rel="stylesheet" href="/css/docs.css?v=1.0.3">
   <script>
     (function () {
       try {
@@ -507,6 +507,23 @@
           <p class="lead">Make Claude Code the "lead": it decides which work to hand to other AIs, opens each helper as a child tab working in parallel, and finally checks and sums up the results for you.</p>
           <figure class="shot"><img data-shot="multi-agent" alt="The main window handing tasks to several helpers" width="960" height="540" loading="lazy" decoding="async"><figcaption>The sidebar lists each helper and its progress under the main conversation</figcaption></figure>
 
+          <h3>How it works</h3>
+          <p>Unlike other apps, Coffee CLI does not wrap every AI in one shell of its own: Claude Code, Codex, OpenCode and the rest run as the original tools, with their own settings, skills and sign-ins. Coffee CLI handles the teamwork between them, and all of it happens in the interface you can see.</p>
+          <figure class="arch" role="img" aria-label="Every AI is the original tool, working in a tab you can see; Coffee CLI just links them into a team.">
+            <div class="arch-node is-you"><b>You</b><span>Make requests; step in any time, or open any helper tab and take it over</span></div>
+            <div class="arch-flow">Delegate, review, summarize</div>
+            <div class="arch-node"><b>Main conversation (Claude Code)</b><span>Splits the work, picks the right AI, checks the results and reports back to you</span></div>
+            <div class="arch-flow">Tasks go down; results and questions come back to the main conversation automatically</div>
+            <div class="arch-node is-hub"><b>Coffee CLI team hub</b><span>Tracks every task · follows progress · passes questions along · retries passing failures · recovers after a restart</span></div>
+            <div class="arch-cols">
+              <div class="arch-group"><h5>This computer</h5><div class="arch-chips"><i>Codex</i><i>OpenCode</i><i>DeepSeek Harness</i><i>Pi</i><i>Claude Code</i></div><span class="arch-note">Every helper is a tab you can see; in a Git repository each can get its own worktree</span></div>
+              <div class="arch-group"><h5>Another computer (paired)</h5><div class="arch-chips"><i>Claude Code</i><i>Codex</i><i>OpenCode</i><i>…</i></div><span class="arch-note">Opens as a visible tab over there, with that computer's system, tools and sign-ins; results come back here</span><div class="arch-chips"><i>That computer grants: Restricted / Full</i></div></div>
+            </div>
+            <div class="arch-flow">Phone or browser</div>
+            <div class="arch-node"><b>Web / Mobile</b><span>See and operate the same window from a phone or a browser</span></div>
+            <figcaption>Every AI is the original tool, working in a tab you can see; Coffee CLI just links them into a team.</figcaption>
+          </figure>
+
           <h3>Turn it on</h3>
           <ol class="steps">
             <li>Open <span class="ui">Agent configuration</span> → <span class="ui">Multi-agent orchestration</span>.</li>
@@ -533,8 +550,19 @@
             <li>When a helper shows a permission prompt, switch to its tab to handle it.</li>
             <li>Right-click a helper: <span class="ui">Open conversation</span>, <span class="ui">Make independent</span>, <span class="ui">Delete</span>. Deleting a helper that's still running asks you to confirm first.</li>
             <li>When you close a main conversation whose helpers are still running, choose <span class="ui">Keep child sessions</span> or <span class="ui">End group</span>.</li>
+            <li>To take a helper over yourself, just switch to its tab and type. Its status changes to <span class="ui">Taken over by you</span>, and the main conversation stops sending it work.</li>
           </ul>
           <div class="tip"><b>No stepping on each other's toes:</b> in a Git repository, the main window can have each helper work in its own worktree (its own branch), then merge everything together at the end.</div>
+
+          <h3>Use another computer as a helper</h3>
+          <ol class="steps">
+            <li>On that computer, pair it in Coffee CLI under <span class="ui">Settings</span> → <span class="ui">Devices</span>.</li>
+            <li>Back on this computer, open <span class="ui">Agent configuration</span> → <span class="ui">Remote team</span>, click <span class="ui">Control another device…</span> to open its window, and turn on the Agent apps allowed to operate other computers.</li>
+            <li>In a conversation, click <span class="ui">Team</span> under the input box and pick an Agent app (here or on another computer), or let the AI choose. Ask as usual; results come back to the conversation.</li>
+          </ol>
+          <ul>
+            <li>That computer decides what it allows under <span class="ui">Work sent from other computers</span>: <span class="ui">Restricted</span> reaches only the work it was sent; <span class="ui">Full</span> reaches every team task on that computer. Use Full only for computers you fully trust.</li>
+          </ul>
         </section>
 
         <section id="automation">

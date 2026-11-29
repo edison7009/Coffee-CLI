@@ -13,7 +13,7 @@
   <link rel="icon" type="image/x-icon" href="/icons/icon.ico">
   <link rel="preload" href="/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/style.css?v=0.8.4">
-  <link rel="stylesheet" href="/css/docs.css?v=1.0.2">
+  <link rel="stylesheet" href="/css/docs.css?v=1.0.3">
   <script>
     (function () {
       try {
@@ -507,6 +507,23 @@
           <p class="lead">讓 Claude Code 當「主管」：它自己判斷哪些工作交給其他 AI，每個助手開成一個子分頁同時工作，最後由它檢查、彙整結果給你。</p>
           <figure class="shot"><img data-shot="multi-agent" alt="主視窗把任務分給多個助手" width="960" height="540" loading="lazy" decoding="async"><figcaption>側欄裡主對話下方列出各個助手和它們的進度</figcaption></figure>
 
+          <h3>運作原理</h3>
+          <p>和其他工具不同，Coffee CLI 不把各家 AI 包成同一個外殼：Claude Code、Codex、OpenCode 等都以原裝形態執行，各自的設定、技能和登入都保留。Coffee CLI 負責的是它們之間的協作，而且一切都發生在你看得見的介面裡。</p>
+          <figure class="arch" role="img" aria-label="每個 AI 都是原裝的工具，在你看得見的分頁裡工作；Coffee CLI 只負責把它們連成一隊。">
+            <div class="arch-node is-you"><b>你</b><span>提需求；隨時插話，或點開任一助手分頁直接接管</span></div>
+            <div class="arch-flow">派工、驗收、彙整</div>
+            <div class="arch-node"><b>主對話（Claude Code）</b><span>拆任務，選合適的 AI，檢查結果後向你匯報</span></div>
+            <div class="arch-flow">派工下去；結果和提問自動送回主對話</div>
+            <div class="arch-node is-hub"><b>Coffee CLI 協作中樞</b><span>記錄每個任務 · 追蹤進度 · 轉交提問 · 臨時故障自動重試 · 重啟後恢復</span></div>
+            <div class="arch-cols">
+              <div class="arch-group"><h5>這台電腦</h5><div class="arch-chips"><i>Codex</i><i>OpenCode</i><i>DeepSeek Harness</i><i>Pi</i><i>Claude Code</i></div><span class="arch-note">每個助手都是看得見的分頁；在 Git 儲存庫裡可各用一個獨立工作樹</span></div>
+              <div class="arch-group"><h5>另一台電腦（已配對）</h5><div class="arch-chips"><i>Claude Code</i><i>Codex</i><i>OpenCode</i><i>…</i></div><span class="arch-note">在那台電腦上開成看得見的分頁，用它的系統、工具和登入帳號；結果傳回這裡</span><div class="arch-chips"><i>那台電腦授權：受限 / 完全</i></div></div>
+            </div>
+            <div class="arch-flow">手機或瀏覽器</div>
+            <div class="arch-node"><b>Web 端 / 行動端</b><span>在手機或瀏覽器裡查看和操作同一個視窗</span></div>
+            <figcaption>每個 AI 都是原裝的工具，在你看得見的分頁裡工作；Coffee CLI 只負責把它們連成一隊。</figcaption>
+          </figure>
+
           <h3>開啟</h3>
           <ol class="steps">
             <li>開啟 <span class="ui">應用配置</span> → <span class="ui">多智慧體編排</span>。</li>
@@ -533,8 +550,19 @@
             <li>助手跳出權限確認時，需要切到它的分頁裡處理。</li>
             <li>在助手上按右鍵：<span class="ui">開啟原會話</span>、<span class="ui">轉為獨立會話</span>、<span class="ui">刪除</span>。刪除還在執行的助手會先請你確認。</li>
             <li>關閉還有助手在執行的主對話時，可以選 <span class="ui">保留子會話</span> 或 <span class="ui">結束整組</span>。</li>
+            <li>想自己接手某個助手時，直接切到它的分頁輸入即可。它的狀態會變成 <span class="ui">已由你接管</span>，主對話也不會再派工給它。</li>
           </ul>
           <div class="tip"><b>變更不打架：</b>在 Git 儲存庫裡，主視窗可以讓每個助手在獨立的工作樹（單獨的分支）上工作，最後由主視窗統一合併。</div>
+
+          <h3>用其他電腦當助手</h3>
+          <ol class="steps">
+            <li>在那台電腦的 Coffee CLI 開啟 <span class="ui">設定</span> → <span class="ui">裝置連線</span> 配對。</li>
+            <li>回到這台電腦，在 <span class="ui">應用配置</span> → <span class="ui">遠端協作</span> 點 <span class="ui">操控其他裝置…</span> 開啟它的視窗，並開啟允許操作遠端電腦的 Agent 應用。</li>
+            <li>對話時點輸入框下的 <span class="ui">協作</span>，選一個 Agent 應用（本機或某台電腦），或交給 AI 自動挑。照常提需求，結果會自動回到對話。</li>
+          </ol>
+          <ul>
+            <li>那台電腦在 <span class="ui">其他電腦派來的任務</span> 裡決定授權：<span class="ui">受限</span> 只能操作它自己派來的任務；<span class="ui">完全</span> 可以操作那台電腦上所有協作任務，只對你完全信任的電腦開啟。</li>
+          </ul>
         </section>
 
         <section id="automation">

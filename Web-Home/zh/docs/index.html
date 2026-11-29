@@ -13,7 +13,7 @@
   <link rel="icon" type="image/x-icon" href="/icons/icon.ico">
   <link rel="preload" href="/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/style.css?v=0.8.4">
-  <link rel="stylesheet" href="/css/docs.css?v=1.0.2">
+  <link rel="stylesheet" href="/css/docs.css?v=1.0.3">
   <script>
     (function () {
       try {
@@ -507,6 +507,23 @@
           <p class="lead">让 Claude Code 当「主管」：它自己判断哪些活交给其他 AI，每个助手开成一个子标签同时干活，最后由它检查、汇总结果给你。</p>
           <figure class="shot"><img data-shot="multi-agent" alt="主窗口把任务分给多个助手" width="960" height="540" loading="lazy" decoding="async"><figcaption>侧栏里主对话下方列出各个助手和它们的进度</figcaption></figure>
 
+          <h3>工作原理</h3>
+          <p>和别的工具不同，Coffee CLI 不把各家 AI 包成同一个外壳：Claude Code、Codex、OpenCode 等都以原装形态运行，各自的设置、技能和登录都保留。Coffee CLI 负责的是它们之间的协作，而且一切都发生在你看得见的界面里。</p>
+          <figure class="arch" role="img" aria-label="每个 AI 都是原装的工具，在你看得见的标签里干活；Coffee CLI 只负责把它们连成一队。">
+            <div class="arch-node is-you"><b>你</b><span>提需求；随时插话，或点开任意助手标签直接接管</span></div>
+            <div class="arch-flow">派活、验收、汇总</div>
+            <div class="arch-node"><b>主对话（Claude Code）</b><span>拆任务，选合适的 AI，检查结果后向你汇报</span></div>
+            <div class="arch-flow">派活下去；结果和提问自动送回主对话</div>
+            <div class="arch-node is-hub"><b>Coffee CLI 协作中枢</b><span>记录每个任务 · 跟进进度 · 转交提问 · 临时故障自动重试 · 重启后恢复</span></div>
+            <div class="arch-cols">
+              <div class="arch-group"><h5>这台电脑</h5><div class="arch-chips"><i>Codex</i><i>OpenCode</i><i>DeepSeek Harness</i><i>Pi</i><i>Claude Code</i></div><span class="arch-note">每个助手都是看得见的标签；在 Git 仓库里可各用一个独立工作树</span></div>
+              <div class="arch-group"><h5>另一台电脑（已配对）</h5><div class="arch-chips"><i>Claude Code</i><i>Codex</i><i>OpenCode</i><i>…</i></div><span class="arch-note">在那台电脑上开成看得见的标签，用它的系统、工具和登录账号；结果传回这里</span><div class="arch-chips"><i>那台电脑授权：受限 / 完全</i></div></div>
+            </div>
+            <div class="arch-flow">手机或浏览器</div>
+            <div class="arch-node"><b>Web 端 / 移动端</b><span>在手机或浏览器里查看和操作同一个窗口</span></div>
+            <figcaption>每个 AI 都是原装的工具，在你看得见的标签里干活；Coffee CLI 只负责把它们连成一队。</figcaption>
+          </figure>
+
           <h3>开启</h3>
           <ol class="steps">
             <li>打开 <span class="ui">应用配置</span> → <span class="ui">多智能体编排</span>。</li>
@@ -533,8 +550,19 @@
             <li>助手弹出权限确认时，需要切到它的标签里处理。</li>
             <li>右键助手：<span class="ui">打开原会话</span>、<span class="ui">转为独立会话</span>、<span class="ui">删除</span>。删除还在运行的助手会先请你确认。</li>
             <li>关闭还有助手在运行的主对话时，可以选 <span class="ui">保留子会话</span> 或 <span class="ui">结束整组</span>。</li>
+            <li>想自己接手某个助手时，直接切到它的标签输入即可。它的状态会变成 <span class="ui">已由你接管</span>，主对话也不会再给它派活。</li>
           </ul>
           <div class="tip"><b>改动不打架：</b>在 Git 仓库里，主窗口可以让每个助手在独立的工作树（单独的分支）上干活，最后由主窗口统一合并。</div>
+
+          <h3>用其他电脑当助手</h3>
+          <ol class="steps">
+            <li>在那台电脑的 Coffee CLI 打开 <span class="ui">设置</span> → <span class="ui">设备连接</span> 配对。</li>
+            <li>回到这台电脑，在 <span class="ui">应用配置</span> → <span class="ui">远程协作</span> 点 <span class="ui">操控其他设备…</span> 打开它的窗口，并打开允许操作远程电脑的 Agent 应用。</li>
+            <li>对话时点输入框下的 <span class="ui">协作</span>，选一个 Agent 应用（本机或某台电脑），或交给 AI 自动挑。照常提需求，结果会自动回到对话。</li>
+          </ol>
+          <ul>
+            <li>那台电脑在 <span class="ui">其他电脑派来的任务</span> 里决定授权：<span class="ui">受限</span> 只能操作它自己派来的任务；<span class="ui">完全</span> 可以操作那台电脑上所有协作任务，只对你完全信任的电脑开启。</li>
+          </ul>
         </section>
 
         <section id="automation">

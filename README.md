@@ -28,6 +28,14 @@
 </p>
 
 <p align="center">
+  <strong>Docs:</strong>
+  <a href="https://coffeecli.com/docs/">English</a> ·
+  <a href="https://coffeecli.com/zh/docs/">简体中文</a> ·
+  <a href="https://coffeecli.com/zh-hant/docs/">繁體中文</a><br/>
+  How to use every feature lives on the website. / 功能与用法以官网文档为准。
+</p>
+
+<p align="center">
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-blue" />
   <img src="https://img.shields.io/badge/languages-10-orange" />
   <img src="https://img.shields.io/badge/built%20with-Tauri%20%2B%20Rust-brown" />
@@ -125,32 +133,14 @@ The Coffee CLI app ships with a fully localized UI in 11 languages — menus, di
 | **Built-In File Explorer** | Browse your workspace, copy paths, drag references directly into your prompt |
 | **Task Board** | Organize what you've asked the agent to do across To-Do / In Progress / Done |
 | **Agent Installer** | One-click install of Claude Code, Codex, and more — no terminal required |
+| **Multi-Agent Team & Remote Computers** | One conversation leads Claude Code, Codex, OpenCode and more — on this computer or a paired one — each in a tab you can see and take over. [How it works](https://coffeecli.com/docs/#orchestration) |
 | **Remote Terminal** | SSH into remote machines and run agents on servers without leaving the app |
 | **External Launch** | Open the app straight into a fresh agent tab at a chosen folder from scripts, launchers, and file-manager context menus |
 | **Hook Compatibility** | Hook-free status detection; existing user and third-party status hooks and hook plugins are preserved |
 
 **11 languages supported out of the box:** English · 简体中文 · 繁體中文 · Deutsch · Español · Français · 日本語 · 한국어 · Português · Русский · Tiếng Việt
 
-**Hook policy:** Startup and tool scans do not install, migrate, or remove status hooks or hook plugins. Existing user hooks, third-party integrations, and hooks left by older Coffee CLI versions remain untouched.
-
-### External Launch (CLI)
-
-`coffee-cli launch --tool <id> [--cwd <dir>]` skips the launchpad and drops
-you straight into a new agent tab — for launcher apps, context menus,
-Raycast/Alfred actions, and shell aliases. `--tool` is any registered tool
-id (`claude`, `codex`, `kimicode`, `hermes`, …); omit `--cwd` to reuse the
-tool's last folder. Already running? The request is forwarded to the
-running instance and opens a new tab — existing sessions are never
-restarted or hijacked.
-
-```bash
-# macOS — call the binary directly (LaunchServices drops --args when the app is already running)
-"/Applications/Coffee CLI.app/Contents/MacOS/coffee-cli" launch --tool kimicode --cwd /work/project
-# Windows — pair with an Explorer right-click entry that passes the folder as %V
-coffee-cli.exe launch --tool claude --cwd "C:\work\project"
-# Linux
-coffee-cli launch --tool codex --cwd ~/work/project
-```
+For every feature, step by step, see the [Coffee CLI docs](https://coffeecli.com/docs/).
 
 ---
 
@@ -213,24 +203,11 @@ Coffee CLI 同时消除两道门槛：**不需要终端经验，不需要懂英�
 
 ### 核心功能
 
-**桌面式对话** · **多 Tab 会话** · **Gambit 快捷命令** · **会话历史** · **内置文件浏览器** · **任务板** · **Agent 安装器** · **远程终端** · **外部唤起** · **Hook 配置保留**
+**桌面式对话** · **多 Tab 会话** · **Gambit 快捷命令** · **会话历史** · **内置文件浏览器** · **任务板** · **Agent 安装器** · **多智能体协作与远程多端**（[工作原理](https://coffeecli.com/zh/docs/#orchestration)） · **远程终端** · **外部唤起** · **Hook 配置保留**
 
 原生支持 11 种语言，开箱即用。
 
-**Hook 兼容策略：** Coffee CLI 的状态识别不依赖 Hook。启动与工具扫描时不会安装、迁移或清理状态 Hook 及相关插件；用户已有配置、第三方工具写入的 Hook，以及旧版 Coffee CLI 留下的 Hook 均保持原样。
-
-### 外部唤起（命令行）
-
-`coffee-cli launch --tool <id> [--cwd <dir>]` 跳过启动台，直接新开一个指定 Agent、指定目录的标签页——适合启动器、资源管理器右键菜单、Raycast/Alfred、脚本别名。`--tool` 取注册表中的 id（`claude`、`codex`、`kimicode`、`hermes`……）；省略 `--cwd` 时沿用该工具上次使用的目录。应用已在运行时，请求会转发给运行中的实例新开标签页，不影响已有会话。
-
-```bash
-# macOS —— 建议直接调用二进制（应用已运行时，open -a 的 --args 会被系统丢弃）
-"/Applications/Coffee CLI.app/Contents/MacOS/coffee-cli" launch --tool kimicode --cwd /work/project
-# Windows —— 配合资源管理器右键菜单，用 %V 传入当前文件夹
-coffee-cli.exe launch --tool claude --cwd "C:\work\project"
-# Linux
-coffee-cli launch --tool codex --cwd ~/work/project
-```
+每个功能的详细用法，请看 [Coffee CLI 使用文档](https://coffeecli.com/zh/docs/)。
 
 ### 安装
 
@@ -260,13 +237,17 @@ Coffee CLI 同時消除兩道門檻：**不需要終端經驗，不需要懂英�
 
 Claude Code 與 Codex CLI 支援 `Desktop / Terminal` 兩種啟動方式。既有的使用者、第三方與舊版 Coffee CLI 狀態 Hook 及相關外掛會原樣保留，不會安裝、遷移或清理。
 
-**核心功能：** 即時終端翻譯 · 多 Tab 會話 · 會話歷史 · 內建檔案瀏覽器 · 任務板 · Agent 安裝器 · 遠端終端
+**核心功能：** 即時終端翻譯 · 多 Tab 會話 · 會話歷史 · 內建檔案瀏覽器 · 任務板 · Agent 安裝器 · 遠端終端 · 多智能體協作與遠端多端（[運作原理](https://coffeecli.com/zh-hant/docs/#orchestration)）
+
+每個功能的詳細用法，請看 [Coffee CLI 使用文件](https://coffeecli.com/zh-hant/docs/)。
 
 原生支援 11 種語言，開箱即用。
 
 ---
 
 ## Deutsch
+
+[Anleitung (Englisch)](https://coffeecli.com/docs/)
 
 ### Was ist Coffee CLI?
 
@@ -286,6 +267,8 @@ Claude Code und Codex CLI unterstützen die Startmodi `Desktop / Terminal`. Best
 
 ## Español
 
+[Guía (en inglés)](https://coffeecli.com/docs/)
+
 ### ¿Qué es Coffee CLI?
 
 Coffee CLI es una **aplicación de escritorio nativa** diseñada para agentes de IA en CLI — Claude Code, OpenAI Codex y más. Envuelve tu terminal en una interfaz gráfica completa y hace algo que ninguna otra herramienta hace: **traduce toda la interfaz del agente CLI a tu idioma nativo, en tiempo real**.
@@ -303,6 +286,8 @@ Claude Code y Codex CLI admiten los modos `Desktop / Terminal`. Se conservan los
 ---
 
 ## Français
+
+[Guide (en anglais)](https://coffeecli.com/docs/)
 
 ### Qu'est-ce que Coffee CLI ?
 
@@ -322,6 +307,8 @@ Claude Code et Codex CLI proposent les modes `Desktop / Terminal`. Les hooks de 
 
 ## 日本語
 
+[使い方ガイド（英語）](https://coffeecli.com/docs/)
+
 ### Coffee CLI とは？
 
 Coffee CLI は、AI CLI エージェント（Claude Code、OpenAI Codex など）向けに作られた**ネイティブデスクトップコンパニオンアプリ**です。ターミナルを完全な GUI でラップし、他のどのツールも実現していない機能を提供します：**CLI エージェントのインターフェース全体をリアルタイムであなたの母国語に翻訳する**機能です。
@@ -339,6 +326,8 @@ Claude Code と Codex CLI は `Desktop / Terminal` の両モードに対応し�
 ---
 
 ## 한국어
+
+[사용 가이드(영어)](https://coffeecli.com/docs/)
 
 ### Coffee CLI란?
 
@@ -358,6 +347,8 @@ Claude Code와 Codex CLI는 `Desktop / Terminal` 실행 모드를 지원합니�
 
 ## Português
 
+[Guia (em inglês)](https://coffeecli.com/docs/)
+
 ### O que é o Coffee CLI?
 
 Coffee CLI é um **aplicativo de desktop nativo** projetado para agentes de IA em CLI — Claude Code, OpenAI Codex e outros. Ele envolve seu terminal em uma interface gráfica completa e faz algo que nenhuma outra ferramenta faz: **traduz toda a interface do agente CLI para seu idioma nativo, em tempo real**.
@@ -375,6 +366,8 @@ Claude Code e Codex CLI oferecem os modos `Desktop / Terminal`. Os hooks de esta
 ---
 
 ## Русский
+
+[Руководство (на английском)](https://coffeecli.com/docs/)
 
 ### Что такое Coffee CLI?
 

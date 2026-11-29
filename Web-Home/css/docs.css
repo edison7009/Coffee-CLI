@@ -415,3 +415,21 @@ kbd {
 /* style.css makes every <code> nowrap (for the homepage command box); inline
    code in prose must wrap on phones. */
 .docs-article p code, .docs-article li code, .docs-article td code { white-space: normal; overflow-wrap: anywhere; }
+
+/* Architecture diagram (multi-agent and remote) */
+.arch { margin: 1.2rem 0 1.6rem; display: grid; gap: 0.5rem; justify-items: stretch; text-align: center; }
+.arch-node { border: 1px solid var(--docs-line); background: var(--docs-soft); border-radius: 10px; padding: 0.65rem 0.9rem; line-height: 1.5; font-size: 0.92rem; }
+.arch-node b { display: block; color: var(--text-highlight); font-size: 0.98rem; }
+.arch-node span { color: var(--text-secondary); font-size: 0.84rem; }
+.arch-node.is-you { justify-self: center; min-width: 50%; }
+.arch-node.is-hub { border-color: var(--brand-color); background: var(--docs-ui-bg); }
+.arch-flow { color: var(--text-secondary); font-size: 0.82rem; line-height: 1.5; }
+.arch-flow::before { content: "↓ "; color: var(--brand-color); font-weight: 700; }
+.arch-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+.arch-group { border: 1px dashed var(--docs-line); border-radius: 12px; padding: 0.6rem; display: grid; gap: 0.45rem; align-content: start; }
+.arch-group h5 { margin: 0; font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); letter-spacing: 0.02em; }
+.arch-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; justify-content: center; }
+.arch-chips i { font-style: normal; font-size: 0.82rem; border: 1px solid var(--docs-line); border-radius: 999px; padding: 0.15rem 0.6rem; background: var(--bg-color); }
+.arch-note { color: var(--text-secondary); font-size: 0.8rem; line-height: 1.5; }
+.arch figcaption { color: var(--text-secondary); font-size: 0.82rem; margin-top: 0.3rem; }
+@media (max-width: 640px) { .arch-cols { grid-template-columns: 1fr; } .arch-node.is-you { min-width: 0; justify-self: stretch; } }
