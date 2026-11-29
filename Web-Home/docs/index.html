@@ -68,7 +68,6 @@
       <a href="#automation">Automations</a>
       <a href="#stats">Usage statistics</a>
       <a href="#settings">Settings</a>
-      <a href="#agent">Coffee Agent</a>
       <h4>Reference</h4>
       <a href="#hotkeys">Keyboard shortcuts</a>
       <a href="#update">Update and uninstall</a>
@@ -290,7 +289,6 @@
 
           <h3>Bottom buttons</h3>
           <ul>
-            <li><strong>Coffee Agent</strong> and its messaging channel status (for example "WeChat · Disconnected"). See <a href="#agent">Coffee Agent</a>.</li>
             <li><strong>Download icon</strong>: appears only when a new version of Coffee CLI is available. See <a href="#update">Update and uninstall</a>.</li>
             <li><strong>Gear</strong>: opens <a href="#settings">Settings</a>.</li>
           </ul>
@@ -536,8 +534,10 @@
                 <tr><td class="nw">2026-04-25</td><td>Sentinel learns to hand work both ways between AIs, then becomes a hybrid of the collaboration service and Sentinel</td></tr>
                 <tr><td class="nw">2026-04-30</td><td>"Hyper-Agent": one AI acts as the boss and directs AIs in other tabs</td></tr>
                 <tr><td class="nw">2026-06-24</td><td>All of the above retired; only independent split views, with no coordination, remain</td></tr>
+                <tr><td class="nw">2026-10-11</td><td>"Coffee Agent": a separate AI assistant that could read and type into terminals and assign tasks, chatting with you over WeChat or Telegram; its "Sentinel mode" pushed each turn's result to your phone</td></tr>
                 <tr><td class="nw">2026-10-27</td><td>Today's multi-agent collaboration ships</td></tr>
                 <tr><td class="nw">2026-11-01</td><td>Helpers get their own worktrees, course correction mid-task, automatic retries after passing failures, and recovery after a restart</td></tr>
+                <tr><td class="nw">2026-11-12</td><td>Coffee Agent retired: on a phone you now open the same Coffee CLI window (Web access), with no separate model or chat channel to set up</td></tr>
                 <tr><td class="nw">2026-11-24</td><td>AIs on other computers can be helpers</td></tr>
                 <tr><td class="nw">2026-11-29</td><td>Helpers on other computers can use their own worktrees too; a helper you step into shows as "Taken over by you"</td></tr>
               </tbody>
@@ -670,23 +670,11 @@
           <p>Found a problem or have an idea? Send it to GitHub from here.</p>
         </section>
 
-        <section id="agent">
-          <h2><span class="no">18</span>Coffee Agent</h2>
-          <p class="lead">Chat with Coffee Agent over WeChat or Telegram: it can read your terminals and assign tasks, so you can keep running your computer's work from your phone.</p>
-          <ol class="steps">
-            <li>Open <span class="ui">Settings</span> → Coffee Agent and read the "Instructions and examples" at the top first.</li>
-            <li>In <span class="ui">Coffee Agent model configuration</span>, choose the service type (OpenAI compatible / Anthropic compatible) and fill in the service URL, model ID and API key.</li>
-            <li>Connect under <span class="ui">Messaging channels</span>: for WeChat, scan the QR code; for Telegram, paste the token BotFather gave you, then send the pairing code within 10 minutes.</li>
-            <li>Once connected, the bottom of the sidebar shows "WeChat connected". Just message it from your phone.</li>
-          </ol>
-          <p><span class="ui">Agent work modes</span> has a few switches. With <span class="ui">Sentinel mode</span> on, whenever Claude Code, Codex or a similar tool finishes a turn, Coffee Agent sends you the result on WeChat or Telegram without you having to ask. Coffee CLI needs to stay running.</p>
-        </section>
-
         <hr>
 
         <!-- ============================================================ Reference -->
         <section id="hotkeys">
-          <h2><span class="no">19</span>Keyboard shortcuts</h2>
+          <h2><span class="no">18</span>Keyboard shortcuts</h2>
           <p class="lead">On macOS, <kbd>Alt</kbd> is the <kbd>Option</kbd> key.</p>
           <div class="table-wrap"><table>
             <tr><th>Shortcut</th><th>What it does</th><th>Where it works</th></tr>
@@ -708,7 +696,7 @@
         </section>
 
         <section id="update">
-          <h2><span class="no">20</span>Update and uninstall</h2>
+          <h2><span class="no">19</span>Update and uninstall</h2>
           <h3>Update Coffee CLI</h3>
           <p>When a new version is out, a download icon appears next to the gear at the bottom of the sidebar. Click it and the app picks a fast download source, saves the installer to your Downloads folder and verifies it, then:</p>
           <ul>
@@ -728,7 +716,7 @@
         </section>
 
         <section id="faq">
-          <h2><span class="no">21</span>FAQ</h2>
+          <h2><span class="no">20</span>FAQ</h2>
 
           <h3>A tool on the launchpad is gray?</h3>
           <p>That means the tool wasn't found. First make sure you installed it following the tool's website, then switch back to the Coffee CLI window so it checks again. Still gray after installing? See <span class="ui">Can't detect?</span> at the bottom of the launchpad.</p>

@@ -68,7 +68,6 @@
       <a href="#automation">自動化</a>
       <a href="#stats">使用統計</a>
       <a href="#settings">設定</a>
-      <a href="#agent">Coffee Agent</a>
       <h4>參考</h4>
       <a href="#hotkeys">快速鍵</a>
       <a href="#update">更新與解除安裝</a>
@@ -290,7 +289,6 @@
 
           <h3>底部按鈕</h3>
           <ul>
-            <li><strong>Coffee Agent</strong> 和訊息渠道狀態（例如「微信 · 未連線」），見 <a href="#agent">Coffee Agent</a>。</li>
             <li><strong>下載圖示</strong>：Coffee CLI 有新版本時才出現，見 <a href="#update">更新與解除安裝</a>。</li>
             <li><strong>齒輪</strong>：開啟 <a href="#settings">設定</a>。</li>
           </ul>
@@ -536,8 +534,10 @@
                 <tr><td class="nw">2026-04-25</td><td>哨兵加入反向派工，AI 之間可以雙向互派；隨後改為協作服務與哨兵混合</td></tr>
                 <tr><td class="nw">2026-04-30</td><td>「Hyper-Agent」：讓一個 AI 當總管，跨分頁指揮其他分頁裡的 AI</td></tr>
                 <tr><td class="nw">2026-06-24</td><td>把以上方案全部下線，只保留不互相協調的獨立分屏</td></tr>
+                <tr><td class="nw">2026-10-11</td><td>「Coffee Agent」：一個獨立的 AI 助手，能讀寫終端機、安排任務；透過微信或 Telegram 和你對話，它的「哨兵模式」會在每輪工作結束時把結果推到你手機上</td></tr>
                 <tr><td class="nw">2026-10-27</td><td>上線現在這套多智能體協作</td></tr>
                 <tr><td class="nw">2026-11-01</td><td>助手可以用獨立工作樹、中途糾偏、臨時故障自動重試、重啟後恢復</td></tr>
+                <tr><td class="nw">2026-11-12</td><td>下線 Coffee Agent：手機端改為直接開啟同一個 Coffee CLI 視窗（Web 端），不再需要另外設定模型和聊天渠道</td></tr>
                 <tr><td class="nw">2026-11-24</td><td>其他電腦上的 AI 也能當助手</td></tr>
                 <tr><td class="nw">2026-11-29</td><td>其他電腦上的助手也能用獨立工作樹；你接手的助手顯示為「已由你接管」</td></tr>
               </tbody>
@@ -670,23 +670,11 @@
           <p>遇到問題或有想法，從這裡提交到 GitHub。簡體中文介面還提供中國大陸可存取的 GitCode 入口。</p>
         </section>
 
-        <section id="agent">
-          <h2><span class="no">18</span>Coffee Agent</h2>
-          <p class="lead">透過微信或 Telegram 與 Coffee Agent 對話：讀取終端機、安排任務，在手機上繼續接手電腦上的工作。</p>
-          <ol class="steps">
-            <li>開啟 <span class="ui">設定</span> → Coffee Agent，先讀一遍頂部的「使用說明」。</li>
-            <li>在 <span class="ui">Coffee Agent 模型設定</span> 裡選服務類型（OpenAI 相容 / Anthropic 相容），填入服務位址、模型 ID、API 金鑰。</li>
-            <li>在 <span class="ui">訊息渠道</span> 裡連線：微信掃描 QR Code；Telegram 貼上 BotFather 給的 Token，再在 10 分鐘內傳送配對碼。</li>
-            <li>連線成功後，左側欄底部會顯示「微信已連線」，在手機上傳訊息給它即可。</li>
-          </ol>
-          <p><span class="ui">工作方式</span> 裡有幾個開關，其中 <span class="ui">哨兵模式</span> 開啟後，Claude Code、Codex 等工具每輪工作結束時，Coffee Agent 會主動把結果傳到你的微信或 Telegram，不用你先問。需要保持 Coffee CLI 執行中。</p>
-        </section>
-
         <hr>
 
         <!-- ============================================================ 參考 -->
         <section id="hotkeys">
-          <h2><span class="no">19</span>快速鍵</h2>
+          <h2><span class="no">18</span>快速鍵</h2>
           <p class="lead">macOS 上的 <kbd>Alt</kbd> 就是 <kbd>Option</kbd> 鍵。</p>
           <div class="table-wrap"><table>
             <tr><th>快速鍵</th><th>作用</th><th>在哪裡有效</th></tr>
@@ -708,7 +696,7 @@
         </section>
 
         <section id="update">
-          <h2><span class="no">20</span>更新與解除安裝</h2>
+          <h2><span class="no">19</span>更新與解除安裝</h2>
           <h3>更新 Coffee CLI</h3>
           <p>有新版本時，左側欄底部齒輪旁會出現一個下載圖示。點它後會自動挑一個速度快的下載來源，下載到「下載」資料夾並驗證，然後：</p>
           <ul>
@@ -728,7 +716,7 @@
         </section>
 
         <section id="faq">
-          <h2><span class="no">21</span>常見問題</h2>
+          <h2><span class="no">20</span>常見問題</h2>
 
           <h3>啟動台上的工具是灰色的？</h3>
           <p>表示沒找到這個工具。先確認已經依照工具官網的說明裝好，再切回 Coffee CLI 視窗讓它重新偵測。裝了還是灰的，看啟動台底部的 <span class="ui">識別不到?</span>。</p>
