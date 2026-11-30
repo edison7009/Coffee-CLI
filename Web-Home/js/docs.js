@@ -1,6 +1,6 @@
 /**
  * docs.js — docs page behaviour: theme toggle (shared with the homepage),
- * screenshots that follow the theme, sidebar scroll-spy, mobile drawer and
+ * screenshots that follow the theme, one chapter per page, mobile drawer and
  * back-to-top.
  */
 (function () {
@@ -51,35 +51,58 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
   }
 
-  // Highlight the sidebar entry of the section being read.
-  function initSpy() {
-    var links = {};
-    document.querySelectorAll('.docs-side a[href^="#"]').forEach(function (a) { links[a.getAttribute("href").slice(1)] = a; });
-    var sections = Array.prototype.filter.call(document.querySelectorAll(".docs-article section[id]"), function (s) { return links[s.id]; });
-    if (!sections.length) return;
+  // One chapter at a time: the page still ships every chapter (search
+  // engines and Ctrl+F on load see it all), but only the one in the URL hash
+  // is shown, with previous / next links under it.
+  function initPages() {
+    var article = document.querySelector(".docs-article");
+    var side = document.querySelector(".docs-side");
+    if (!article || !side) return;
+    var hero = article.querySelector(".docs-hero");
+    var links = Array.prototype.slice.call(side.querySelectorAll('a[href^="#"]'));
+    var order = [], sections = {};
+    links.forEach(function (a) {
+      var id = a.getAttribute("href").slice(1);
+      var sec = document.getElementById(id);
+      if (sec && sec.parentNode === article) { order.push(id); sections[id] = sec; }
+    });
+    if (!order.length) return;
+    var zh = /^zh/.test(root.getAttribute("data-lang") || "");
+    var pager = document.createElement("nav");
+    pager.className = "docs-pager";
+    article.insertBefore(pager, article.querySelector(".docs-foot"));
+    article.classList.add("paged");
     var current = null;
-    var update = function () {
-      var hit = sections[0];
-      for (var i = 0; i < sections.length; i++) { if (sections[i].getBoundingClientRect().top <= 120) hit = sections[i]; }
-      if ((window.innerHeight + window.scrollY) >= document.body.scrollHeight - 4) hit = sections[sections.length - 1];
-      if (hit === current) return;
-      if (current) links[current.id].classList.remove("active");
-      current = hit;
-      var a = links[hit.id];
-      a.classList.add("active");
-      var side = document.querySelector(".docs-side");
-      if (side && (a.offsetTop < side.scrollTop || a.offsetTop > side.scrollTop + side.clientHeight - 60)) {
-        side.scrollTop = a.offsetTop - side.clientHeight / 3;
+
+    function pagerLink(id, label, cls) {
+      if (!id) return "<span></span>";
+      var title = side.querySelector('a[href="#' + id + '"]').textContent;
+      return '<a class="' + cls + '" href="#' + id + '"><small>' + label + "</small>" + title + "</a>";
+    }
+
+    function show(hash) {
+      var target = hash.length > 1 ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
+      var sec = target && (sections[target.id] ? target : target.closest(".docs-article > section[id]"));
+      if (!sec || !sections[sec.id]) sec = sections[order[0]];
+      if (sec !== current) {
+        if (current) current.classList.remove("on");
+        sec.classList.add("on");
+        current = sec;
+        if (hero) hero.classList.toggle("on", sec.id === order[0]);
+        links.forEach(function (a) { a.classList.toggle("active", a.getAttribute("href") === "#" + sec.id); });
+        var i = order.indexOf(sec.id);
+        pager.innerHTML = pagerLink(order[i - 1], zh ? "上一章" : "Previous", "prev") + pagerLink(order[i + 1], zh ? "下一章" : "Next", "next");
+        var a = side.querySelector("a.active");
+        if (a && (a.offsetTop < side.scrollTop || a.offsetTop > side.scrollTop + side.clientHeight - 60)) {
+          side.scrollTop = a.offsetTop - side.clientHeight / 3;
+        }
       }
-    };
-    var queued = false;
-    window.addEventListener("scroll", function () {
-      if (queued) return;
-      queued = true;
-      requestAnimationFrame(function () { queued = false; update(); });
-    }, { passive: true });
-    window.addEventListener("resize", update);
-    update();
+      // A link to a heading inside the chapter lands on it; a chapter starts at the top.
+      if (target && target !== sec) target.scrollIntoView(); else window.scrollTo(0, 0);
+    }
+
+    window.addEventListener("hashchange", function () { show(location.hash); });
+    show(location.hash);
   }
 
   function initToTop() {
@@ -89,6 +112,6 @@
     btn.addEventListener("click", function () { window.scrollTo({ top: 0 }); });
   }
 
-  function boot() { initTheme(); initDrawer(); initSpy(); initToTop(); }
+  function boot() { initTheme(); initDrawer(); initPages(); initToTop(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();

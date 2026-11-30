@@ -96,19 +96,30 @@ body.docs { display: block; }
   padding: 1.75rem 1rem 3rem 1.5rem;
   border-right: 1px solid var(--docs-line);
   scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
 }
+/* A thin, quiet scrollbar that only shows while the list is hovered. */
+.docs-side:hover { scrollbar-color: rgba(127, 127, 127, 0.35) transparent; }
+.docs-side::-webkit-scrollbar { width: 6px; }
+.docs-side::-webkit-scrollbar-track { background: transparent; }
+.docs-side::-webkit-scrollbar-thumb { background: transparent; border-radius: 3px; }
+.docs-side:hover::-webkit-scrollbar-thumb { background: rgba(127, 127, 127, 0.35); }
+.docs-side::-webkit-scrollbar-thumb:hover { background: rgba(127, 127, 127, 0.55); }
+/* Group titles are small and dim; chapter links are larger and brighter,
+   so the two levels read apart (as on the EchoBird docs). */
 .docs-side h4 {
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text-secondary);
-  font-weight: 600;
+  opacity: 0.7;
+  font-weight: 500;
   margin: 1.4rem 0 0.4rem 0.6rem;
 }
 .docs-side h4:first-child { margin-top: 0; }
 .docs-side a {
   display: block;
-  color: var(--text-secondary);
+  color: color-mix(in srgb, var(--text-primary) 80%, transparent);
   text-decoration: none;
   font-size: 0.9rem;
   line-height: 1.35;
@@ -117,7 +128,7 @@ body.docs { display: block; }
   transition: background 0.15s ease, color 0.15s ease;
 }
 .docs-side a:hover { background: var(--glass-hover); color: var(--text-highlight); }
-.docs-side a.active { color: var(--brand-color); background: var(--docs-ui-bg); font-weight: 600; }
+.docs-side a.active { color: var(--brand-color); background: var(--docs-ui-bg); font-weight: 600; box-shadow: inset 2px 0 var(--brand-color); }
 
 .docs-main {
   min-width: 0;
@@ -434,3 +445,29 @@ kbd {
 .arch-note { color: var(--text-secondary); font-size: 0.8rem; line-height: 1.5; }
 .arch figcaption { color: var(--text-secondary); font-size: 0.82rem; margin-top: 0.3rem; }
 @media (max-width: 640px) { .arch-cols { grid-template-columns: 1fr; } .arch-node.is-you { min-width: 0; justify-self: stretch; } }
+
+/* One chapter at a time (docs.js adds .paged and marks the shown one .on). */
+.docs-article.paged > section[id]:not(.on),
+.docs-article.paged > .docs-hero:not(.on),
+.docs-article.paged > hr { display: none; }
+.docs-pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 3rem 0 0;
+}
+.docs-pager a {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  border: 1px solid var(--docs-line);
+  border-radius: 10px;
+  color: var(--text-highlight);
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.docs-pager a:hover { border-color: var(--brand-color); background: var(--glass-hover); }
+.docs-pager .next { text-align: right; grid-column: 2; }
+.docs-pager small { font-size: 0.75rem; font-weight: 500; color: var(--text-secondary); }

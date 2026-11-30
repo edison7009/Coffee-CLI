@@ -242,33 +242,7 @@ html[data-theme='dark'] .fx-screen { background: #000; }
 }
 
 
-/* ── Bottom install block: platform row, one command with Copy, a hint. ─ */
-.install-strip {
-  position: relative;
-  z-index: 10;
-  width: 100%;
-  margin-top: clamp(4rem, 9vw, 8rem);
-}
-.is-inner {
-  max-width: 1360px;
-  margin: 0 auto;
-  padding: 0 2rem;
-  display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.7fr);
-  /* Title lines up with the platform tabs: title → pick a platform → copy. */
-  align-items: start;
-  gap: 1.5rem clamp(2rem, 5vw, 5rem);
-}
-.is-title {
-  margin: 0;
-  font-size: clamp(1.4rem, 2.2vw, 1.9rem);
-  font-weight: 700;
-  line-height: 1.3;
-  letter-spacing: -0.02em;
-  color: var(--text-highlight);
-}
-.is-main { min-width: 0; }
-.is-main .platform-tabs { display: inline-flex; }
+/* ── Terminal command inside the download panel ─────────────────────── */
 .is-cmd {
   display: flex;
   align-items: center;
@@ -300,11 +274,7 @@ html[data-theme='dark'] .fx-screen { background: #000; }
   color: var(--text-secondary);
 }
 
-@media (max-width: 860px) {
-  .is-inner { grid-template-columns: minmax(0, 1fr); }
-}
 @media (max-width: 600px) {
-  .is-inner { padding: 0 16px; }
   .is-cmd code { font-size: 0.78rem; }
 }
 
@@ -397,7 +367,6 @@ html[data-theme='dark'] .ft-body { color: rgba(235, 235, 235, 0.72); }
   gap: 0.4rem 1.6rem;
   margin: 0;
 }
-.install-strip { scroll-margin-top: 1.5rem; }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 }
@@ -495,77 +464,161 @@ html:not([data-theme='dark']) .tm-item img.tm-mono-white { filter: invert(1); }
   background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 overflow=%22visible%22%3E%3Cdefs%3E%3Cmask id=%22m%22%3E%3Cpath fill=%22none%22 stroke=%22%23fff%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 stroke-width=%222%22 d=%22M8 -8c0 2 -2 2 -2 4s2 2 2 4s-2 2 -2 4s2 2 2 4M12 -8c0 2 -2 2 -2 4s2 2 2 4s-2 2 -2 4s2 2 2 4M16 -8c0 2 -2 2 -2 4s2 2 2 4s-2 2 -2 4s2 2 2 4%22%3E%3Canimate attributeName=%22d%22 dur=%223s%22 repeatCount=%22indefinite%22 values=%22M8 0c0 2 -2 2 -2 4s2 2 2 4s-2 2 -2 4s2 2 2 4M12 0c0 2 -2 2 -2 4s2 2 2 4s-2 2 -2 4s2 2 2 4M16 0c0 2 -2 2 -2 4s2 2 2 4s-2 2 -2 4s2 2 2 4;M8 -8c0 2 -2 2 -2 4s2 2 2 4s-2 2 -2 4s2 2 2 4M12 -8c0 2 -2 2 -2 4s2 2 2 4s-2 2 -2 4s2 2 2 4M16 -8c0 2 -2 2 -2 4s2 2 2 4s-2 2 -2 4s2 2 2 4%22/%3E%3C/path%3E%3Cpath d=%22M4 2h16v5h-16v12h16v-24h-16Z%22/%3E%3C/mask%3E%3C/defs%3E%3Cg stroke=%22%23c4956a%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 stroke-width=%222%22%3E%3Cpath fill=%22%23c4956a%22 d=%22M17 9v9c0 1.66 -1.34 3 -3 3h-6c-1.66 0 -3 -1.34 -3 -3v-9Z%22/%3E%3Cpath fill=%22none%22 d=%22M17 9h3c0.55 0 1 0.45 1 1v3c0 0.55 -0.45 1 -1 1h-3%22/%3E%3C/g%3E%3Cpath fill=%22%23c4956a%22 d=%22M0 0h24v24H0z%22 mask=%22url%28%23m%29%22/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-/* ── Clip frame: a neutral hairline all round; a rainbow light runs along
-      the bottom edge, rises up the sides fading out on a curve, and glows
-      underneath, flowing sideways. The rainbow layers sit behind the clip
-      (z-index -1 inside the frame's stacking context), so they only show
-      through the 1.5px rim and below the frame. Animates only while the clip
-      is on screen (data-live, set in js). ──────────────────────────────── */
+/* ── Clip frame: a neutral hairline all round. ── */
 .clip-frame {
-  --clip-rainbow: linear-gradient(90deg, #ff4d4d, #ffa24d, #ffe14d, #4dff88, #4dd2ff, #6b6bff, #d24dff, #ff4d4d, #ffa24d, #ffe14d, #4dff88, #4dd2ff, #6b6bff, #d24dff, #ff4d4d);
   position: relative;
-  isolation: isolate;
   padding: 1.5px;
   border-radius: 12px;
   background: rgba(127, 127, 127, 0.22);
 }
 html[data-theme='dark'] .clip-frame { background: rgba(255, 255, 255, 0.12); }
-.clip-frame::before,
-.clip-frame::after {
+.clip-frame > .fx-screen,
+.clip-frame > video { border-radius: 10.5px; }
+
+/* ── Hero download buttons, EchoBird style: quiet dark keys; the visitor's
+      own OS is a warm light key with a serif name and a rainbow line along
+      its bottom edge that glows underneath. ───────────────────────────── */
+.hero-split .download-btn {
+  border-radius: 8px;
+  padding: 0.8rem 1.05rem;
+  gap: 0.5rem;
+  background: rgba(17, 18, 18, 0.06);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+}
+html[data-theme='dark'] .hero-split .download-btn {
+  background: #111212;
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #efede6;
+}
+.hero-split .download-btn .dl-label {
+  font-family: Georgia, 'Times New Roman', 'Liberation Serif', 'PingFang SC', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.hero-split .downloads-row { gap: 0.75rem; }
+.hero-split .download-btn .dl-suffix { font-size: 0.68rem; letter-spacing: -0.01em; }
+.hero-split .download-btn.is-primary,
+.hero-split .download-btn.is-primary:hover,
+html[data-theme='dark'] .hero-split .download-btn.is-primary {
+  --dl-rainbow: linear-gradient(90deg, #ff64ad, #ffb468, #f6df70, #66e8a5, #55d3ff, #a38bff, #ff64ad, #ffb468, #f6df70, #66e8a5, #55d3ff, #a38bff, #ff64ad);
+  position: relative;
+  background: #e6e4dc;
+  border-color: transparent;
+  color: #15191c;
+}
+.hero-split .download-btn.is-primary .dl-suffix { color: #5b5f66; opacity: 1; }
+/* A transform would make the button a stacking context and lift the
+   rainbow layers over its fill, so the hover lift uses top instead. A smooth
+   top passes through fractional pixels that the text and icon round apart
+   (it shakes), so it moves in whole-pixel steps. */
+.hero-split .download-btn.is-primary { top: 0; transition: top 0.16s steps(2, end), box-shadow 0.2s ease; }
+.hero-split .download-btn.is-primary:hover { transform: none; top: -2px; }
+/* Day: a light key would vanish on the light page, so it turns dark. */
+html:not([data-theme='dark']) .hero-split .download-btn.is-primary,
+html:not([data-theme='dark']) .hero-split .download-btn.is-primary:hover {
+  background: #1b1d1f;
+  color: #efede6;
+}
+html:not([data-theme='dark']) .hero-split .download-btn.is-primary .dl-suffix { color: #a9adb3; }
+/* No stacking context on the button, so z-index -1 paints these behind its
+   own fill (but above the page backdrop). */
+.hero-split .download-btn.is-primary::before,
+.hero-split .download-btn.is-primary::after {
   content: "";
   position: absolute;
   z-index: -1;
   pointer-events: none;
-  background: var(--clip-rainbow);
+  background: var(--dl-rainbow);
   background-size: 200% 100%;
-  animation: clip-flow 6s linear infinite;
-  animation-play-state: paused;
+  animation: dl-rainbow-flow 6s linear infinite;
 }
-.clip-frame[data-live]::before,
-.clip-frame[data-live]::after { animation-play-state: running; }
-/* The rim: a 4px band (2.5px outside the frame + its 1.5px padding) lit
-   along the bottom and both bottom corners, then climbing the sides as a
-   wedge: the clip-path's slanted edges move the band's outer boundary
-   inward as it rises, so the outermost pixel stops first and each inner one
-   climbs a little higher (a staircase from outside in); the mask softens
-   the tip of the innermost line. The video covers everything inside. */
-.clip-frame::after {
-  inset: -2.5px;
-  border-radius: 14.5px;
-  /* Fixed px, so the wedge only just clears the bottom corners on any size. */
-  /* One smooth taper, starting as the corner begins to turn: the outer
-     boundary slants inward all the way up and the brightness fades with it,
-     both ending about a quarter of the way up — no thick knot at the corner. */
-  clip-path: polygon(0 100%, 0 calc(100% - 6px), 2.5px 74%, calc(100% - 2.5px) 74%, 100% calc(100% - 6px), 100% 100%);
-  -webkit-mask-image: linear-gradient(to top, #000 0, #000 6px, rgba(0, 0, 0, 0.55) 9%, rgba(0, 0, 0, 0.2) 18%, transparent 26%);
-          mask-image: linear-gradient(to top, #000 0, #000 6px, rgba(0, 0, 0, 0.55) 9%, rgba(0, 0, 0, 0.2) 18%, transparent 26%);
+/* The line: a 3px rim lit along the bottom, fading out up the sides. */
+.hero-split .download-btn.is-primary::after {
+  inset: -3px;
+  border-radius: 11px;
+  -webkit-mask-image: linear-gradient(to top, #000 0, #000 5px, transparent 16px);
+          mask-image: linear-gradient(to top, #000 0, #000 5px, transparent 16px);
 }
-/* The glow: a soft rainbow haze from the bottom edge, fading away below it
-   and toward both ends. The box reaches 90px under the frame so the blur
-   has room, and a second mask layer fades it to nothing well before the
-   box's own edge — no hard cut-off line. */
-.clip-frame::before {
-  left: -14px;
-  right: -14px;
-  bottom: -90px;
-  height: calc(40% + 90px);
-  border-radius: 40px;
-  filter: blur(22px);
+.hero-split .download-btn.is-primary::before {
+  left: 8%;
+  right: 8%;
+  bottom: -14px;
+  height: 22px;
+  border-radius: 999px;
+  filter: blur(12px);
   opacity: 0.6;
-  -webkit-mask-image:
-    radial-gradient(ellipse 50% 100% at 50% calc(100% - 90px), #000 35%, rgba(0, 0, 0, 0.3) 68%, transparent 96%),
-    linear-gradient(to top, transparent 0, rgba(0, 0, 0, 0.25) 30px, #000 80px);
-  -webkit-mask-composite: source-in;
-          mask-image:
-    radial-gradient(ellipse 50% 100% at 50% calc(100% - 90px), #000 35%, rgba(0, 0, 0, 0.3) 68%, transparent 96%),
-    linear-gradient(to top, transparent 0, rgba(0, 0, 0, 0.25) 30px, #000 80px);
-          mask-composite: intersect;
 }
-html[data-theme='dark'] .clip-frame::before { opacity: 0.45; }
-@keyframes clip-flow { from { background-position: 0% 0; } to { background-position: -200% 0; } }
-.clip-frame > .fx-screen,
-.clip-frame > video { border-radius: 10.5px; }
+@keyframes dl-rainbow-flow { to { background-position: -200% 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .clip-frame::before,
-  .clip-frame::after { animation: none; }
+  .hero-split .download-btn.is-primary::before,
+  .hero-split .download-btn.is-primary::after { animation: none; }
+}
+
+/* ── Download panel: platform cards, the terminal command, mirrors ───── */
+.download-panel {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 1200px;
+  margin: clamp(4rem, 9vw, 8rem) auto 0;
+  padding: 0 2rem;
+  text-align: center;
+  scroll-margin-top: 1.5rem;
+}
+.download-panel h2 {
+  margin: 0;
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-highlight);
+}
+.downloads-intro { margin: 0.75rem 0 1.5rem; font-size: 0.9rem; color: var(--text-secondary); }
+.download-platforms {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  text-align: left;
+}
+.platform-card {
+  padding: 20px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid var(--glass-border);
+}
+html[data-theme='dark'] .platform-card {
+  background: linear-gradient(135deg, #252725ed, #1b1d1bed);
+  border-color: transparent;
+}
+.platform-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.platform-heading .pc-icon { flex: none; }
+.platform-card h3 { margin: 0; font-size: 1.1rem; font-weight: 600; color: var(--text-highlight); }
+.platform-card p { margin: 4px 0 0; font-size: 0.7rem; color: var(--text-secondary); }
+.installer-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.installer-links a {
+  padding: 8px 10px;
+  border-radius: 5px;
+  font-size: 0.75rem;
+  color: var(--text-primary);
+  text-decoration: none;
+  background: var(--glass-hover);
+  transition: background-color 0.15s ease;
+}
+.installer-links a:hover { background: rgba(127, 127, 127, 0.18); }
+.command-downloads { margin-top: 24px; text-align: left; }
+.command-downloads h3 { margin: 0 0 12px; font-size: 0.9rem; font-weight: 500; color: var(--text-highlight); }
+.download-panel .cn-mirrors { justify-content: flex-start; max-width: none; margin: 16px 0 0; padding: 0; }
+.download-panel .dl-more { margin: 12px 0 0; text-align: left; }
+@media (max-width: 700px) {
+  .download-panel { padding: 0 16px; }
+  .download-platforms { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .platform-card { padding: 16px; }
+}
+
+/* Project history under the hero download buttons. */
+.hx-history {
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+  color: var(--text-secondary);
 }

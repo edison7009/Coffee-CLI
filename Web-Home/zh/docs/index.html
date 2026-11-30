@@ -10,10 +10,10 @@
   <link rel="alternate" hreflang="zh-Hans" href="https://coffeecli.com/zh/docs/">
   <link rel="alternate" hreflang="zh-Hant" href="https://coffeecli.com/zh-hant/docs/">
   <link rel="alternate" hreflang="x-default" href="https://coffeecli.com/docs/">
-  <link rel="icon" type="image/x-icon" href="/icons/icon.ico">
+  <link rel="icon" type="image/x-icon" href="/icons/icon.ico?v=2">
   <link rel="preload" href="/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/style.css?v=0.8.4">
-  <link rel="stylesheet" href="/css/docs.css?v=1.0.4">
+  <link rel="stylesheet" href="/css/style.css?v=0.8.7">
+  <link rel="stylesheet" href="/css/docs.css?v=1.0.7">
   <script>
     (function () {
       try {
@@ -30,17 +30,18 @@
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>目录
     </button>
     <a class="logo" href="/zh/">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 9v9c0 1.66-1.34 3-3 3H8c-1.66 0-3-1.34-3-3V9Z" fill="currentColor"/><path d="M17 9h3c.55 0 1 .45 1 1v3c0 .55-.45 1-1 1h-3"/><path d="M8 2c0 1-1 1-1 2s1 1 1 2M12 2c0 1-1 1-1 2s1 1 1 2M16 2c0 1-1 1-1 2s1 1 1 2"/></svg>
+      <img class="brand-logo" src="/icons/app-icon.png?v=2" width="28" height="28" alt="" decoding="async">
       Coffee CLI <small>使用文档</small>
     </a>
     <div class="spacer"></div>
     <nav class="bar-links">
-      <a class="feedback-btn hide-sm" href="/zh/#install">下载</a>
+      <a class="feedback-btn hide-sm" href="/zh/">首页</a>
       <a class="feedback-btn hide-sm" href="https://github.com/edison7009/Coffee-CLI/issues" target="_blank" rel="noopener">问题反馈</a>
       <nav class="docs-lang" aria-label="语言"><a href="/docs/" hreflang="en" lang="en" aria-label="English">EN</a><a href="/zh/docs/" hreflang="zh-Hans" lang="zh-Hans" aria-label="简体中文" aria-current="page">简</a><a href="/zh-hant/docs/" hreflang="zh-Hant" lang="zh-Hant" aria-label="繁體中文">繁</a></nav>
       <button class="icon-switch" id="theme-toggle" type="button" aria-label="切换主题">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
       </button>
+      <a class="feedback-btn hide-sm" href="/zh/#download">下载</a>
     </nav>
   </header>
 
@@ -116,7 +117,7 @@
             <tr><td>macOS</td><td>.dmg</td><td>Apple 芯片和 Intel 芯片都支持。打开后把 Coffee CLI 拖进「应用程序」。</td></tr>
             <tr><td>Linux</td><td>.deb / .rpm</td><td>x64 和 arm64。Ubuntu / Debian 用 .deb，Fedora / openSUSE 等用 .rpm。</td></tr>
           </table></div>
-          <p>Intel Mac、ARM Linux 等其他版本，在官网下载按钮下方的「更多版本」里找。国内用户在简体中文官网还能看到 <strong>百度网盘、夸克网盘、123云盘</strong> 三个下载渠道。</p>
+          <p>Intel Mac、ARM Linux 等其他版本，点官网右上角的「更多下载」。国内用户在简体中文官网还能看到 <strong>百度网盘、夸克网盘</strong> 两个下载渠道。</p>
 
           <h3>方式二：一行命令安装</h3>
           <div class="cmd"><span class="os">Windows</span><code>iwr -useb https://coffeecli.com/install.ps1 | iex</code></div>
@@ -523,7 +524,7 @@
           </figure>
 
           <h3>发展历程：从 2026 年 4 月做到现在</h3>
-          <p>Coffee CLI 从 2026 年 4 月起就在做多智能体协作，前后试过好几套方案。下面的日期都来自我们的代码提交记录。</p>
+          <p>Coffee CLI 从 2026 年 4 月起就在做多智能体协作，前后试过好几套方案。几乎每套多智能体编排方案，我们都清楚它们的瓶颈和缺陷。下面的日期都来自我们的代码提交记录。</p>
           <div class="table-wrap">
             <table>
               <thead><tr><th>日期</th><th>做了什么</th></tr></thead>
@@ -758,6 +759,6 @@
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg>
   </button>
 
-  <script src="/js/docs.js?v=1.0.2"></script>
+  <script src="/js/docs.js?v=1.0.3"></script>
 </body>
 </html>

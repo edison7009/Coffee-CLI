@@ -67,16 +67,16 @@
 
   // Bottom install block: heading and the copy button label.
   const INSTALL_COPY = {
-    en: { "install-title": "Or install from the terminal", "copy-label": "Copy", "hx-install-link": "Install via terminal", "hx-more-link": "More versions" },
-    zh: { "install-title": "或者用命令一键安装", "copy-label": "复制", "hx-install-link": "命令安装", "hx-more-link": "更多版本" },
-    "zh-TW": { "install-title": "或者用命令一鍵安裝", "copy-label": "複製", "hx-install-link": "命令安裝", "hx-more-link": "更多版本" },
-    ja: { "install-title": "ターミナルからインストール", "copy-label": "コピー", "hx-install-link": "コマンドでインストール", "hx-more-link": "その他のバージョン" },
-    ko: { "install-title": "터미널로 설치하기", "copy-label": "복사", "hx-install-link": "명령어로 설치", "hx-more-link": "더 많은 버전" },
-    es: { "install-title": "O instálalo desde la terminal", "copy-label": "Copiar", "hx-install-link": "Instalar por terminal", "hx-more-link": "Más versiones" },
-    fr: { "install-title": "Ou installez depuis le terminal", "copy-label": "Copier", "hx-install-link": "Installer en ligne de commande", "hx-more-link": "Plus de versions" },
-    de: { "install-title": "Oder im Terminal installieren", "copy-label": "Kopieren", "hx-install-link": "Per Terminal installieren", "hx-more-link": "Weitere Versionen" },
-    pt: { "install-title": "Ou instale pelo terminal", "copy-label": "Copiar", "hx-install-link": "Instalar pelo terminal", "hx-more-link": "Mais versões" },
-    ru: { "install-title": "Или установите из терминала", "copy-label": "Копировать", "hx-install-link": "Установка из терминала", "hx-more-link": "Другие версии" }
+    en: { "hx-history": "Since 2026.03\u00a0\u00a0·\u00a0\u00a0Built in Rust from day one\u00a0\u00a0·\u00a0\u00a0Multi-agent orchestration 2026.04\u00a0\u00a0·\u00a0\u00a0Never tampers with your configs, collects no data", "download-intro": "Pick your platform, or install the way you know.", "more-downloads": "More downloads", "install-title": "Or install from the terminal", "copy-label": "Copy", "hx-install-link": "Install via terminal", "hx-more-link": "More versions" },
+    zh: { "hx-history": "始于 2026 年 3 月\u00a0\u00a0·\u00a0\u00a0Rust 原生构建\u00a0\u00a0·\u00a0\u00a0多智能体编排 2026.04\u00a0\u00a0·\u00a0\u00a0不篡改配置，不收集数据", "download-intro": "选择你的平台，或用熟悉的方式安装。", "more-downloads": "更多下载", "install-title": "或者用命令一键安装", "copy-label": "复制", "hx-install-link": "命令安装", "hx-more-link": "更多版本" },
+    "zh-TW": { "hx-history": "始於 2026 年 3 月\u00a0\u00a0·\u00a0\u00a0Rust 原生打造\u00a0\u00a0·\u00a0\u00a0多智慧體編排 2026.04\u00a0\u00a0·\u00a0\u00a0不竄改設定，不收集資料", "download-intro": "選擇你的平台，或用熟悉的方式安裝。", "more-downloads": "更多下載", "install-title": "或者用命令一鍵安裝", "copy-label": "複製", "hx-install-link": "命令安裝", "hx-more-link": "更多版本" },
+    ja: { "hx-history": "2026.03 開始\u00a0\u00a0·\u00a0\u00a0最初から Rust で構築\u00a0\u00a0·\u00a0\u00a0マルチエージェント編成 2026.04\u00a0\u00a0·\u00a0\u00a0設定を改ざんせず、データも収集しない", "download-intro": "お使いのプラットフォームを選ぶか、慣れた方法でインストールできます。", "more-downloads": "その他のダウンロード", "install-title": "ターミナルからインストール", "copy-label": "コピー", "hx-install-link": "コマンドでインストール", "hx-more-link": "その他のバージョン" },
+    ko: { "hx-history": "2026.03 시작\u00a0\u00a0·\u00a0\u00a0처음부터 Rust로 개발\u00a0\u00a0·\u00a0\u00a0멀티 에이전트 오케스트레이션 2026.04\u00a0\u00a0·\u00a0\u00a0설정을 변조하지 않고, 데이터도 수집하지 않음", "download-intro": "플랫폼을 고르거나 익숙한 방법으로 설치하세요.", "more-downloads": "더 많은 다운로드", "install-title": "터미널로 설치하기", "copy-label": "복사", "hx-install-link": "명령어로 설치", "hx-more-link": "더 많은 버전" },
+    es: { "hx-history": "Desde 2026.03\u00a0\u00a0·\u00a0\u00a0Hecho en Rust desde el inicio\u00a0\u00a0·\u00a0\u00a0Orquestación multiagente 2026.04\u00a0\u00a0·\u00a0\u00a0No manipula tu configuración ni recopila datos", "download-intro": "Elige tu plataforma o instálalo como prefieras.", "more-downloads": "Más descargas", "install-title": "O instálalo desde la terminal", "copy-label": "Copiar", "hx-install-link": "Instalar por terminal", "hx-more-link": "Más versiones" },
+    fr: { "hx-history": "Depuis 2026.03\u00a0\u00a0·\u00a0\u00a0Écrit en Rust dès le départ\u00a0\u00a0·\u00a0\u00a0Orchestration multi-agents 2026.04\u00a0\u00a0·\u00a0\u00a0Ne trafique pas votre configuration, aucune collecte de données", "download-intro": "Choisissez votre plateforme ou installez comme vous en avez l’habitude.", "more-downloads": "Plus de téléchargements", "install-title": "Ou installez depuis le terminal", "copy-label": "Copier", "hx-install-link": "Installer en ligne de commande", "hx-more-link": "Plus de versions" },
+    de: { "hx-history": "Seit 2026.03\u00a0\u00a0·\u00a0\u00a0Von Anfang an in Rust\u00a0\u00a0·\u00a0\u00a0Multi-Agent-Orchestrierung 2026.04\u00a0\u00a0·\u00a0\u00a0Manipuliert keine Konfiguration, sammelt keine Daten", "download-intro": "Wähle deine Plattform oder installiere auf gewohnte Weise.", "more-downloads": "Weitere Downloads", "install-title": "Oder im Terminal installieren", "copy-label": "Kopieren", "hx-install-link": "Per Terminal installieren", "hx-more-link": "Weitere Versionen" },
+    pt: { "hx-history": "Desde 2026.03\u00a0\u00a0·\u00a0\u00a0Feito em Rust desde o início\u00a0\u00a0·\u00a0\u00a0Orquestração multiagente 2026.04\u00a0\u00a0·\u00a0\u00a0Não adultera sua configuração nem coleta dados", "download-intro": "Escolha sua plataforma ou instale do jeito que preferir.", "more-downloads": "Mais downloads", "install-title": "Ou instale pelo terminal", "copy-label": "Copiar", "hx-install-link": "Instalar pelo terminal", "hx-more-link": "Mais versões" },
+    ru: { "hx-history": "С 2026.03\u00a0\u00a0·\u00a0\u00a0С первого дня на Rust\u00a0\u00a0·\u00a0\u00a0Оркестрация агентов 2026.04\u00a0\u00a0·\u00a0\u00a0Не подменяет настройки, данные не собирает", "download-intro": "Выберите платформу или установите привычным способом.", "more-downloads": "Другие загрузки", "install-title": "Или установите из терминала", "copy-label": "Копировать", "hx-install-link": "Установка из терминала", "hx-more-link": "Другие версии" }
   };
 
   // Feature sections under the hero: [title, description] per feature.
@@ -596,8 +596,10 @@
     const ua = navigator.userAgent || "";
     if (/iPhone|iPad|iPod|Android/i.test(ua)) return;
     const os = /Mac/i.test(ua) ? "macos" : /Win/i.test(ua) ? "windows" : /Linux/i.test(ua) ? "linux" : "";
-    const btn = os && document.querySelector('.downloads-row .download-btn[data-platform="' + os + '"]');
-    if (btn) btn.classList.add("is-primary");
+    if (!os) return;
+    document.querySelectorAll('.downloads-row .download-btn[data-platform="' + os + '"]').forEach(function (btn) {
+      btn.classList.add("is-primary");
+    });
   }
 
   // Tab title follows the page language: "Coffee CLI — <hero title>".

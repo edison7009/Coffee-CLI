@@ -83,7 +83,6 @@ const I18N_DICT = {
     "cn-mirrors-title": "其他下载渠道：",
     "cn-mirrors-baidu": "百度网盘",
     "cn-mirrors-quark": "夸克网盘",
-    "cn-mirrors-123": "123云盘",
     "cn-mirrors-feedback": "国内用户问题反馈"
   },
   "zh-TW": {
@@ -104,7 +103,6 @@ const I18N_DICT = {
     "cn-mirrors-title": "其他下載渠道：",
     "cn-mirrors-baidu": "百度網盤",
     "cn-mirrors-quark": "夸克網盤",
-    "cn-mirrors-123": "123雲盤",
     "cn-mirrors-feedback": "國內用戶問題回饋"
   },
   ja: {
@@ -316,194 +314,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initInstallationTabs();
   initI18N();
   initLangDropdown();
-  initCharacterField();
 });
-
-/**
- * Reuses the client's character shaders: light drifts through a fixed glyph grid.
- * Keeps the client's neutral Obsidian ink throughout the animation.
- */
-function initCharacterField() {
-  const canvas = document.querySelector(".character-field");
-  if (!canvas) return;
-  const gl = canvas.getContext("webgl2", {
-    alpha: true, antialias: false, depth: false, powerPreference: "low-power"
-  });
-  if (!gl) return;
-
-  const vertex = `#version 300 es
-precision highp float;
-uniform vec2 u_grid;
-uniform float u_time;
-uniform float u_flow;
-out vec2 v_uv;
-out float v_light;
-
-float hash(vec2 p) {
-  return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
-}
-float noise(vec2 p) {
-  vec2 i = floor(p), f = fract(p);
-  f = f * f * (3.0 - 2.0 * f);
-  return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x),
-             mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y);
-}
-float curl(vec2 p) {
-  return noise(p) * 0.62 + noise(p * 2.1 + 9.0) * 0.27
-       + noise(p * 4.3 + 17.0) * 0.11;
-}
-void main() {
-  float index = float(gl_InstanceID);
-  vec2 cell = vec2(mod(index, u_grid.x), floor(index / u_grid.x));
-  vec2 corner = vec2(float(gl_VertexID % 2), float(gl_VertexID / 2));
-  vec2 position = (cell + corner) / u_grid;
-  gl_Position = vec4(position * vec2(2, -2) + vec2(-1, 1), 0, 1);
-
-  vec2 p = (cell + 0.5) * vec2(7, 14) / 230.0;
-  float t = u_time * 0.14;
-  vec2 drift = vec2(t * 0.8, -t * 0.35);
-  float eddy = curl(p * 0.72 + drift + u_flow);
-  float fold = sin(p.x * 0.8 + p.y * 0.52 + eddy * 5.0 - t * 1.7);
-  float ribbon = pow(max(0.0, 1.0 - abs(fold) * 3.2), 2.0);
-  float detail = curl(p * 1.8 - drift * 0.7 + 24.0);
-  float body = smoothstep(0.33, 0.76, eddy) * (0.3 + detail * 0.7);
-  v_light = clamp(0.004 + body * 0.07 + ribbon * detail * 0.42, 0.0, 0.58);
-  v_light *= smoothstep(0.0, 1.5, u_time);
-
-  // Only scattered glyphs change at once; the wind carries light rather than
-  // scrolling whole columns of text down the screen.
-  float tick = floor(u_time * 0.65 + hash(cell) * 60.0);
-  float glyph = floor(hash(cell + vec2(tick, 1.0)) * 62.0);
-  vec2 tile = vec2(mod(glyph, 16.0), floor(glyph / 16.0));
-  v_uv = (tile + corner) / vec2(16, 4);
-}`;
-  const fragment = `#version 300 es
-precision mediump float;
-uniform sampler2D u_atlas;
-uniform vec4 u_ink;
-in vec2 v_uv;
-in float v_light;
-out vec4 color;
-void main() {
-  float alpha = min(0.72, texture(u_atlas, v_uv).a * v_light * u_ink.a);
-  color = vec4(u_ink.rgb * alpha, alpha);
-}`;
-  const shaders = [];
-  const program = gl.createProgram();
-  for (const [type, source] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]]) {
-    const shader = gl.createShader(type);
-    shaders.push(shader);
-    gl.shaderSource(shader, source);
-    gl.compileShader(shader);
-    gl.attachShader(program, shader);
-  }
-  gl.linkProgram(program);
-  shaders.forEach(shader => gl.deleteShader(shader));
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-    gl.deleteProgram(program);
-    return;
-  }
-  gl.useProgram(program);
-
-  const atlas = document.createElement("canvas");
-  atlas.width = 16 * 28;
-  atlas.height = 4 * 56;
-  const ink = atlas.getContext("2d");
-  ink.font = `38px ${getComputedStyle(document.documentElement).getPropertyValue("--font-mono")}`;
-  ink.textAlign = "center";
-  ink.textBaseline = "middle";
-  ink.fillStyle = "#fff";
-  const alphabet = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
-  for (let i = 0; i < alphabet.length; i++) {
-    ink.fillText(alphabet[i], (i % 16) * 28 + 14, Math.floor(i / 16) * 56 + 28);
-  }
-  const texture = gl.createTexture();
-  gl.bindTexture(gl.TEXTURE_2D, texture);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, atlas);
-  const uniforms = Object.fromEntries(
-    ["grid", "time", "flow", "ink"].map(name =>
-      [name, gl.getUniformLocation(program, `u_${name}`)]
-    )
-  );
-
-  const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  let width, height, columns, rows;
-  let time = 0;
-  let flow = 1, targetFlow = 1;
-  let lastTick = performance.now();
-  let frame = 0;
-  let lost = false;
-
-  function resize() {
-    width = window.innerWidth;
-    height = window.innerHeight;
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5, Math.sqrt(4000000 / (width * height)));
-    canvas.width = Math.round(width * dpr);
-    canvas.height = Math.round(height * dpr);
-    const cell = Math.max(8, Math.sqrt(width * height / 32000));
-    columns = Math.max(1, Math.floor(width / cell));
-    rows = Math.max(1, Math.floor(height / (cell * 2)));
-    gl.viewport(0, 0, canvas.width, canvas.height);
-    if (motion.matches) draw();
-  }
-
-  function draw() {
-    if (lost) return;
-    const dark = document.documentElement.dataset.theme === "dark";
-    const tone = dark ? 0.55 : 0.315;
-    gl.uniform2f(uniforms.grid, columns, rows);
-    gl.uniform1f(uniforms.time, motion.matches ? 12 : time);
-    gl.uniform1f(uniforms.flow, flow);
-    // The full-page dark backdrop needs more contrast than the client surface.
-    gl.uniform4f(uniforms.ink, tone, tone, tone, dark ? 2.4 : 0.72);
-    gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, columns * rows);
-  }
-
-  function animate(now) {
-    frame = 0;
-    if (lost || document.hidden || motion.matches) return;
-    const delta = now - lastTick;
-    if (delta >= 32) {
-      lastTick = now;
-      const elapsed = Math.min(100, delta);
-      time += elapsed / 1000;
-      flow += (targetFlow - flow) * (1 - Math.exp(-elapsed / 1200));
-      draw();
-    }
-    frame = requestAnimationFrame(animate);
-  }
-
-  function resume() {
-    cancelAnimationFrame(frame);
-    frame = 0;
-    if (lost || document.hidden) return;
-    lastTick = performance.now();
-    draw();
-    if (!motion.matches) frame = requestAnimationFrame(animate);
-  }
-
-  // Gently steer the existing ribbons without adding light or replacing glyphs.
-  window.addEventListener("pointerdown", () => {
-    if (!lost && !motion.matches) targetFlow += 0.45;
-  }, { capture: true, passive: true });
-  window.addEventListener("resize", resize);
-  document.addEventListener("visibilitychange", resume);
-  motion.addEventListener("change", resume);
-  new MutationObserver(() => {
-    if (!document.hidden) draw();
-  }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-  canvas.addEventListener("webglcontextlost", () => {
-    lost = true;
-    cancelAnimationFrame(frame);
-    canvas.style.visibility = "hidden";
-  });
-  resize();
-  resume();
-}
 
 const T_TYPING_SPEED = 100;
 const T_ERASING_SPEED = 50;

@@ -10,10 +10,10 @@
   <link rel="alternate" hreflang="zh-Hans" href="https://coffeecli.com/zh/docs/">
   <link rel="alternate" hreflang="zh-Hant" href="https://coffeecli.com/zh-hant/docs/">
   <link rel="alternate" hreflang="x-default" href="https://coffeecli.com/docs/">
-  <link rel="icon" type="image/x-icon" href="/icons/icon.ico">
+  <link rel="icon" type="image/x-icon" href="/icons/icon.ico?v=2">
   <link rel="preload" href="/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/style.css?v=0.8.4">
-  <link rel="stylesheet" href="/css/docs.css?v=1.0.4">
+  <link rel="stylesheet" href="/css/style.css?v=0.8.7">
+  <link rel="stylesheet" href="/css/docs.css?v=1.0.7">
   <script>
     (function () {
       try {
@@ -30,17 +30,18 @@
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Contents
     </button>
     <a class="logo" href="/">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 9v9c0 1.66-1.34 3-3 3H8c-1.66 0-3-1.34-3-3V9Z" fill="currentColor"/><path d="M17 9h3c.55 0 1 .45 1 1v3c0 .55-.45 1-1 1h-3"/><path d="M8 2c0 1-1 1-1 2s1 1 1 2M12 2c0 1-1 1-1 2s1 1 1 2M16 2c0 1-1 1-1 2s1 1 1 2"/></svg>
+      <img class="brand-logo" src="/icons/app-icon.png?v=2" width="28" height="28" alt="" decoding="async">
       Coffee CLI <small>Docs</small>
     </a>
     <div class="spacer"></div>
     <nav class="bar-links">
-      <a class="feedback-btn hide-sm" href="/#install">Download</a>
+      <a class="feedback-btn hide-sm" href="/">Home</a>
       <a class="feedback-btn hide-sm" href="https://github.com/edison7009/Coffee-CLI/issues" target="_blank" rel="noopener">Feedback</a>
       <nav class="docs-lang" aria-label="Language"><a href="/docs/" hreflang="en" lang="en" aria-label="English" aria-current="page">EN</a><a href="/zh/docs/" hreflang="zh-Hans" lang="zh-Hans" aria-label="简体中文">简</a><a href="/zh-hant/docs/" hreflang="zh-Hant" lang="zh-Hant" aria-label="繁體中文">繁</a></nav>
       <button class="icon-switch" id="theme-toggle" type="button" aria-label="Toggle theme">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
       </button>
+      <a class="feedback-btn hide-sm" href="/#download">Download</a>
     </nav>
   </header>
 
@@ -116,7 +117,7 @@
             <tr><td>macOS</td><td>.dmg</td><td>Works on both Apple silicon and Intel Macs. Open it and drag Coffee CLI into Applications.</td></tr>
             <tr><td>Linux</td><td>.deb / .rpm</td><td>x64 and arm64. Use .deb on Ubuntu / Debian, and .rpm on Fedora, openSUSE and similar.</td></tr>
           </table></div>
-          <p>For other builds, such as Intel Mac or ARM Linux, look under "More versions" below the download button on the website.</p>
+          <p>For other builds, such as Intel Mac or ARM Linux, open "More downloads" at the top right of the website.</p>
 
           <h3>Option 2: Install with one command</h3>
           <div class="cmd"><span class="os">Windows</span><code>iwr -useb https://coffeecli.com/install.ps1 | iex</code></div>
@@ -523,7 +524,7 @@
           </figure>
 
           <h3>History: working on this since April 2026</h3>
-          <p>Coffee CLI has been building multi-agent collaboration since April 2026 and has tried several designs along the way. Every date below comes from our commit history.</p>
+          <p>Coffee CLI has been building multi-agent collaboration since April 2026 and has tried several designs along the way. We know the bottlenecks and flaws of nearly every multi-agent orchestration approach out there. Every date below comes from our commit history.</p>
           <div class="table-wrap">
             <table>
               <thead><tr><th>Date</th><th>What we did</th></tr></thead>
@@ -758,6 +759,6 @@
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg>
   </button>
 
-  <script src="/js/docs.js?v=1.0.2"></script>
+  <script src="/js/docs.js?v=1.0.3"></script>
 </body>
 </html>
