@@ -1,40 +1,124 @@
 {
  "source": "models.dev",
  "models": {
+  "antdigital/ling-3.1-flash": {
+   "input": 0.299808,
+   "output": 0.899425,
+   "cache_read": 0.059962,
+   "meta": {
+    "provider": "alibaba",
+    "name": "Ling 3.1 Flash",
+    "input": [
+     "text"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 1048576
+   }
+  },
   "chatgpt-image-latest": {
    "input": 5,
    "output": 10,
-   "cache_read": 1.25
+   "cache_read": 1.25,
+   "meta": {
+    "provider": "openai",
+    "name": "chatgpt-image-latest",
+    "input": [
+     "text",
+     "image"
+    ]
+   }
   },
   "claude-fable-5": {
    "input": 10,
    "output": 50,
    "cache_read": 1,
-   "cache_write": 12.5
+   "cache_write": 12.5,
+   "meta": {
+    "provider": "anthropic",
+    "name": "Claude Fable 5",
+    "input": [
+     "text",
+     "image",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1000000
+   }
   },
   "claude-fable-5-1": {
    "input": 10,
    "output": 50,
    "cache_read": 0.25,
-   "cache_write": 12.5
+   "cache_write": 12.5,
+   "meta": {
+    "provider": "anthropic",
+    "name": "Claude Fable 5.1",
+    "input": [
+     "text",
+     "image",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1000000
+   }
   },
   "claude-fable-5-2": {
    "input": 8,
    "output": 40,
    "cache_read": 0.2,
-   "cache_write": 10
+   "cache_write": 10,
+   "meta": {
+    "provider": "anthropic",
+    "name": "Claude Fable 5.2",
+    "input": [
+     "text",
+     "image",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1000000
+   }
   },
   "claude-haiku-4-5": {
    "input": 1,
    "output": 5,
    "cache_read": 0.1,
-   "cache_write": 1.25
+   "cache_write": 1.25,
+   "meta": {
+    "provider": "anthropic",
+    "name": "Claude Haiku 4.5 (latest)",
+    "input": [
+     "text",
+     "image",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 200000
+   }
   },
   "claude-haiku-4-5-20251001": {
    "input": 1,
    "output": 5,
    "cache_read": 0.1,
-   "cache_write": 1.25
+   "cache_write": 1.25,
+   "meta": {
+    "provider": "anthropic",
+    "name": "Claude Haiku 4.5",
+    "input": [
+     "text",
+     "image",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 200000
+   }
   },
   "claude-haiku-5-5": {
    "input": 0.1,
@@ -49,89 +133,266 @@
      "cache_read": 0.05,
      "cache_write": 0.625
     }
-   ]
+   ],
+   "meta": {
+    "provider": "anthropic",
+    "name": "Claude Haiku 5.5",
+    "input": [
+     "text",
+     "image",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1000000
+   }
   },
   "claude-opus-4-5": {
    "input": 5,
    "output": 25,
    "cache_read": 0.5,
-   "cache_write": 6.25
+   "cache_write": 6.25,
+   "meta": {
+    "provider": "anthropic",
+    "name": "Claude Opus 4.5 (latest)",
+    "input": [
+     "text",
+     "image",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 200000
+   }
   },
   "claude-opus-4-5-20251101": {
    "input": 5,
    "output": 25,
    "cache_read": 0.5,
-   "cache_write": 6.25
+   "cache_write": 6.25,
+   "meta": {
+    "provider": "anthropic",
+    "name": "Claude Opus 4.5",
+    "input": [
+     "text",
+     "image",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 200000
+   }
   },
   "claude-opus-4-6": {
    "input": 5,
    "output": 25,
    "cache_read": 0.5,
-   "cache_write": 6.25
+   "cache_write": 6.25,
+   "meta": {
+    "provider": "anthropic",
+    "name": "Claude Opus 4.6",
+    "input": [
+     "text",
+     "image",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1000000
+   }
   },
   "claude-opus-4-7": {
    "input": 5,
    "output": 25,
    "cache_read": 0.5,
-   "cache_write": 6.25
+   "cache_write": 6.25,
+   "meta": {
+    "provider": "anthropic",
+    "name": "Claude Opus 4.7",
+    "input": [
+     "text",
+     "image",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1000000
+   }
   },
   "claude-opus-4-8": {
    "input": 5,
    "output": 25,
    "cache_read": 0.5,
-   "cache_write": 6.25
+   "cache_write": 6.25,
+   "meta": {
+    "provider": "anthropic",
+    "name": "Claude Opus 4.8",
+    "input": [
+     "text",
+     "image",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1000000
+   }
   },
   "claude-opus-5": {
    "input": 5,
    "output": 25,
    "cache_read": 0.5,
-   "cache_write": 6.25
+   "cache_write": 6.25,
+   "meta": {
+    "provider": "anthropic",
+    "name": "Claude Opus 5",
+    "input": [
+     "text",
+     "image",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1000000
+   }
   },
   "claude-opus-5-5": {
    "input": 4,
    "output": 20,
    "cache_read": 0.2,
-   "cache_write": 5
+   "cache_write": 5,
+   "meta": {
+    "provider": "anthropic",
+    "name": "Claude Opus 5.5",
+    "input": [
+     "text",
+     "image",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1000000
+   }
   },
   "claude-sonnet-4-5": {
    "input": 3,
    "output": 15,
    "cache_read": 0.3,
-   "cache_write": 3.75
+   "cache_write": 3.75,
+   "meta": {
+    "provider": "anthropic",
+    "name": "Claude Sonnet 4.5 (latest)",
+    "input": [
+     "text",
+     "image",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 200000
+   }
   },
   "claude-sonnet-4-5-20250929": {
    "input": 3,
    "output": 15,
    "cache_read": 0.3,
-   "cache_write": 3.75
+   "cache_write": 3.75,
+   "meta": {
+    "provider": "anthropic",
+    "name": "Claude Sonnet 4.5",
+    "input": [
+     "text",
+     "image",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 200000
+   }
   },
   "claude-sonnet-4-6": {
    "input": 3,
    "output": 15,
    "cache_read": 0.3,
-   "cache_write": 3.75
+   "cache_write": 3.75,
+   "meta": {
+    "provider": "anthropic",
+    "name": "Claude Sonnet 4.6",
+    "input": [
+     "text",
+     "image",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1000000
+   }
   },
   "claude-sonnet-5": {
    "input": 2,
    "output": 10,
    "cache_read": 0.2,
-   "cache_write": 2.5
+   "cache_write": 2.5,
+   "meta": {
+    "provider": "anthropic",
+    "name": "Claude Sonnet 5",
+    "input": [
+     "text",
+     "image",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1000000
+   }
   },
   "claude-sonnet-5-5": {
    "input": 2,
    "output": 10,
    "cache_read": 0.1,
-   "cache_write": 2.5
+   "cache_write": 2.5,
+   "meta": {
+    "provider": "anthropic",
+    "name": "Claude Sonnet 5.5",
+    "input": [
+     "text",
+     "image",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1000000
+   }
   },
   "codestral-2508": {
    "input": 0.3,
    "output": 0.9,
-   "cache_read": 0.03
+   "cache_read": 0.03,
+   "meta": {
+    "provider": "mistral",
+    "name": "Codestral 25.08",
+    "input": [
+     "text",
+     "pdf"
+    ],
+    "tools": true,
+    "context": 256000
+   }
   },
   "codestral-latest": {
    "input": 0.3,
    "output": 0.9,
-   "cache_read": 0.03
+   "cache_read": 0.03,
+   "meta": {
+    "provider": "mistral",
+    "name": "Codestral (latest)",
+    "input": [
+     "text",
+     "pdf"
+    ],
+    "tools": true,
+    "open": true,
+    "context": 256000
+   }
   },
   "deep-research-max-preview-04-2026": {
    "input": 2,
@@ -144,7 +405,21 @@
      "output": 18,
      "cache_read": 0.4
     }
-   ]
+   ],
+   "meta": {
+    "provider": "google",
+    "name": "Deep Research Max Preview (Apr-21-2026)",
+    "input": [
+     "text",
+     "image",
+     "video",
+     "audio",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1048576
+   }
   },
   "deep-research-preview-04-2026": {
    "input": 2,
@@ -157,115 +432,385 @@
      "output": 18,
      "cache_read": 0.4
     }
-   ]
+   ],
+   "meta": {
+    "provider": "google",
+    "name": "Deep Research Preview (Apr-21-2026)",
+    "input": [
+     "text",
+     "image",
+     "video",
+     "audio",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1048576
+   }
   },
   "deepseek-flash": {
    "input": 0.15,
    "output": 0.6,
-   "cache_read": 0.003
+   "cache_read": 0.003,
+   "meta": {
+    "provider": "deepseek",
+    "name": "DeepSeek V4.1 Flash 1017",
+    "input": [
+     "text",
+     "image"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 1048576
+   }
   },
   "deepseek-r1": {
    "input": 0.574,
-   "output": 2.294
+   "output": 2.294,
+   "meta": {
+    "provider": "deepseek",
+    "name": "DeepSeek R1",
+    "input": [
+     "text"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 131072
+   }
   },
   "deepseek-r1-0528": {
    "input": 0.574,
-   "output": 2.294
+   "output": 2.294,
+   "meta": {
+    "provider": "deepseek",
+    "name": "DeepSeek R1 0528",
+    "input": [
+     "text"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 131072
+   }
   },
   "deepseek-r1-distill-llama-70b": {
    "input": 0.287,
-   "output": 0.861
+   "output": 0.861,
+   "meta": {
+    "provider": "deepseek",
+    "name": "DeepSeek R1 Distill Llama 70B",
+    "input": [
+     "text"
+    ],
+    "reasoning": true,
+    "context": 32768
+   }
   },
   "deepseek-r1-distill-llama-8b": {
    "input": 0,
-   "output": 0
+   "output": 0,
+   "meta": {
+    "provider": "deepseek",
+    "name": "DeepSeek R1 Distill Llama 8B",
+    "input": [
+     "text"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 32768
+   }
   },
   "deepseek-r1-distill-qwen-1-5b": {
    "input": 0,
-   "output": 0
+   "output": 0,
+   "meta": {
+    "provider": "deepseek",
+    "name": "DeepSeek R1 Distill Qwen 1.5B",
+    "input": [
+     "text"
+    ],
+    "reasoning": true,
+    "context": 32768
+   }
   },
   "deepseek-r1-distill-qwen-14b": {
    "input": 0.144,
-   "output": 0.431
+   "output": 0.431,
+   "meta": {
+    "provider": "deepseek",
+    "name": "DeepSeek R1 Distill Qwen 14B",
+    "input": [
+     "text"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 32768
+   }
   },
   "deepseek-r1-distill-qwen-32b": {
    "input": 0.287,
-   "output": 0.861
+   "output": 0.861,
+   "meta": {
+    "provider": "deepseek",
+    "name": "DeepSeek R1 Distill Qwen 32B",
+    "input": [
+     "text"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 32768
+   }
   },
   "deepseek-r1-distill-qwen-7b": {
    "input": 0.072,
-   "output": 0.144
+   "output": 0.144,
+   "meta": {
+    "provider": "deepseek",
+    "name": "DeepSeek R1 Distill Qwen 7B",
+    "input": [
+     "text"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 32768
+   }
   },
   "deepseek-v3": {
    "input": 0.287,
-   "output": 1.147
+   "output": 1.147,
+   "meta": {
+    "provider": "deepseek",
+    "name": "DeepSeek V3",
+    "input": [
+     "text"
+    ],
+    "tools": true,
+    "context": 65536
+   }
   },
   "deepseek-v3-1": {
    "input": 0.574,
-   "output": 1.721
+   "output": 1.721,
+   "meta": {
+    "provider": "deepseek",
+    "name": "DeepSeek V3.1",
+    "input": [
+     "text"
+    ],
+    "tools": true,
+    "context": 131072
+   }
   },
   "deepseek-v3-2-exp": {
    "input": 0.287,
-   "output": 0.431
+   "output": 0.431,
+   "meta": {
+    "provider": "deepseek",
+    "name": "DeepSeek V3.2 Exp",
+    "input": [
+     "text"
+    ],
+    "tools": true,
+    "context": 131072
+   }
   },
   "deepseek-v3.2": {
    "input": 0.299433,
-   "output": 0.449149
+   "output": 0.449149,
+   "meta": {
+    "provider": "deepseek",
+    "name": "DeepSeek V3.2",
+    "input": [
+     "text"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 131072
+   }
   },
   "deepseek-v4-1-flash-1017": {
    "input": 0.3,
    "output": 1.2,
-   "cache_read": 0.007
+   "cache_read": 0.007,
+   "meta": {
+    "provider": "deepseek",
+    "name": "DeepSeek V4.1 Flash 1017",
+    "input": [
+     "text",
+     "image"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 1048576
+   }
   },
   "deepseek-v4-1-flash-260910": {
    "input": 0.14972,
    "output": 0.59886,
-   "cache_read": 0.00299
+   "cache_read": 0.00299,
+   "meta": {
+    "provider": "deepseek",
+    "name": "DeepSeek V4.1 Flash",
+    "input": [
+     "text",
+     "image"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 1000000
+   }
   },
   "deepseek-v4-1-flash-261017": {
    "input": 0.14972,
    "output": 0.59886,
-   "cache_read": 0.00299
+   "cache_read": 0.00299,
+   "meta": {
+    "provider": "deepseek",
+    "name": "DeepSeek V4.1 Flash 1017",
+    "input": [
+     "text",
+     "image"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 1000000
+   }
   },
   "deepseek-v4-1-flash-economy-261017": {
    "input": 0.11977,
    "output": 0.47909,
-   "cache_read": 0.0024
+   "cache_read": 0.0024,
+   "meta": {
+    "provider": "deepseek",
+    "name": "DeepSeek V4.1 Flash 1017 Economy",
+    "input": [
+     "text",
+     "image"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 1000000
+   }
   },
   "deepseek-v4-flash": {
    "input": 0.15,
    "output": 0.6,
-   "cache_read": 0.003
+   "cache_read": 0.003,
+   "meta": {
+    "provider": "deepseek",
+    "name": "DeepSeek V4 Flash",
+    "input": [
+     "text",
+     "image"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 1048576
+   }
   },
   "deepseek-v4-flash-0731": {
    "input": 0.44,
    "output": 1.32,
-   "cache_read": 0.044
+   "cache_read": 0.044,
+   "meta": {
+    "provider": "deepseek",
+    "name": "DeepSeek V4 Flash 0731",
+    "input": [
+     "text"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 1000000
+   }
   },
   "deepseek-v4-flash-ga-260731": {
    "input": 0.4453,
    "output": 1.3359,
-   "cache_read": 0.01484
+   "cache_read": 0.01484,
+   "meta": {
+    "provider": "deepseek",
+    "name": "DeepSeek V4 Flash 0731",
+    "input": [
+     "text"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 1000000
+   }
   },
   "deepseek-v4-flash-vision-exp": {
    "input": 0.15,
    "output": 0.6,
-   "cache_read": 0.003
+   "cache_read": 0.003,
+   "meta": {
+    "provider": "deepseek",
+    "name": "DeepSeek V4 Flash Vision Exp",
+    "input": [
+     "text",
+     "image"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 1048576
+   }
   },
   "deepseek-v4-pro": {
    "input": 0.66,
    "output": 1.98,
-   "cache_read": 0.022
+   "cache_read": 0.022,
+   "meta": {
+    "provider": "deepseek",
+    "name": "DeepSeek V4 Pro",
+    "input": [
+     "text"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 1048576
+   }
   },
   "deepseek-v4-pro-ga-260813": {
    "input": 1.3359,
    "output": 4.00771,
-   "cache_read": 0.04453
+   "cache_read": 0.04453,
+   "meta": {
+    "provider": "deepseek",
+    "name": "DeepSeek V4 Pro 0813",
+    "input": [
+     "text"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 1000000
+   }
   },
   "deepseek-v4.1-flash": {
    "input": 0.29754,
    "output": 1.19015,
-   "cache_read": 0.01488
+   "cache_read": 0.01488,
+   "meta": {
+    "provider": "deepseek",
+    "name": "DeepSeek V4.1 Flash",
+    "input": [
+     "text",
+     "image"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 1000000
+   }
   },
   "doubao-seed-2-0-lite-260428": {
    "input": 0.08906,
@@ -284,7 +829,20 @@
      "output": 1.60308,
      "cache_read": 0.05344
     }
-   ]
+   ],
+   "meta": {
+    "provider": "volcengine",
+    "name": "Seed 2.0 Lite",
+    "input": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 256000
+   }
   },
   "doubao-seed-2-0-mini-260428": {
    "input": 0.02969,
@@ -303,7 +861,20 @@
      "output": 1.18747,
      "cache_read": 0.02375
     }
-   ]
+   ],
+   "meta": {
+    "provider": "volcengine",
+    "name": "Seed 2.0 Mini",
+    "input": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 256000
+   }
   },
   "doubao-seed-2-0-pro-260215": {
    "input": 0.47499,
@@ -322,27 +893,88 @@
      "output": 7.12482,
      "cache_read": 0.28499
     }
-   ]
+   ],
+   "meta": {
+    "provider": "volcengine",
+    "name": "Seed 2.0 Pro",
+    "input": [
+     "text",
+     "image",
+     "video"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 256000
+   }
   },
   "doubao-seed-2-1-lite-260915": {
    "input": 0.11977,
    "output": 0.40423,
-   "cache_read": 0.02395
+   "cache_read": 0.02395,
+   "meta": {
+    "provider": "volcengine",
+    "name": "Seed 2.1 Lite",
+    "input": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1024000
+   }
   },
   "doubao-seed-2-1-pro-260628": {
    "input": 0.8906,
    "output": 4.45301,
-   "cache_read": 0.17812
+   "cache_read": 0.17812,
+   "meta": {
+    "provider": "volcengine",
+    "name": "Seed 2.1 Pro",
+    "input": [
+     "text",
+     "image",
+     "video"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 256000
+   }
   },
   "doubao-seed-2-1-pro-260915": {
    "input": 0.8983,
    "output": 4.49149,
-   "cache_read": 0.17966
+   "cache_read": 0.17966,
+   "meta": {
+    "provider": "volcengine",
+    "name": "Seed 2.1 Pro",
+    "input": [
+     "text",
+     "image",
+     "video"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1024000
+   }
   },
   "doubao-seed-2-1-turbo-260628": {
    "input": 0.4453,
    "output": 2.22651,
-   "cache_read": 0.08906
+   "cache_read": 0.08906,
+   "meta": {
+    "provider": "volcengine",
+    "name": "Seed 2.1 Turbo",
+    "input": [
+     "text",
+     "image",
+     "video"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 256000
+   }
   },
   "doubao-seed-character-260628": {
    "input": 0.11875,
@@ -355,30 +987,111 @@
      "output": 0.8906,
      "cache_read": 0.02375
     }
-   ]
+   ],
+   "meta": {
+    "provider": "volcengine",
+    "name": "Seed Character",
+    "input": [
+     "text",
+     "image",
+     "video"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 128000
+   }
   },
   "doubao-seed-evolving": {
    "input": 0.8906,
    "output": 4.45301,
-   "cache_read": 0.17812
+   "cache_read": 0.17812,
+   "meta": {
+    "provider": "volcengine",
+    "name": "Seed Evolving",
+    "input": [
+     "text",
+     "image",
+     "video"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1024000
+   }
+  },
+  "doubao-seed-translation-250915": {
+   "input": 0.17989,
+   "output": 0.53966,
+   "meta": {
+    "provider": "volcengine",
+    "name": "Seed Translation",
+    "input": [
+     "text"
+    ],
+    "context": 4000
+   }
   },
   "gemini-2.5-flash": {
    "input": 0.3,
    "output": 2.5,
-   "cache_read": 0.03
+   "cache_read": 0.03,
+   "meta": {
+    "provider": "google",
+    "name": "Gemini 2.5 Flash",
+    "input": [
+     "text",
+     "image",
+     "audio",
+     "video",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1048576
+   }
   },
   "gemini-2.5-flash-image": {
    "input": 0.3,
-   "output": 2.5
+   "output": 2.5,
+   "meta": {
+    "provider": "google",
+    "name": "Nano Banana",
+    "input": [
+     "text",
+     "image"
+    ],
+    "context": 65536
+   }
   },
   "gemini-2.5-flash-lite": {
    "input": 0.1,
    "output": 0.4,
-   "cache_read": 0.01
+   "cache_read": 0.01,
+   "meta": {
+    "provider": "google",
+    "name": "Gemini 2.5 Flash-Lite",
+    "input": [
+     "text",
+     "image",
+     "audio",
+     "video",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1048576
+   }
   },
   "gemini-2.5-flash-preview-tts": {
    "input": 0.5,
-   "output": 10
+   "output": 10,
+   "meta": {
+    "provider": "google",
+    "name": "Gemini 2.5 Flash Preview TTS",
+    "input": [
+     "text"
+    ],
+    "context": 8192
+   }
   },
   "gemini-2.5-pro": {
    "input": 1.25,
@@ -391,41 +1104,148 @@
      "output": 15,
      "cache_read": 0.25
     }
-   ]
+   ],
+   "meta": {
+    "provider": "google",
+    "name": "Gemini 2.5 Pro",
+    "input": [
+     "text",
+     "image",
+     "audio",
+     "video",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1048576
+   }
   },
   "gemini-2.5-pro-preview-tts": {
    "input": 1,
-   "output": 20
+   "output": 20,
+   "meta": {
+    "provider": "google",
+    "name": "Gemini 2.5 Pro Preview TTS",
+    "input": [
+     "text"
+    ],
+    "context": 8192
+   }
   },
   "gemini-3-flash-preview": {
    "input": 0.5,
    "output": 3,
-   "cache_read": 0.05
+   "cache_read": 0.05,
+   "meta": {
+    "provider": "google",
+    "name": "Gemini 3 Flash Preview",
+    "input": [
+     "text",
+     "image",
+     "video",
+     "audio",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1048576
+   }
   },
   "gemini-3-pro-image": {
    "input": 2,
-   "output": 12
+   "output": 12,
+   "meta": {
+    "provider": "google",
+    "name": "Nano Banana Pro",
+    "input": [
+     "text",
+     "image"
+    ],
+    "reasoning": true,
+    "context": 65536
+   }
   },
   "gemini-3.1-flash-image": {
    "input": 0.5,
-   "output": 3
+   "output": 3,
+   "meta": {
+    "provider": "google",
+    "name": "Nano Banana 2",
+    "input": [
+     "text",
+     "image",
+     "video",
+     "pdf"
+    ],
+    "reasoning": true,
+    "context": 131072
+   }
   },
   "gemini-3.1-flash-lite": {
    "input": 0.25,
    "output": 1.5,
-   "cache_read": 0.025
+   "cache_read": 0.025,
+   "meta": {
+    "provider": "google",
+    "name": "Gemini 3.1 Flash Lite",
+    "input": [
+     "text",
+     "image",
+     "video",
+     "audio",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1048576
+   }
   },
   "gemini-3.1-flash-lite-image": {
    "input": 0.25,
-   "output": 1.5
+   "output": 1.5,
+   "meta": {
+    "provider": "google",
+    "name": "Nano Banana 2 Lite",
+    "input": [
+     "text",
+     "image",
+     "video",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 65536
+   }
   },
   "gemini-3.1-flash-live-preview": {
    "input": 0.75,
-   "output": 4.5
+   "output": 4.5,
+   "meta": {
+    "provider": "google",
+    "name": "Gemini 3.1 Flash Live Preview",
+    "input": [
+     "text",
+     "image",
+     "video",
+     "audio"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 131072
+   }
   },
   "gemini-3.1-flash-tts-preview": {
    "input": 1,
-   "output": 20
+   "output": 20,
+   "meta": {
+    "provider": "google",
+    "name": "Gemini 3.1 Flash TTS Preview",
+    "input": [
+     "text"
+    ],
+    "reasoning": true,
+    "context": 8192
+   }
   },
   "gemini-3.1-pro-preview": {
    "input": 2,
@@ -438,7 +1258,21 @@
      "output": 18,
      "cache_read": 0.4
     }
-   ]
+   ],
+   "meta": {
+    "provider": "google",
+    "name": "Gemini 3.1 Pro Preview",
+    "input": [
+     "text",
+     "image",
+     "video",
+     "audio",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1048576
+   }
   },
   "gemini-3.1-pro-preview-customtools": {
    "input": 2,
@@ -451,74 +1285,270 @@
      "output": 18,
      "cache_read": 0.4
     }
-   ]
+   ],
+   "meta": {
+    "provider": "google",
+    "name": "Gemini 3.1 Pro Preview Custom Tools",
+    "input": [
+     "text",
+     "image",
+     "video",
+     "audio",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1048576
+   }
   },
   "gemini-3.5-flash": {
    "input": 1.5,
    "output": 9,
-   "cache_read": 0.15
+   "cache_read": 0.15,
+   "meta": {
+    "provider": "google",
+    "name": "Gemini 3.5 Flash",
+    "input": [
+     "text",
+     "image",
+     "video",
+     "audio",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1048576
+   }
   },
   "gemini-3.5-flash-lite": {
    "input": 0.3,
    "output": 2.5,
-   "cache_read": 0.03
+   "cache_read": 0.03,
+   "meta": {
+    "provider": "google",
+    "name": "Gemini 3.5 Flash Lite",
+    "input": [
+     "text",
+     "image",
+     "video",
+     "audio",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1048576
+   }
   },
   "gemini-3.5-live-translate-preview": {
    "input": 3.5,
-   "output": 21
+   "output": 21,
+   "meta": {
+    "provider": "google",
+    "name": "Gemini 3.5 Live Translate Preview",
+    "input": [
+     "audio"
+    ],
+    "context": 16384
+   }
   },
   "gemini-3.6-flash": {
    "input": 0.75,
    "output": 3.75,
-   "cache_read": 0.075
+   "cache_read": 0.075,
+   "meta": {
+    "provider": "google",
+    "name": "Gemini 3.6 Flash",
+    "input": [
+     "text",
+     "image",
+     "video",
+     "audio",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1048576
+   }
   },
   "gemini-3.7-flash": {
    "input": 0.75,
    "output": 3.75,
-   "cache_read": 0.075
+   "cache_read": 0.075,
+   "meta": {
+    "provider": "google",
+    "name": "Gemini 3.7 Flash",
+    "input": [
+     "text",
+     "image",
+     "video",
+     "audio",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1048576
+   }
   },
   "gemini-3.8-flash": {
    "input": 0.75,
    "output": 3.75,
-   "cache_read": 0.075
+   "cache_read": 0.075,
+   "meta": {
+    "provider": "google",
+    "name": "Gemini 3.8 Flash",
+    "input": [
+     "text",
+     "image",
+     "video",
+     "audio",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1048576
+   }
   },
   "gemini-4-argon": {
    "input": 2,
    "output": 10,
-   "cache_read": 0.1
+   "cache_read": 0.1,
+   "meta": {
+    "provider": "google",
+    "name": "Gemini 4 Argon",
+    "input": [
+     "text",
+     "image",
+     "video",
+     "audio",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1048576
+   }
   },
   "gemini-4-carbon": {
    "input": 2,
    "output": 10,
-   "cache_read": 0.1
+   "cache_read": 0.1,
+   "meta": {
+    "provider": "google",
+    "name": "Gemini 4 Carbon",
+    "input": [
+     "text",
+     "image",
+     "video",
+     "audio",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1048576
+   }
   },
   "gemini-4-hydrogen": {
    "input": 1.5,
    "output": 7.5,
-   "cache_read": 0.075
+   "cache_read": 0.075,
+   "meta": {
+    "provider": "google",
+    "name": "Gemini 4 Hydrogen",
+    "input": [
+     "text",
+     "image",
+     "video",
+     "audio",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1048576
+   }
   },
   "gemini-4-neon": {
    "input": 3,
    "output": 15,
-   "cache_read": 0.15
+   "cache_read": 0.15,
+   "meta": {
+    "provider": "google",
+    "name": "Gemini 4 Neon",
+    "input": [
+     "text",
+     "image",
+     "video",
+     "audio",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1048576
+   }
   },
   "gemini-embedding-001": {
    "input": 0.15,
-   "output": 0
+   "output": 0,
+   "meta": {
+    "provider": "google",
+    "name": "Gemini Embedding 001",
+    "input": [
+     "text"
+    ],
+    "context": 2048
+   }
   },
   "gemini-embedding-2": {
    "input": 0.2,
-   "output": 0
+   "output": 0,
+   "meta": {
+    "provider": "google",
+    "name": "Gemini Embedding 2",
+    "input": [
+     "text",
+     "image",
+     "audio",
+     "video",
+     "pdf"
+    ],
+    "context": 8192
+   }
   },
   "gemini-flash-latest": {
    "input": 0.75,
    "output": 3.75,
-   "cache_read": 0.075
+   "cache_read": 0.075,
+   "meta": {
+    "provider": "google",
+    "name": "Gemini Flash Latest",
+    "input": [
+     "text",
+     "image",
+     "video",
+     "audio",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1048576
+   }
   },
   "gemini-flash-lite-latest": {
    "input": 0.3,
    "output": 2.5,
-   "cache_read": 0.03
+   "cache_read": 0.03,
+   "meta": {
+    "provider": "google",
+    "name": "Gemini Flash-Lite Latest",
+    "input": [
+     "text",
+     "image",
+     "video",
+     "audio",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1048576
+   }
   },
   "gemini-pro-latest": {
    "input": 2,
@@ -531,25 +1561,84 @@
      "output": 18,
      "cache_read": 0.4
     }
-   ]
+   ],
+   "meta": {
+    "provider": "google",
+    "name": "Gemini Pro Latest",
+    "input": [
+     "text",
+     "image",
+     "video",
+     "audio",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1048576
+   }
   },
   "gemma-4-26b-a4b-it": {
    "input": 0,
-   "output": 0
+   "output": 0,
+   "meta": {
+    "provider": "google",
+    "name": "Gemma 4 26B A4B IT",
+    "input": [
+     "text",
+     "image"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 262144
+   }
   },
   "gemma-4-31b-it": {
    "input": 0,
-   "output": 0
+   "output": 0,
+   "meta": {
+    "provider": "google",
+    "name": "Gemma 4 31B IT",
+    "input": [
+     "text",
+     "image"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 262144
+   }
   },
   "glm-4-32b-0414-128k": {
    "input": 0.1,
-   "output": 0.1
+   "output": 0.1,
+   "meta": {
+    "provider": "zhipuai",
+    "name": "GLM-4-32B-0414-128K",
+    "input": [
+     "text"
+    ],
+    "tools": true,
+    "open": true,
+    "context": 128000
+   }
   },
   "glm-4.5": {
    "input": 0.6,
    "output": 2.2,
    "cache_read": 0.11,
-   "cache_write": 0
+   "cache_write": 0,
+   "meta": {
+    "provider": "zhipuai",
+    "name": "GLM-4.5",
+    "input": [
+     "text"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 131072
+   }
   },
   "glm-4.5-air": {
    "input": 0.11952,
@@ -564,13 +1653,34 @@
      "cache_read": 0.03585,
      "cache_write": 0
     }
-   ]
+   ],
+   "meta": {
+    "provider": "zhipuai",
+    "name": "GLM-4.5-Air",
+    "input": [
+     "text"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 131072
+   }
   },
   "glm-4.5-flash": {
    "input": 0,
    "output": 0,
    "cache_read": 0,
-   "cache_write": 0
+   "cache_write": 0,
+   "meta": {
+    "provider": "zhipuai",
+    "name": "GLM-4.5-Flash",
+    "input": [
+     "text"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 131072
+   }
   },
   "glm-4.5v": {
    "input": 0.29879,
@@ -585,13 +1695,37 @@
      "cache_read": 0.11952,
      "cache_write": 0
     }
-   ]
+   ],
+   "meta": {
+    "provider": "zhipuai",
+    "name": "GLM-4.5V",
+    "input": [
+     "text",
+     "image",
+     "video"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 64000
+   }
   },
   "glm-4.6": {
    "input": 0.6,
    "output": 2.2,
    "cache_read": 0.11,
-   "cache_write": 0
+   "cache_write": 0,
+   "meta": {
+    "provider": "zhipuai",
+    "name": "GLM-4.6",
+    "input": [
+     "text"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 204800
+   }
   },
   "glm-4.6v": {
    "input": 0.1494,
@@ -606,13 +1740,39 @@
      "cache_read": 0.05976,
      "cache_write": 0
     }
-   ]
+   ],
+   "meta": {
+    "provider": "zhipuai",
+    "name": "GLM-4.6V",
+    "input": [
+     "text",
+     "image",
+     "video"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 128000
+   }
   },
   "glm-4.6v-flash": {
    "input": 0,
    "output": 0,
    "cache_read": 0,
-   "cache_write": 0
+   "cache_write": 0,
+   "meta": {
+    "provider": "zhipuai",
+    "name": "GLM-4.6V-Flash",
+    "input": [
+     "text",
+     "image",
+     "video"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 128000
+   }
   },
   "glm-4.7": {
    "input": 0.44819,
@@ -627,19 +1787,52 @@
      "cache_read": 0.11952,
      "cache_write": 0
     }
-   ]
+   ],
+   "meta": {
+    "provider": "zhipuai",
+    "name": "GLM-4.7",
+    "input": [
+     "text"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 204800
+   }
   },
   "glm-4.7-flash": {
    "input": 0,
    "output": 0,
    "cache_read": 0,
-   "cache_write": 0
+   "cache_write": 0,
+   "meta": {
+    "provider": "zhipuai",
+    "name": "GLM-4.7-Flash",
+    "input": [
+     "text"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 200000
+   }
   },
   "glm-4.7-flashx": {
    "input": 0.0747,
    "output": 0.44819,
    "cache_read": 0.01494,
-   "cache_write": 0
+   "cache_write": 0,
+   "meta": {
+    "provider": "zhipuai",
+    "name": "GLM-4.7-FlashX",
+    "input": [
+     "text"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 200000
+   }
   },
   "glm-5": {
    "input": 0.59758,
@@ -654,28 +1847,85 @@
      "cache_read": 0.22409,
      "cache_write": 0
     }
-   ]
+   ],
+   "meta": {
+    "provider": "zhipuai",
+    "name": "GLM-5",
+    "input": [
+     "text"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 204800
+   }
   },
   "glm-5-2": {
    "input": 1.4,
    "output": 4.4,
-   "cache_read": 0.14
+   "cache_read": 0.14,
+   "meta": {
+    "provider": "zhipuai",
+    "name": "GLM-5.2",
+    "input": [
+     "text"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 1048576
+   }
   },
   "glm-5-2-260617": {
    "input": 1.18747,
    "output": 4.15615,
-   "cache_read": 0.29687
+   "cache_read": 0.29687,
+   "meta": {
+    "provider": "zhipuai",
+    "name": "GLM-5.2",
+    "input": [
+     "text"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 1000000
+   }
   },
   "glm-5-3-flash-260828": {
    "input": 0.11875,
    "output": 0.41563,
-   "cache_read": 0.03414
+   "cache_read": 0.03414,
+   "meta": {
+    "provider": "zhipuai",
+    "name": "GLM-5.3-Flash",
+    "input": [
+     "text",
+     "image",
+     "video",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 1000000
+   }
   },
   "glm-5-turbo": {
    "input": 1.2,
    "output": 4,
    "cache_read": 0.24,
-   "cache_write": 0
+   "cache_write": 0,
+   "meta": {
+    "provider": "zhipuai",
+    "name": "GLM-5-Turbo",
+    "input": [
+     "text"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 200000
+   }
   },
   "glm-5.1": {
    "input": 0.89637,
@@ -690,42 +1940,127 @@
      "cache_read": 0.29879,
      "cache_write": 0
     }
-   ]
+   ],
+   "meta": {
+    "provider": "zhipuai",
+    "name": "GLM-5.1",
+    "input": [
+     "text"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 200000
+   }
   },
   "glm-5.2": {
    "input": 1.19516,
    "output": 4.18306,
    "cache_read": 0.29879,
-   "cache_write": 0
+   "cache_write": 0,
+   "meta": {
+    "provider": "zhipuai",
+    "name": "GLM-5.2",
+    "input": [
+     "text"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 1000000
+   }
   },
   "glm-5.3": {
    "input": 1.19516,
    "output": 4.18306,
    "cache_read": 0.29879,
-   "cache_write": 0
+   "cache_write": 0,
+   "meta": {
+    "provider": "zhipuai",
+    "name": "GLM-5.3",
+    "input": [
+     "text"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 1000000
+   }
   },
   "glm-5.3-flash": {
    "input": 0.11952,
    "output": 0.41831,
    "cache_read": 0.03436,
-   "cache_write": 0
+   "cache_write": 0,
+   "meta": {
+    "provider": "zhipuai",
+    "name": "GLM-5.3-Flash",
+    "input": [
+     "text",
+     "image",
+     "video",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 1000000
+   }
   },
   "glm-5.3-flashx": {
    "input": 0.29879,
    "output": 1.04577,
    "cache_read": 0.08516,
-   "cache_write": 0
+   "cache_write": 0,
+   "meta": {
+    "provider": "zhipuai",
+    "name": "GLM-5.3-FlashX",
+    "input": [
+     "text",
+     "image",
+     "video",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 1000000
+   }
   },
   "glm-5.3-flashx-legal": {
    "input": 0.29943,
    "output": 1.04801,
    "cache_read": 0.08534,
-   "cache_write": 0
+   "cache_write": 0,
+   "meta": {
+    "provider": "zhipuai",
+    "name": "GLM-5.3-FlashX-Legal",
+    "input": [
+     "text",
+     "image",
+     "video",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1000000
+   }
   },
   "glm-5.3-prime": {
    "input": 2.8,
    "output": 8.8,
-   "cache_read": 0.56
+   "cache_read": 0.56,
+   "meta": {
+    "provider": "zhipuai",
+    "name": "GLM-5.3 Prime",
+    "input": [
+     "text"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 1000000
+   }
   },
   "glm-5v-turbo": {
    "input": 0.74698,
@@ -740,75 +2075,241 @@
      "cache_read": 0.26891,
      "cache_write": 0
     }
-   ]
+   ],
+   "meta": {
+    "provider": "zhipuai",
+    "name": "GLM-5V-Turbo",
+    "input": [
+     "text",
+     "image",
+     "video",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 200000
+   }
   },
   "gpt-4.1": {
    "input": 2,
    "output": 8,
-   "cache_read": 0.5
+   "cache_read": 0.5,
+   "meta": {
+    "provider": "openai",
+    "name": "GPT-4.1",
+    "input": [
+     "text",
+     "image",
+     "pdf"
+    ],
+    "tools": true,
+    "context": 1047576
+   }
   },
   "gpt-4.1-mini": {
    "input": 0.4,
    "output": 1.6,
-   "cache_read": 0.1
+   "cache_read": 0.1,
+   "meta": {
+    "provider": "openai",
+    "name": "GPT-4.1 mini",
+    "input": [
+     "text",
+     "image",
+     "pdf"
+    ],
+    "tools": true,
+    "context": 1047576
+   }
   },
   "gpt-4o": {
    "input": 2.5,
    "output": 10,
-   "cache_read": 1.25
+   "cache_read": 1.25,
+   "meta": {
+    "provider": "openai",
+    "name": "GPT-4o",
+    "input": [
+     "text",
+     "image",
+     "pdf"
+    ],
+    "tools": true,
+    "context": 128000
+   }
   },
   "gpt-4o-2024-08-06": {
    "input": 2.5,
    "output": 10,
-   "cache_read": 1.25
+   "cache_read": 1.25,
+   "meta": {
+    "provider": "openai",
+    "name": "GPT-4o (2024-08-06)",
+    "input": [
+     "text",
+     "image"
+    ],
+    "tools": true,
+    "context": 128000
+   }
   },
   "gpt-4o-2024-11-20": {
    "input": 2.5,
    "output": 10,
-   "cache_read": 1.25
+   "cache_read": 1.25,
+   "meta": {
+    "provider": "openai",
+    "name": "GPT-4o (2024-11-20)",
+    "input": [
+     "text",
+     "image"
+    ],
+    "tools": true,
+    "context": 128000
+   }
   },
   "gpt-4o-mini": {
    "input": 0.15,
    "output": 0.6,
-   "cache_read": 0.075
+   "cache_read": 0.075,
+   "meta": {
+    "provider": "openai",
+    "name": "GPT-4o mini",
+    "input": [
+     "text",
+     "image",
+     "pdf"
+    ],
+    "tools": true,
+    "context": 128000
+   }
   },
   "gpt-5": {
    "input": 1.25,
    "output": 10,
-   "cache_read": 0.125
+   "cache_read": 0.125,
+   "meta": {
+    "provider": "openai",
+    "name": "GPT-5",
+    "input": [
+     "text",
+     "image"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 400000
+   }
   },
   "gpt-5-mini": {
    "input": 0.25,
    "output": 2,
-   "cache_read": 0.025
+   "cache_read": 0.025,
+   "meta": {
+    "provider": "openai",
+    "name": "GPT-5 Mini",
+    "input": [
+     "text",
+     "image"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 400000
+   }
   },
   "gpt-5-nano": {
    "input": 0.05,
    "output": 0.4,
-   "cache_read": 0.005
+   "cache_read": 0.005,
+   "meta": {
+    "provider": "openai",
+    "name": "GPT-5 Nano",
+    "input": [
+     "text",
+     "image"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 400000
+   }
   },
   "gpt-5-pro": {
    "input": 15,
-   "output": 120
+   "output": 120,
+   "meta": {
+    "provider": "openai",
+    "name": "GPT-5 Pro",
+    "input": [
+     "text",
+     "image"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 400000
+   }
   },
   "gpt-5.1": {
    "input": 1.25,
    "output": 10,
-   "cache_read": 0.125
+   "cache_read": 0.125,
+   "meta": {
+    "provider": "openai",
+    "name": "GPT-5.1",
+    "input": [
+     "text",
+     "image"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 400000
+   }
   },
   "gpt-5.2": {
    "input": 1.75,
    "output": 14,
-   "cache_read": 0.175
+   "cache_read": 0.175,
+   "meta": {
+    "provider": "openai",
+    "name": "GPT-5.2",
+    "input": [
+     "text",
+     "image"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 400000
+   }
   },
   "gpt-5.2-pro": {
    "input": 21,
-   "output": 168
+   "output": 168,
+   "meta": {
+    "provider": "openai",
+    "name": "GPT-5.2 Pro",
+    "input": [
+     "text",
+     "image"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 400000
+   }
   },
   "gpt-5.3-codex": {
    "input": 1.75,
    "output": 14,
-   "cache_read": 0.175
+   "cache_read": 0.175,
+   "meta": {
+    "provider": "openai",
+    "name": "GPT-5.3 Codex",
+    "input": [
+     "text",
+     "image",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 400000
+   }
   },
   "gpt-5.4": {
    "input": 2.5,
@@ -821,17 +2322,51 @@
      "output": 22.5,
      "cache_read": 0.5
     }
-   ]
+   ],
+   "meta": {
+    "provider": "openai",
+    "name": "GPT-5.4",
+    "input": [
+     "text",
+     "image",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1050000
+   }
   },
   "gpt-5.4-mini": {
    "input": 0.75,
    "output": 4.5,
-   "cache_read": 0.075
+   "cache_read": 0.075,
+   "meta": {
+    "provider": "openai",
+    "name": "GPT-5.4 mini",
+    "input": [
+     "text",
+     "image"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 400000
+   }
   },
   "gpt-5.4-nano": {
    "input": 0.2,
    "output": 1.25,
-   "cache_read": 0.02
+   "cache_read": 0.02,
+   "meta": {
+    "provider": "openai",
+    "name": "GPT-5.4 nano",
+    "input": [
+     "text",
+     "image"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 400000
+   }
   },
   "gpt-5.4-pro": {
    "input": 30,
@@ -842,7 +2377,18 @@
      "input": 60,
      "output": 270
     }
-   ]
+   ],
+   "meta": {
+    "provider": "openai",
+    "name": "GPT-5.4 Pro",
+    "input": [
+     "text",
+     "image"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1050000
+   }
   },
   "gpt-5.5": {
    "input": 5,
@@ -855,7 +2401,19 @@
      "output": 45,
      "cache_read": 1
     }
-   ]
+   ],
+   "meta": {
+    "provider": "openai",
+    "name": "GPT-5.5",
+    "input": [
+     "text",
+     "image",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1050000
+   }
   },
   "gpt-5.5-pro": {
    "input": 30,
@@ -866,7 +2424,19 @@
      "input": 60,
      "output": 270
     }
-   ]
+   ],
+   "meta": {
+    "provider": "openai",
+    "name": "GPT-5.5 Pro",
+    "input": [
+     "text",
+     "image",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1050000
+   }
   },
   "gpt-5.6": {
    "input": 4,
@@ -881,7 +2451,19 @@
      "cache_read": 0.8,
      "cache_write": 10
     }
-   ]
+   ],
+   "meta": {
+    "provider": "openai",
+    "name": "GPT-5.6",
+    "input": [
+     "text",
+     "image",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1050000
+   }
   },
   "gpt-5.6-luna": {
    "input": 0.2,
@@ -896,7 +2478,19 @@
      "cache_read": 0.04,
      "cache_write": 0.5
     }
-   ]
+   ],
+   "meta": {
+    "provider": "openai",
+    "name": "GPT-5.6 Luna",
+    "input": [
+     "text",
+     "image",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1050000
+   }
   },
   "gpt-5.6-sol": {
    "input": 4,
@@ -911,7 +2505,19 @@
      "cache_read": 0.8,
      "cache_write": 10
     }
-   ]
+   ],
+   "meta": {
+    "provider": "openai",
+    "name": "GPT-5.6 Sol",
+    "input": [
+     "text",
+     "image",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1050000
+   }
   },
   "gpt-5.6-terra": {
    "input": 2,
@@ -926,7 +2532,19 @@
      "cache_read": 0.4,
      "cache_write": 5
     }
-   ]
+   ],
+   "meta": {
+    "provider": "openai",
+    "name": "GPT-5.6 Terra",
+    "input": [
+     "text",
+     "image",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1050000
+   }
   },
   "gpt-6-astra": {
    "input": 10,
@@ -941,7 +2559,19 @@
      "cache_read": 2,
      "cache_write": 25
     }
-   ]
+   ],
+   "meta": {
+    "provider": "openai",
+    "name": "GPT-6 Astra",
+    "input": [
+     "text",
+     "image",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1050000
+   }
   },
   "gpt-6-astra-healthcare": {
    "input": 10,
@@ -954,7 +2584,19 @@
      "output": 75,
      "cache_read": 2
     }
-   ]
+   ],
+   "meta": {
+    "provider": "openai",
+    "name": "GPT-6 Astra Healthcare",
+    "input": [
+     "text",
+     "image",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1050000
+   }
   },
   "gpt-6-luna": {
    "input": 0.1,
@@ -969,7 +2611,19 @@
      "cache_read": 0.02,
      "cache_write": 0.25
     }
-   ]
+   ],
+   "meta": {
+    "provider": "openai",
+    "name": "GPT-6 Luna",
+    "input": [
+     "text",
+     "image",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1050000
+   }
   },
   "gpt-6-sol": {
    "input": 2,
@@ -984,7 +2638,19 @@
      "cache_read": 0.4,
      "cache_write": 5
     }
-   ]
+   ],
+   "meta": {
+    "provider": "openai",
+    "name": "GPT-6 Sol",
+    "input": [
+     "text",
+     "image",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1050000
+   }
   },
   "gpt-6.1-sol": {
    "input": 2,
@@ -999,7 +2665,19 @@
      "cache_read": 0.2,
      "cache_write": 5
     }
-   ]
+   ],
+   "meta": {
+    "provider": "openai",
+    "name": "GPT-6.1 Sol",
+    "input": [
+     "text",
+     "image",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1050000
+   }
   },
   "gpt-6.1-sol-healthcare": {
    "input": 2,
@@ -1012,7 +2690,19 @@
      "output": 15,
      "cache_read": 0.2
     }
-   ]
+   ],
+   "meta": {
+    "provider": "openai",
+    "name": "GPT-6.1 Sol Healthcare",
+    "input": [
+     "text",
+     "image",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1050000
+   }
   },
   "gpt-6.1-terra": {
    "input": 1,
@@ -1027,7 +2717,19 @@
      "cache_read": 0.1,
      "cache_write": 2.5
     }
-   ]
+   ],
+   "meta": {
+    "provider": "openai",
+    "name": "GPT-6.1 Terra",
+    "input": [
+     "text",
+     "image",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1050000
+   }
   },
   "gpt-6.2-astra": {
    "input": 8,
@@ -1042,7 +2744,19 @@
      "cache_read": 0.8,
      "cache_write": 20
     }
-   ]
+   ],
+   "meta": {
+    "provider": "openai",
+    "name": "GPT-6.2 Astra",
+    "input": [
+     "text",
+     "image",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1050000
+   }
   },
   "gpt-6.2-astra-healthcare": {
    "input": 8,
@@ -1057,7 +2771,19 @@
      "cache_read": 0.8,
      "cache_write": 20
     }
-   ]
+   ],
+   "meta": {
+    "provider": "openai",
+    "name": "GPT-6.2 Astra Healthcare",
+    "input": [
+     "text",
+     "image",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1050000
+   }
   },
   "gpt-6.2-sol": {
    "input": 2,
@@ -1072,7 +2798,19 @@
      "cache_read": 0.2,
      "cache_write": 5
     }
-   ]
+   ],
+   "meta": {
+    "provider": "openai",
+    "name": "GPT-6.2 Sol",
+    "input": [
+     "text",
+     "image",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1050000
+   }
   },
   "gpt-6.2-sol-healthcare": {
    "input": 2,
@@ -1087,7 +2825,19 @@
      "cache_read": 0.2,
      "cache_write": 5
     }
-   ]
+   ],
+   "meta": {
+    "provider": "openai",
+    "name": "GPT-6.2 Sol Healthcare",
+    "input": [
+     "text",
+     "image",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1050000
+   }
   },
   "gpt-daybreak-blue-latest": {
    "input": 4,
@@ -1102,18 +2852,49 @@
      "cache_read": 0.8,
      "cache_write": 10
     }
-   ]
+   ],
+   "meta": {
+    "provider": "openai",
+    "name": "Daybreak Blue",
+    "input": [
+     "text",
+     "image",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1050000
+   }
   },
   "gpt-daybreak-red-latest": {
    "input": 12.5,
    "output": 75,
    "cache_read": 1.25,
-   "cache_write": 15.625
+   "cache_write": 15.625,
+   "meta": {
+    "provider": "openai",
+    "name": "Daybreak Red",
+    "input": [
+     "text",
+     "image"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 400000
+   }
   },
   "gpt-image-1.5": {
    "input": 5,
    "output": 10,
-   "cache_read": 1.25
+   "cache_read": 1.25,
+   "meta": {
+    "provider": "openai",
+    "name": "gpt-image-1.5",
+    "input": [
+     "text",
+     "image"
+    ]
+   }
   },
   "grok-4.20-0309-non-reasoning": {
    "input": 1.25,
@@ -1126,7 +2907,18 @@
      "output": 5,
      "cache_read": 0.4
     }
-   ]
+   ],
+   "meta": {
+    "provider": "xai",
+    "name": "Grok 4.20 (Non-Reasoning)",
+    "input": [
+     "text",
+     "image",
+     "pdf"
+    ],
+    "tools": true,
+    "context": 1000000
+   }
   },
   "grok-4.20-0309-reasoning": {
    "input": 1.25,
@@ -1139,7 +2931,19 @@
      "output": 5,
      "cache_read": 0.4
     }
-   ]
+   ],
+   "meta": {
+    "provider": "xai",
+    "name": "Grok 4.20 (Reasoning)",
+    "input": [
+     "text",
+     "image",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1000000
+   }
   },
   "grok-4.20-multi-agent-0309": {
    "input": 1.25,
@@ -1152,7 +2956,18 @@
      "output": 5,
      "cache_read": 0.4
     }
-   ]
+   ],
+   "meta": {
+    "provider": "xai",
+    "name": "Grok 4.20 Multi-Agent",
+    "input": [
+     "text",
+     "image",
+     "pdf"
+    ],
+    "reasoning": true,
+    "context": 1000000
+   }
   },
   "grok-4.3": {
    "input": 1.25,
@@ -1165,7 +2980,19 @@
      "output": 5,
      "cache_read": 0.4
     }
-   ]
+   ],
+   "meta": {
+    "provider": "xai",
+    "name": "Grok 4.3",
+    "input": [
+     "text",
+     "image",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1000000
+   }
   },
   "grok-4.5": {
    "input": 2,
@@ -1178,7 +3005,19 @@
      "output": 12,
      "cache_read": 0.6
     }
-   ]
+   ],
+   "meta": {
+    "provider": "xai",
+    "name": "Grok 4.5",
+    "input": [
+     "text",
+     "image",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 500000
+   }
   },
   "grok-4.6": {
    "input": 2,
@@ -1191,7 +3030,19 @@
      "output": 12,
      "cache_read": 1
     }
-   ]
+   ],
+   "meta": {
+    "provider": "xai",
+    "name": "Grok 4.6",
+    "input": [
+     "text",
+     "image",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 500000
+   }
   },
   "grok-4.7": {
    "input": 2,
@@ -1204,141 +3055,477 @@
      "output": 12,
      "cache_read": 1
     }
-   ]
+   ],
+   "meta": {
+    "provider": "xai",
+    "name": "Grok 4.7",
+    "input": [
+     "text",
+     "image",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 500000
+   }
   },
   "kimi-k2-thinking": {
    "input": 0.574,
-   "output": 2.294
+   "output": 2.294,
+   "meta": {
+    "provider": "moonshotai",
+    "name": "Moonshot Kimi K2 Thinking",
+    "input": [
+     "text"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 262144
+   }
   },
   "kimi-k2.5": {
    "input": 0.574,
    "output": 3.011,
    "cache_read": 0.1148,
-   "cache_write": 0.7175
+   "cache_write": 0.7175,
+   "meta": {
+    "provider": "moonshotai",
+    "name": "Moonshot Kimi K2.5",
+    "input": [
+     "text",
+     "image",
+     "video"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 262144
+   }
   },
   "kimi-k2.6": {
    "input": 0.95,
    "output": 4,
-   "cache_read": 0.16
+   "cache_read": 0.16,
+   "meta": {
+    "provider": "moonshotai",
+    "name": "Kimi K2.6",
+    "input": [
+     "text",
+     "image",
+     "video"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 262144
+   }
   },
   "kimi-k2.7-code": {
    "input": 0.95,
    "output": 4,
-   "cache_read": 0.19
+   "cache_read": 0.19,
+   "meta": {
+    "provider": "moonshotai",
+    "name": "Kimi K2.7 Code",
+    "input": [
+     "text",
+     "image",
+     "video"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 262144
+   }
   },
   "kimi-k2.7-code-highspeed": {
    "input": 1.9,
    "output": 8,
-   "cache_read": 0.38
+   "cache_read": 0.38,
+   "meta": {
+    "provider": "moonshotai",
+    "name": "Kimi K2.7 Code HighSpeed",
+    "input": [
+     "text",
+     "image",
+     "video"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 262144
+   }
   },
   "kimi-k3": {
    "input": 3,
    "output": 15,
    "cache_read": 0.3,
-   "cache_write": 3
+   "cache_write": 3,
+   "meta": {
+    "provider": "moonshotai",
+    "name": "Kimi K3",
+    "input": [
+     "text",
+     "image",
+     "video"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 1048576
+   }
   },
   "kimi-k3-1-pro-261024": {
    "input": 1.94631,
    "output": 10.18071,
-   "cache_read": 0.19463
+   "cache_read": 0.19463,
+   "meta": {
+    "provider": "moonshotai",
+    "name": "Kimi K3.1 Pro",
+    "input": [
+     "text",
+     "image",
+     "video"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 1048576
+   }
   },
   "kimi-k3.1-pro": {
    "input": 2,
    "output": 10,
    "cache_read": 0.2,
-   "cache_write": 2
+   "cache_write": 2,
+   "meta": {
+    "provider": "moonshotai",
+    "name": "Kimi K3.1 Pro",
+    "input": [
+     "text",
+     "image",
+     "video"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 1048576
+   }
   },
   "kimi-k3.1-pro-highspeed": {
    "input": 4,
    "output": 20,
    "cache_read": 0.2,
-   "cache_write": 4
+   "cache_write": 4,
+   "meta": {
+    "provider": "moonshotai",
+    "name": "Kimi K3.1 Pro Highspeed",
+    "input": [
+     "text",
+     "image",
+     "video"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 1048576
+   }
   },
   "kimi-k3.1-pro-prime": {
    "input": 4,
    "output": 20,
-   "cache_read": 0.2
+   "cache_read": 0.2,
+   "meta": {
+    "provider": "moonshotai",
+    "name": "Kimi K3.1 Pro Prime",
+    "input": [
+     "text",
+     "image"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 1048576
+   }
   },
   "kimi/kimi-k2.5": {
    "input": 0.6,
    "output": 3,
-   "cache_read": 0.1
+   "cache_read": 0.1,
+   "meta": {
+    "provider": "moonshotai",
+    "name": "kimi/kimi-k2.5",
+    "input": [
+     "text",
+     "image",
+     "video"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 262144
+   }
+  },
+  "kimi/kimi-k3.1-pro-highspeed": {
+   "input": 3.895136,
+   "output": 20.374556,
+   "cache_read": 0.194757,
+   "meta": {
+    "provider": "moonshotai",
+    "name": "Kimi K3.1 Pro Highspeed",
+    "input": [
+     "text",
+     "image"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 1048576
+   }
   },
   "magistral-medium-latest": {
    "input": 1.5,
    "output": 7.5,
-   "cache_read": 0.15
+   "cache_read": 0.15,
+   "meta": {
+    "provider": "mistral",
+    "name": "Magistral Medium (latest)",
+    "input": [
+     "text",
+     "image",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 262144
+   }
   },
   "mimo-v2.6-flash": {
    "input": 0.14,
    "output": 0.28,
-   "cache_read": 0.0028
+   "cache_read": 0.0028,
+   "meta": {
+    "provider": "xiaomi",
+    "name": "MiMo-V2.6-Flash",
+    "input": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 1048576
+   }
   },
   "mimo-v2.6-pro": {
    "input": 0.435,
    "output": 0.87,
-   "cache_read": 0.0036
+   "cache_read": 0.0036,
+   "meta": {
+    "provider": "xiaomi",
+    "name": "MiMo-V2.6-Pro",
+    "input": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 1048576
+   }
   },
   "mimo-v2.6-pro-ultraspeed": {
    "input": 4.35,
    "output": 8.7,
-   "cache_read": 0.036
+   "cache_read": 0.036,
+   "meta": {
+    "provider": "xiaomi",
+    "name": "MiMo-V2.6-Pro-UltraSpeed",
+    "input": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 1048576
+   }
   },
   "mindlab/macaron-v1-tall": {
    "input": 0.45,
    "output": 2.6,
    "cache_read": 0.08,
-   "cache_write": 0.08
+   "cache_write": 0.08,
+   "meta": {
+    "provider": "alibaba",
+    "name": "Macaron V1 Tall",
+    "input": [
+     "text"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 262144
+   }
   },
   "mindlab/macaron-v1.1-coding-venti": {
    "input": 1.19,
    "output": 3.74,
    "cache_read": 0.22,
-   "cache_write": 0.22
+   "cache_write": 0.22,
+   "meta": {
+    "provider": "alibaba",
+    "name": "Macaron V1.1 Coding Venti",
+    "input": [
+     "text",
+     "image"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 1048576
+   }
   },
   "mindlab/macaron-v1.1-venti": {
    "input": 1.19,
    "output": 3.74,
    "cache_read": 0.22,
-   "cache_write": 0.22
+   "cache_write": 0.22,
+   "meta": {
+    "provider": "alibaba",
+    "name": "Macaron V1.1 Venti",
+    "input": [
+     "text"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 1048576
+   }
   },
   "mindlab/macaron-v1.1-venti-pro": {
    "input": 2,
    "output": 10,
    "cache_read": 0.1,
-   "cache_write": 0.1
+   "cache_write": 0.1,
+   "meta": {
+    "provider": "alibaba",
+    "name": "Macaron V1.1 Venti Pro",
+    "input": [
+     "text",
+     "image"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 1048576
+   }
   },
   "minimax-m2": {
    "input": 0.3,
-   "output": 1.2
+   "output": 1.2,
+   "meta": {
+    "provider": "minimax",
+    "name": "MiniMax-M2",
+    "input": [
+     "text"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 204800
+   }
   },
   "minimax-m2.1": {
    "input": 0.3,
    "output": 1.2,
    "cache_read": 0.03,
-   "cache_write": 0.375
+   "cache_write": 0.375,
+   "meta": {
+    "provider": "minimax",
+    "name": "MiniMax-M2.1",
+    "input": [
+     "text"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 204800
+   }
   },
   "minimax-m2.5": {
    "input": 0.3,
-   "output": 1.2
+   "output": 1.2,
+   "meta": {
+    "provider": "minimax",
+    "name": "MiniMax-M2.5",
+    "input": [
+     "text"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 204800
+   }
   },
   "minimax-m2.5-highspeed": {
    "input": 0.6,
    "output": 2.4,
    "cache_read": 0.03,
-   "cache_write": 0.375
+   "cache_write": 0.375,
+   "meta": {
+    "provider": "minimax",
+    "name": "MiniMax-M2.5-highspeed",
+    "input": [
+     "text"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 204800
+   }
   },
   "minimax-m2.7": {
    "input": 0.3,
    "output": 1.2,
    "cache_read": 0.06,
-   "cache_write": 0.375
+   "cache_write": 0.375,
+   "meta": {
+    "provider": "minimax",
+    "name": "MiniMax-M2.7",
+    "input": [
+     "text"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 204800
+   }
   },
   "minimax-m2.7-highspeed": {
    "input": 0.6,
    "output": 2.4,
    "cache_read": 0.06,
-   "cache_write": 0.375
+   "cache_write": 0.375,
+   "meta": {
+    "provider": "minimax",
+    "name": "MiniMax-M2.7-highspeed",
+    "input": [
+     "text"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 204800
+   }
   },
   "minimax-m3": {
    "input": 0.3,
@@ -1351,109 +3538,426 @@
      "output": 2.4,
      "cache_read": 0.12
     }
-   ]
+   ],
+   "meta": {
+    "provider": "minimax",
+    "name": "MiniMax-M3",
+    "input": [
+     "text",
+     "image",
+     "video"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 1000000
+   }
   },
   "minimax-m3.1-flash": {
    "input": 0.15,
    "output": 0.6,
-   "cache_read": 0.015
+   "cache_read": 0.015,
+   "meta": {
+    "provider": "minimax",
+    "name": "MiniMax-M3.1-Flash",
+    "input": [
+     "text",
+     "image",
+     "video"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 1000000
+   }
+  },
+  "minimax/minimax-m2.1": {
+   "input": 0.314607,
+   "output": 1.258428,
+   "cache_read": 0.031461,
+   "meta": {
+    "provider": "minimax",
+    "name": "MiniMax-M2.1",
+    "input": [
+     "text"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 204800
+   }
   },
   "minimax/minimax-m2.7": {
-   "input": 0.3,
-   "output": 1.2,
-   "cache_read": 0.06,
-   "cache_write": 0.375
+   "input": 0.31513,
+   "output": 1.260521,
+   "cache_read": 0.063026,
+   "meta": {
+    "provider": "minimax",
+    "name": "MiniMax-M2.7",
+    "input": [
+     "text"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 204800
+   }
+  },
+  "minimax/minimax-m3": {
+   "input": 0.314607,
+   "output": 1.258428,
+   "cache_read": 0.062921,
+   "tiers": [
+    {
+     "size": 512000,
+     "input": 0.629214,
+     "output": 2.516857,
+     "cache_read": 0.125843
+    }
+   ],
+   "meta": {
+    "provider": "minimax",
+    "name": "MiniMax-M3",
+    "input": [
+     "text",
+     "image",
+     "video"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 1048576
+   }
+  },
+  "minimax/minimax-m3.1-flash": {
+   "input": 0.149813,
+   "output": 0.599252,
+   "cache_read": 0.014981,
+   "meta": {
+    "provider": "minimax",
+    "name": "MiniMax-M3.1-Flash",
+    "input": [
+     "text",
+     "image",
+     "video"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 1000000
+   }
   },
   "ministral-14b-2512": {
    "input": 0.2,
    "output": 0.2,
-   "cache_read": 0.02
+   "cache_read": 0.02,
+   "meta": {
+    "provider": "mistral",
+    "name": "Ministral 3 14B",
+    "input": [
+     "text",
+     "image",
+     "pdf"
+    ],
+    "tools": true,
+    "open": true,
+    "context": 262144
+   }
   },
   "ministral-14b-latest": {
    "input": 0.2,
    "output": 0.2,
-   "cache_read": 0.02
+   "cache_read": 0.02,
+   "meta": {
+    "provider": "mistral",
+    "name": "Ministral 3 14B (latest)",
+    "input": [
+     "text",
+     "image",
+     "pdf"
+    ],
+    "tools": true,
+    "open": true,
+    "context": 262144
+   }
   },
   "ministral-3b-2512": {
    "input": 0.1,
    "output": 0.1,
-   "cache_read": 0.01
+   "cache_read": 0.01,
+   "meta": {
+    "provider": "mistral",
+    "name": "Ministral 3 3B",
+    "input": [
+     "text",
+     "image",
+     "pdf"
+    ],
+    "tools": true,
+    "open": true,
+    "context": 131072
+   }
   },
   "ministral-3b-latest": {
    "input": 0.1,
    "output": 0.1,
-   "cache_read": 0.01
+   "cache_read": 0.01,
+   "meta": {
+    "provider": "mistral",
+    "name": "Ministral 3 3B (latest)",
+    "input": [
+     "text",
+     "image",
+     "pdf"
+    ],
+    "tools": true,
+    "open": true,
+    "context": 131072
+   }
   },
   "ministral-8b-2512": {
    "input": 0.15,
    "output": 0.15,
-   "cache_read": 0.015
+   "cache_read": 0.015,
+   "meta": {
+    "provider": "mistral",
+    "name": "Ministral 3 8B",
+    "input": [
+     "text",
+     "image",
+     "pdf"
+    ],
+    "tools": true,
+    "open": true,
+    "context": 262144
+   }
   },
   "ministral-8b-latest": {
    "input": 0.15,
    "output": 0.15,
-   "cache_read": 0.015
+   "cache_read": 0.015,
+   "meta": {
+    "provider": "mistral",
+    "name": "Ministral 3 8B (latest)",
+    "input": [
+     "text",
+     "image",
+     "pdf"
+    ],
+    "tools": true,
+    "open": true,
+    "context": 262144
+   }
   },
   "mistral-embed": {
    "input": 0.1,
    "output": 0,
-   "cache_read": 0.01
+   "cache_read": 0.01,
+   "meta": {
+    "provider": "mistral",
+    "name": "Mistral Embed",
+    "input": [
+     "text"
+    ],
+    "context": 8000
+   }
   },
   "mistral-large-2512": {
    "input": 0.5,
    "output": 1.5,
-   "cache_read": 0.05
+   "cache_read": 0.05,
+   "meta": {
+    "provider": "mistral",
+    "name": "Mistral Large 3",
+    "input": [
+     "text",
+     "image",
+     "pdf"
+    ],
+    "tools": true,
+    "open": true,
+    "context": 262144
+   }
   },
   "mistral-large-4": {
    "input": 0.7,
    "output": 2.1,
-   "cache_read": 0.07
+   "cache_read": 0.07,
+   "meta": {
+    "provider": "mistral",
+    "name": "Mistral Large 4",
+    "input": [
+     "text",
+     "image",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 1048576
+   }
   },
   "mistral-large-latest": {
    "input": 0.7,
    "output": 2.1,
-   "cache_read": 0.07
+   "cache_read": 0.07,
+   "meta": {
+    "provider": "mistral",
+    "name": "Mistral Large (latest)",
+    "input": [
+     "text",
+     "image",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 1048576
+   }
   },
   "mistral-medium-2604": {
    "input": 1.5,
    "output": 7.5,
-   "cache_read": 0.15
+   "cache_read": 0.15,
+   "meta": {
+    "provider": "mistral",
+    "name": "Mistral Medium 3.5",
+    "input": [
+     "text",
+     "image",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 262144
+   }
   },
   "mistral-medium-latest": {
    "input": 1.5,
    "output": 7.5,
-   "cache_read": 0.15
+   "cache_read": 0.15,
+   "meta": {
+    "provider": "mistral",
+    "name": "Mistral Medium (latest)",
+    "input": [
+     "text",
+     "image",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 262144
+   }
   },
   "mistral-small-2603": {
    "input": 0.15,
    "output": 0.6,
-   "cache_read": 0.015
+   "cache_read": 0.015,
+   "meta": {
+    "provider": "mistral",
+    "name": "Mistral Small 4",
+    "input": [
+     "text",
+     "image",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 262144
+   }
   },
   "mistral-small-latest": {
    "input": 0.15,
    "output": 0.6,
-   "cache_read": 0.015
+   "cache_read": 0.015,
+   "meta": {
+    "provider": "mistral",
+    "name": "Mistral Small (latest)",
+    "input": [
+     "text",
+     "image",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 262144
+   }
   },
   "moonshot-kimi-k2-instruct": {
    "input": 0.574,
-   "output": 2.294
+   "output": 2.294,
+   "meta": {
+    "provider": "moonshotai",
+    "name": "Moonshot Kimi K2 Instruct",
+    "input": [
+     "text"
+    ],
+    "tools": true,
+    "open": true,
+    "context": 131072
+   }
   },
   "o3": {
    "input": 2,
    "output": 8,
-   "cache_read": 0.5
+   "cache_read": 0.5,
+   "meta": {
+    "provider": "openai",
+    "name": "o3",
+    "input": [
+     "text",
+     "image",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 200000
+   }
   },
   "o3-pro": {
    "input": 20,
-   "output": 80
+   "output": 80,
+   "meta": {
+    "provider": "openai",
+    "name": "o3-pro",
+    "input": [
+     "text",
+     "image"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 200000
+   }
   },
   "qwen-deep-research": {
    "input": 7.742,
-   "output": 23.367
+   "output": 23.367,
+   "meta": {
+    "provider": "alibaba",
+    "name": "Qwen Deep Research",
+    "input": [
+     "text"
+    ],
+    "tools": true,
+    "context": 1000000
+   }
   },
   "qwen-doc-turbo": {
    "input": 0.087,
-   "output": 0.144
+   "output": 0.144,
+   "meta": {
+    "provider": "alibaba",
+    "name": "Qwen Doc Turbo",
+    "input": [
+     "text"
+    ],
+    "tools": true,
+    "context": 131072
+   }
   },
   "qwen-flash": {
    "input": 0.05,
@@ -1468,24 +3972,68 @@
      "cache_read": 0.05,
      "cache_write": 0.3125
     }
-   ]
+   ],
+   "meta": {
+    "provider": "alibaba",
+    "name": "Qwen Flash",
+    "input": [
+     "text"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1000000
+   }
   },
   "qwen-long": {
    "input": 0.072,
-   "output": 0.287
+   "output": 0.287,
+   "meta": {
+    "provider": "alibaba",
+    "name": "Qwen Long",
+    "input": [
+     "text"
+    ],
+    "context": 10000000
+   }
   },
   "qwen-math-turbo": {
    "input": 0.287,
-   "output": 0.861
+   "output": 0.861,
+   "meta": {
+    "provider": "alibaba",
+    "name": "Qwen Math Turbo",
+    "input": [
+     "text"
+    ],
+    "tools": true,
+    "context": 4096
+   }
   },
   "qwen-max": {
    "input": 1.6,
    "output": 6.4,
-   "cache_read": 0.32
+   "cache_read": 0.32,
+   "meta": {
+    "provider": "alibaba",
+    "name": "Qwen Max",
+    "input": [
+     "text"
+    ],
+    "tools": true,
+    "context": 32768
+   }
   },
   "qwen-mt-plus": {
    "input": 2.46,
-   "output": 7.37
+   "output": 7.37,
+   "meta": {
+    "provider": "alibaba",
+    "name": "Qwen-MT Plus",
+    "input": [
+     "text"
+    ],
+    "context": 16384
+   }
   },
   "qwen-plus": {
    "input": 0.4,
@@ -1500,20 +4048,55 @@
      "cache_read": 0.24,
      "cache_write": 1.5
     }
-   ]
+   ],
+   "meta": {
+    "provider": "alibaba",
+    "name": "Qwen Plus",
+    "input": [
+     "text"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1000000
+   }
   },
   "qwen-plus-character": {
    "input": 0.115,
-   "output": 0.287
+   "output": 0.287,
+   "meta": {
+    "provider": "alibaba",
+    "name": "Qwen Plus Character",
+    "input": [
+     "text"
+    ],
+    "context": 32768
+   }
   },
   "qwen-plus-character-ja": {
    "input": 0.5,
    "output": 1.4,
-   "cache_read": 0.1
+   "cache_read": 0.1,
+   "meta": {
+    "provider": "alibaba",
+    "name": "Qwen Plus Character (Japanese)",
+    "input": [
+     "text"
+    ],
+    "context": 8192
+   }
   },
   "qwen-vl-ocr": {
    "input": 0.07,
-   "output": 0.16
+   "output": 0.16,
+   "meta": {
+    "provider": "alibaba",
+    "name": "Qwen-VL OCR",
+    "input": [
+     "text",
+     "image"
+    ],
+    "context": 38192
+   }
   },
   "qwen3-coder-flash": {
    "input": 0.3,
@@ -1542,15 +4125,49 @@
      "cache_read": 0.32,
      "cache_write": 2
     }
-   ]
+   ],
+   "meta": {
+    "provider": "alibaba",
+    "name": "Qwen3 Coder Flash",
+    "input": [
+     "text"
+    ],
+    "tools": true,
+    "context": 1000000
+   }
   },
   "qwen3-omni-flash": {
    "input": 0.43,
-   "output": 1.66
+   "output": 1.66,
+   "meta": {
+    "provider": "alibaba",
+    "name": "Qwen3-Omni Flash",
+    "input": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 65536
+   }
   },
   "qwen3-vl-30b-a3b": {
    "input": 0.2,
-   "output": 0.8
+   "output": 0.8,
+   "meta": {
+    "provider": "alibaba",
+    "name": "Qwen3-VL 30B-A3B",
+    "input": [
+     "text",
+     "image"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 131072
+   }
   },
   "qwen3-vl-plus": {
    "input": 0.2,
@@ -1572,29 +4189,105 @@
      "cache_read": 0.12,
      "cache_write": 0.75
     }
-   ]
+   ],
+   "meta": {
+    "provider": "alibaba",
+    "name": "Qwen3-VL Plus",
+    "input": [
+     "text",
+     "image",
+     "video"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 262144
+   }
   },
   "qwen3.5-122b-a10b": {
    "input": 0.4,
-   "output": 3.2
+   "output": 3.2,
+   "meta": {
+    "provider": "alibaba",
+    "name": "Qwen3.5 122B-A10B",
+    "input": [
+     "text",
+     "image",
+     "video"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 262144
+   }
   },
   "qwen3.5-27b": {
    "input": 0.3,
-   "output": 2.4
+   "output": 2.4,
+   "meta": {
+    "provider": "alibaba",
+    "name": "Qwen3.5 27B",
+    "input": [
+     "text",
+     "image",
+     "video"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 262144
+   }
   },
   "qwen3.5-35b-a3b": {
    "input": 0.25,
-   "output": 2
+   "output": 2,
+   "meta": {
+    "provider": "alibaba",
+    "name": "Qwen3.5 35B-A3B",
+    "input": [
+     "text",
+     "image",
+     "video"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 262144
+   }
   },
   "qwen3.5-397b-a17b": {
    "input": 0.6,
-   "output": 3.6
+   "output": 3.6,
+   "meta": {
+    "provider": "alibaba",
+    "name": "Qwen3.5 397B-A17B",
+    "input": [
+     "text",
+     "image",
+     "video"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 262144
+   }
   },
   "qwen3.5-flash": {
    "input": 0.1,
    "output": 0.4,
    "cache_read": 0.01,
-   "cache_write": 0.125
+   "cache_write": 0.125,
+   "meta": {
+    "provider": "alibaba",
+    "name": "Qwen3.5 Flash",
+    "input": [
+     "text",
+     "image",
+     "video"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1000000
+   }
   },
   "qwen3.5-plus": {
    "input": 0.4,
@@ -1607,15 +4300,53 @@
      "output": 3,
      "cache_write": 0.625
     }
-   ]
+   ],
+   "meta": {
+    "provider": "alibaba",
+    "name": "Qwen3.5 Plus",
+    "input": [
+     "text",
+     "image",
+     "video"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1000000
+   }
   },
   "qwen3.6-27b": {
    "input": 0.6,
-   "output": 3.6
+   "output": 3.6,
+   "meta": {
+    "provider": "alibaba",
+    "name": "Qwen3.6 27B",
+    "input": [
+     "text",
+     "image",
+     "video"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 262144
+   }
   },
   "qwen3.6-35b-a3b": {
    "input": 0.375,
-   "output": 2.25
+   "output": 2.25,
+   "meta": {
+    "provider": "alibaba",
+    "name": "Qwen3.6 35B-A3B",
+    "input": [
+     "text",
+     "image",
+     "video"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 262144
+   }
   },
   "qwen3.6-flash": {
    "input": 0.25,
@@ -1630,7 +4361,19 @@
      "cache_read": 0.1,
      "cache_write": 1.25
     }
-   ]
+   ],
+   "meta": {
+    "provider": "alibaba",
+    "name": "Qwen3.6 Flash",
+    "input": [
+     "text",
+     "image",
+     "video"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1000000
+   }
   },
   "qwen3.6-plus": {
    "input": 0.5,
@@ -1645,7 +4388,19 @@
      "cache_read": 0.2,
      "cache_write": 2.5
     }
-   ]
+   ],
+   "meta": {
+    "provider": "alibaba",
+    "name": "Qwen3.6 Plus",
+    "input": [
+     "text",
+     "image",
+     "video"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1000000
+   }
   },
   "qwen3.7-flash": {
    "input": 0.03,
@@ -1667,13 +4422,35 @@
      "cache_read": 0.04,
      "cache_write": 0.25
     }
-   ]
+   ],
+   "meta": {
+    "provider": "alibaba",
+    "name": "Qwen3.7 Flash",
+    "input": [
+     "text",
+     "image",
+     "video"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1000000
+   }
   },
   "qwen3.7-max": {
    "input": 2.5,
    "output": 7.5,
    "cache_read": 0.5,
-   "cache_write": 3.125
+   "cache_write": 3.125,
+   "meta": {
+    "provider": "alibaba",
+    "name": "Qwen3.7 Max",
+    "input": [
+     "text"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1000000
+   }
   },
   "qwen3.7-plus": {
    "input": 0.4,
@@ -1688,115 +4465,431 @@
      "cache_read": 0.24,
      "cache_write": 1.5
     }
-   ]
+   ],
+   "meta": {
+    "provider": "alibaba",
+    "name": "Qwen3.7 Plus",
+    "input": [
+     "text",
+     "image",
+     "video"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1000000
+   }
   },
   "qwen3.8-flash": {
    "input": 0.15,
    "output": 0.47,
    "cache_read": 0.016,
-   "cache_write": 0.2
+   "cache_write": 0.2,
+   "meta": {
+    "provider": "alibaba",
+    "name": "Qwen3.8 Flash",
+    "input": [
+     "text",
+     "image",
+     "video"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1000000
+   }
   },
   "qwen3.8-max": {
    "input": 2,
    "output": 6,
    "cache_read": 0.25,
-   "cache_write": 2.5
+   "cache_write": 2.5,
+   "meta": {
+    "provider": "alibaba",
+    "name": "Qwen3.8 Max",
+    "input": [
+     "text",
+     "image",
+     "video",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1000000
+   }
   },
   "qwen3.8-omni-flash": {
    "input": 0.15,
    "output": 0.47,
-   "cache_read": 0.016
+   "cache_read": 0.016,
+   "meta": {
+    "provider": "alibaba",
+    "name": "Qwen3.8 Omni Flash",
+    "input": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1000000
+   }
   },
   "qwen4-max": {
    "input": 1.5,
    "output": 4.5,
    "cache_read": 0.075,
-   "cache_write": 1.875
+   "cache_write": 1.875,
+   "meta": {
+    "provider": "alibaba",
+    "name": "Qwen4 Max",
+    "input": [
+     "text",
+     "image",
+     "video",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1000000
+   }
   },
   "siliconflow/deepseek-r1-0528": {
    "input": 0.5,
-   "output": 2.18
+   "output": 2.18,
+   "meta": {
+    "provider": "deepseek",
+    "name": "siliconflow/deepseek-r1-0528",
+    "input": [
+     "text"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 163840
+   }
   },
   "siliconflow/deepseek-v3-0324": {
    "input": 0.25,
-   "output": 1
+   "output": 1,
+   "meta": {
+    "provider": "deepseek",
+    "name": "siliconflow/deepseek-v3-0324",
+    "input": [
+     "text"
+    ],
+    "tools": true,
+    "context": 163840
+   }
   },
   "siliconflow/deepseek-v3.1-terminus": {
    "input": 0.27,
-   "output": 1
+   "output": 1,
+   "meta": {
+    "provider": "deepseek",
+    "name": "siliconflow/deepseek-v3.1-terminus",
+    "input": [
+     "text"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 163840
+   }
   },
   "siliconflow/deepseek-v3.2": {
    "input": 0.27,
-   "output": 0.42
+   "output": 0.42,
+   "meta": {
+    "provider": "deepseek",
+    "name": "siliconflow/deepseek-v3.2",
+    "input": [
+     "text"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 163840
+   }
   },
   "step-1o-turbo-vision": {
    "input": 0.37429,
    "output": 1.1977,
-   "cache_read": 0.074858
+   "cache_read": 0.074858,
+   "meta": {
+    "provider": "stepfun",
+    "name": "Step-1o Turbo Vision",
+    "input": [
+     "text",
+     "image",
+     "video"
+    ],
+    "tools": true,
+    "context": 32768
+   }
   },
   "step-3.5-flash": {
    "input": 0.10461,
    "output": 0.31384,
-   "cache_read": 0.02092
+   "cache_read": 0.02092,
+   "meta": {
+    "provider": "stepfun",
+    "name": "Step 3.5 Flash",
+    "input": [
+     "text"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 256000
+   }
   },
   "step-3.5-flash-2603": {
    "input": 0.10461,
    "output": 0.31384,
-   "cache_read": 0.02092
+   "cache_read": 0.02092,
+   "meta": {
+    "provider": "stepfun",
+    "name": "Step 3.5 Flash 2603",
+    "input": [
+     "text"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 256000
+   }
   },
   "step-3.7-flash": {
    "input": 0.20175,
    "output": 1.21052,
-   "cache_read": 0.04035
+   "cache_read": 0.04035,
+   "meta": {
+    "provider": "stepfun",
+    "name": "Step 3.7 Flash",
+    "input": [
+     "text",
+     "image",
+     "video"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 256000
+   }
   },
   "step-5-preview": {
    "input": 1.04613,
    "output": 2.98895,
-   "cache_read": 0.10461
+   "cache_read": 0.10461,
+   "meta": {
+    "provider": "stepfun",
+    "name": "Step 5 Preview",
+    "input": [
+     "text",
+     "image",
+     "video"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 1000000
+   }
   },
   "stepaudio-2.5-chat": {
    "input": 1.9463,
    "output": 4.7909,
-   "cache_read": 0.44915
+   "cache_read": 0.44915,
+   "meta": {
+    "provider": "stepfun",
+    "name": "StepAudio 2.5 Chat",
+    "input": [
+     "text",
+     "audio"
+    ]
+   }
+  },
+  "stepfun/step-3.7-flash": {
+   "input": 0.202247,
+   "output": 1.213485,
+   "cache_read": 0.040449,
+   "meta": {
+    "provider": "stepfun",
+    "name": "Step 3.7 Flash",
+    "input": [
+     "text",
+     "image",
+     "video"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 262144
+   }
   },
   "text-embedding-3-large": {
    "input": 0.13,
-   "output": 0
+   "output": 0,
+   "meta": {
+    "provider": "openai",
+    "name": "text-embedding-3-large",
+    "input": [
+     "text"
+    ],
+    "context": 8191
+   }
   },
   "text-embedding-3-small": {
    "input": 0.02,
-   "output": 0
+   "output": 0,
+   "meta": {
+    "provider": "openai",
+    "name": "text-embedding-3-small",
+    "input": [
+     "text"
+    ],
+    "context": 8191
+   }
   },
   "text-embedding-ada-002": {
    "input": 0.1,
-   "output": 0
+   "output": 0,
+   "meta": {
+    "provider": "openai",
+    "name": "text-embedding-ada-002",
+    "input": [
+     "text"
+    ],
+    "context": 8192
+   }
   },
   "tongyi-intent-detect-v3": {
    "input": 0.058,
-   "output": 0.144
+   "output": 0.144,
+   "meta": {
+    "provider": "alibaba",
+    "name": "Tongyi Intent Detect V3",
+    "input": [
+     "text"
+    ],
+    "context": 8192
+   }
   },
   "voxtral-small-2507": {
    "input": 0.1,
-   "output": 0.4
+   "output": 0.3,
+   "meta": {
+    "provider": "mistral",
+    "name": "Voxtral Small",
+    "input": [
+     "text",
+     "audio",
+     "pdf"
+    ],
+    "tools": true,
+    "open": true,
+    "context": 32768
+   }
   },
   "voxtral-small-latest": {
    "input": 0.1,
-   "output": 0.4
+   "output": 0.3,
+   "meta": {
+    "provider": "mistral",
+    "name": "Voxtral Small (latest)",
+    "input": [
+     "text",
+     "audio",
+     "pdf"
+    ],
+    "tools": true,
+    "open": true,
+    "context": 32768
+   }
+  },
+  "xiaomi/mimo-v2.6-pro-ultraspeed": {
+   "input": 4.494387,
+   "output": 8.988775,
+   "cache_read": 0.037453,
+   "meta": {
+    "provider": "xiaomi",
+    "name": "MiMo-V2.6-Pro-UltraSpeed",
+    "input": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 1048576
+   }
   },
   "zai-glm-5-2": {
    "input": 1.4,
    "output": 4.4,
-   "cache_read": 0.14
+   "cache_read": 0.14,
+   "meta": {
+    "provider": "zhipuai",
+    "name": "GLM-5.2",
+    "input": [
+     "text"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 1048576
+   }
   },
   "zai-glm-5-3": {
    "input": 1.4,
    "output": 4.4,
-   "cache_read": 0.14
+   "cache_read": 0.14,
+   "meta": {
+    "provider": "zhipuai",
+    "name": "GLM-5.3",
+    "input": [
+     "text"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 1048576
+   }
   },
   "zai-glm-5-3-flash": {
    "input": 0.15,
    "output": 0.5,
-   "cache_read": 0.03
+   "cache_read": 0.03,
+   "meta": {
+    "provider": "zhipuai",
+    "name": "GLM-5.3-Flash",
+    "input": [
+     "text",
+     "image",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 1048576
+   }
+  },
+  "zhipu/glm-5.3-flash": {
+   "input": 0.11985,
+   "output": 0.419476,
+   "cache_read": 0.034457,
+   "meta": {
+    "provider": "zhipuai",
+    "name": "GLM-5.3-Flash",
+    "input": [
+     "text",
+     "image",
+     "video",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 1048576
+   }
   }
  }
 }

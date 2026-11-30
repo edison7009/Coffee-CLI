@@ -2,7 +2,8 @@
 // Refreshes the model price table from the public models.dev catalogue.
 //
 // The full catalogue is several megabytes and covers hundreds of providers; the
-// app only needs list prices for the models its tools run, keyed by model id.
+// app only needs list prices for the models its tools run, keyed by model id,
+// plus what the model menus show (maker, name, inputs, context).
 // This trims it to the first-party providers below and writes the same table
 // to the website (served as coffeecli.com/prices.json, reachable from China)
 // and to the app bundle (the fallback when the site cannot be reached).
@@ -43,7 +44,32 @@ function price(cost) {
   return out;
 }
 
-/** The trimmed table: { source, models: { "<id>": { input, output, cache_read?, cache_write?, tiers? } } }. */
+const MODALITIES = ['text', 'image', 'pdf', 'audio', 'video'];
+// The maker, from the model's family: a provider may host another maker's model (Alibaba Cloud serves Kimi).
+const MAKERS = [
+  [/^claude/, 'anthropic'], [/^(gpt|o|o-pro|text-embedding)(-|$)/, 'openai'], [/^(gemini|gemma|nano-banana|lyria)/, 'google'],
+  [/^grok/, 'xai'], [/^deepseek/, 'deepseek'], [/^(codestral|mistral|ministral|magistral|voxtral)/, 'mistral'],
+  [/^kimi/, 'moonshotai'], [/^glm/, 'zhipuai'], [/^(qwen|tongyi)/, 'alibaba'], [/^minimax/, 'minimax'],
+  [/^mimo/, 'xiaomi'], [/^step/, 'stepfun'], [/^seed/, 'volcengine'],
+];
+// A family we don't place falls back to the host, its China endpoint counted as the same maker.
+const HOSTS = { 'moonshotai-cn': 'moonshotai', 'alibaba-cn': 'alibaba', zai: 'zhipuai' };
+const maker = (provider, family) => MAKERS.find(([pattern]) => pattern.test(String(family ?? '')))?.[1] ?? HOSTS[provider] ?? provider;
+
+/** What a model menu shows besides the price: its maker, name, inputs and context. */
+function meta(provider, model) {
+  const out = { provider: maker(provider, model.family), name: typeof model.name === 'string' ? model.name : undefined };
+  const input = (Array.isArray(model.modalities?.input) ? model.modalities.input : []).filter(kind => MODALITIES.includes(kind));
+  if (input.length) out.input = input;
+  if (model.reasoning === true) out.reasoning = true;
+  if (model.tool_call === true) out.tools = true;
+  if (model.open_weights === true) out.open = true;
+  const context = number(model.limit?.context);
+  if (context) out.context = context;
+  return out;
+}
+
+/** The trimmed table: { source, models: { "<id>": { input, output, cache_read?, cache_write?, tiers?, meta } } }. */
 export function trim(catalogue) {
   const models = {};
   for (const provider of PROVIDERS) {
@@ -57,7 +83,7 @@ export function trim(catalogue) {
         .map(tier => ({ size: number(tier?.tier?.size), ...price(tier) }))
         .filter(tier => tier.size && tier.input !== undefined && tier.output !== undefined)
         .sort((a, b) => a.size - b.size);
-      models[key] = tiers.length ? { ...base, tiers } : base;
+      models[key] = { ...(tiers.length ? { ...base, tiers } : base), meta: meta(provider, model) };
     }
   }
   const sorted = Object.fromEntries(Object.keys(models).sort().map(key => [key, models[key]]));
