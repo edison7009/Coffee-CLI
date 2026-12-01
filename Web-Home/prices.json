@@ -2,9 +2,9 @@
  "source": "models.dev",
  "models": {
   "antdigital/ling-3.1-flash": {
-   "input": 0.299808,
-   "output": 0.899425,
-   "cache_read": 0.059962,
+   "input": 0.075031,
+   "output": 0.225093,
+   "cache_read": 0.015006,
    "meta": {
     "provider": "alibaba",
     "name": "Ling 3.1 Flash",
@@ -273,42 +273,6 @@
     "context": 1000000
    }
   },
-  "claude-sonnet-4-5": {
-   "input": 3,
-   "output": 15,
-   "cache_read": 0.3,
-   "cache_write": 3.75,
-   "meta": {
-    "provider": "anthropic",
-    "name": "Claude Sonnet 4.5 (latest)",
-    "input": [
-     "text",
-     "image",
-     "pdf"
-    ],
-    "reasoning": true,
-    "tools": true,
-    "context": 200000
-   }
-  },
-  "claude-sonnet-4-5-20250929": {
-   "input": 3,
-   "output": 15,
-   "cache_read": 0.3,
-   "cache_write": 3.75,
-   "meta": {
-    "provider": "anthropic",
-    "name": "Claude Sonnet 4.5",
-    "input": [
-     "text",
-     "image",
-     "pdf"
-    ],
-    "reasoning": true,
-    "tools": true,
-    "context": 200000
-   }
-  },
   "claude-sonnet-4-6": {
    "input": 3,
    "output": 15,
@@ -463,170 +427,6 @@
     "tools": true,
     "open": true,
     "context": 1048576
-   }
-  },
-  "deepseek-r1": {
-   "input": 0.574,
-   "output": 2.294,
-   "meta": {
-    "provider": "deepseek",
-    "name": "DeepSeek R1",
-    "input": [
-     "text"
-    ],
-    "reasoning": true,
-    "tools": true,
-    "context": 131072
-   }
-  },
-  "deepseek-r1-0528": {
-   "input": 0.574,
-   "output": 2.294,
-   "meta": {
-    "provider": "deepseek",
-    "name": "DeepSeek R1 0528",
-    "input": [
-     "text"
-    ],
-    "reasoning": true,
-    "tools": true,
-    "context": 131072
-   }
-  },
-  "deepseek-r1-distill-llama-70b": {
-   "input": 0.287,
-   "output": 0.861,
-   "meta": {
-    "provider": "deepseek",
-    "name": "DeepSeek R1 Distill Llama 70B",
-    "input": [
-     "text"
-    ],
-    "reasoning": true,
-    "context": 32768
-   }
-  },
-  "deepseek-r1-distill-llama-8b": {
-   "input": 0,
-   "output": 0,
-   "meta": {
-    "provider": "deepseek",
-    "name": "DeepSeek R1 Distill Llama 8B",
-    "input": [
-     "text"
-    ],
-    "reasoning": true,
-    "tools": true,
-    "context": 32768
-   }
-  },
-  "deepseek-r1-distill-qwen-1-5b": {
-   "input": 0,
-   "output": 0,
-   "meta": {
-    "provider": "deepseek",
-    "name": "DeepSeek R1 Distill Qwen 1.5B",
-    "input": [
-     "text"
-    ],
-    "reasoning": true,
-    "context": 32768
-   }
-  },
-  "deepseek-r1-distill-qwen-14b": {
-   "input": 0.144,
-   "output": 0.431,
-   "meta": {
-    "provider": "deepseek",
-    "name": "DeepSeek R1 Distill Qwen 14B",
-    "input": [
-     "text"
-    ],
-    "reasoning": true,
-    "tools": true,
-    "context": 32768
-   }
-  },
-  "deepseek-r1-distill-qwen-32b": {
-   "input": 0.287,
-   "output": 0.861,
-   "meta": {
-    "provider": "deepseek",
-    "name": "DeepSeek R1 Distill Qwen 32B",
-    "input": [
-     "text"
-    ],
-    "reasoning": true,
-    "tools": true,
-    "context": 32768
-   }
-  },
-  "deepseek-r1-distill-qwen-7b": {
-   "input": 0.072,
-   "output": 0.144,
-   "meta": {
-    "provider": "deepseek",
-    "name": "DeepSeek R1 Distill Qwen 7B",
-    "input": [
-     "text"
-    ],
-    "reasoning": true,
-    "tools": true,
-    "context": 32768
-   }
-  },
-  "deepseek-v3": {
-   "input": 0.287,
-   "output": 1.147,
-   "meta": {
-    "provider": "deepseek",
-    "name": "DeepSeek V3",
-    "input": [
-     "text"
-    ],
-    "tools": true,
-    "context": 65536
-   }
-  },
-  "deepseek-v3-1": {
-   "input": 0.574,
-   "output": 1.721,
-   "meta": {
-    "provider": "deepseek",
-    "name": "DeepSeek V3.1",
-    "input": [
-     "text"
-    ],
-    "tools": true,
-    "context": 131072
-   }
-  },
-  "deepseek-v3-2-exp": {
-   "input": 0.287,
-   "output": 0.431,
-   "meta": {
-    "provider": "deepseek",
-    "name": "DeepSeek V3.2 Exp",
-    "input": [
-     "text"
-    ],
-    "tools": true,
-    "context": 131072
-   }
-  },
-  "deepseek-v3.2": {
-   "input": 0.299433,
-   "output": 0.449149,
-   "meta": {
-    "provider": "deepseek",
-    "name": "DeepSeek V3.2",
-    "input": [
-     "text"
-    ],
-    "reasoning": true,
-    "tools": true,
-    "open": true,
-    "context": 131072
    }
   },
   "deepseek-v4-1-flash-1017": {
@@ -1094,17 +894,9 @@
    }
   },
   "gemini-2.5-pro": {
-   "input": 1.25,
-   "output": 10,
-   "cache_read": 0.125,
-   "tiers": [
-    {
-     "size": 200000,
-     "input": 2.5,
-     "output": 15,
-     "cache_read": 0.25
-    }
-   ],
+   "input": 0.75,
+   "output": 3.75,
+   "cache_read": 0.075,
    "meta": {
     "provider": "google",
     "name": "Gemini 2.5 Pro",
@@ -1409,9 +1201,9 @@
    }
   },
   "gemini-4-argon": {
-   "input": 2,
-   "output": 10,
-   "cache_read": 0.1,
+   "input": 4,
+   "output": 20,
+   "cache_read": 0.2,
    "meta": {
     "provider": "google",
     "name": "Gemini 4 Argon",
@@ -1428,9 +1220,9 @@
    }
   },
   "gemini-4-carbon": {
-   "input": 2,
-   "output": 10,
-   "cache_read": 0.1,
+   "input": 4,
+   "output": 20,
+   "cache_read": 0.2,
    "meta": {
     "provider": "google",
     "name": "Gemini 4 Carbon",
@@ -1858,22 +1650,6 @@
     "tools": true,
     "open": true,
     "context": 204800
-   }
-  },
-  "glm-5-2": {
-   "input": 1.4,
-   "output": 4.4,
-   "cache_read": 0.14,
-   "meta": {
-    "provider": "zhipuai",
-    "name": "GLM-5.2",
-    "input": [
-     "text"
-    ],
-    "reasoning": true,
-    "tools": true,
-    "open": true,
-    "context": 1048576
    }
   },
   "glm-5-2-260617": {
@@ -2439,17 +2215,17 @@
    }
   },
   "gpt-5.6": {
-   "input": 4,
-   "output": 20,
-   "cache_read": 0.4,
-   "cache_write": 5,
+   "input": 5,
+   "output": 30,
+   "cache_read": 0.5,
+   "cache_write": 6.25,
    "tiers": [
     {
      "size": 272000,
-     "input": 8,
-     "output": 30,
-     "cache_read": 0.8,
-     "cache_write": 10
+     "input": 10,
+     "output": 45,
+     "cache_read": 1,
+     "cache_write": 12.5
     }
    ],
    "meta": {
@@ -2493,17 +2269,17 @@
    }
   },
   "gpt-5.6-sol": {
-   "input": 4,
-   "output": 20,
-   "cache_read": 0.4,
-   "cache_write": 5,
+   "input": 5,
+   "output": 30,
+   "cache_read": 0.5,
+   "cache_write": 6.25,
    "tiers": [
     {
      "size": 272000,
-     "input": 8,
-     "output": 30,
-     "cache_read": 0.8,
-     "cache_write": 10
+     "input": 10,
+     "output": 45,
+     "cache_read": 1,
+     "cache_write": 12.5
     }
    ],
    "meta": {
@@ -2840,17 +2616,17 @@
    }
   },
   "gpt-daybreak-blue-latest": {
-   "input": 4,
-   "output": 20,
-   "cache_read": 0.4,
-   "cache_write": 5,
+   "input": 5,
+   "output": 30,
+   "cache_read": 0.5,
+   "cache_write": 6.25,
    "tiers": [
     {
      "size": 272000,
-     "input": 8,
-     "output": 30,
-     "cache_read": 0.8,
-     "cache_write": 10
+     "input": 10,
+     "output": 45,
+     "cache_read": 1,
+     "cache_write": 12.5
     }
    ],
    "meta": {
@@ -3069,21 +2845,6 @@
     "context": 500000
    }
   },
-  "kimi-k2-thinking": {
-   "input": 0.574,
-   "output": 2.294,
-   "meta": {
-    "provider": "moonshotai",
-    "name": "Moonshot Kimi K2 Thinking",
-    "input": [
-     "text"
-    ],
-    "reasoning": true,
-    "tools": true,
-    "open": true,
-    "context": 262144
-   }
-  },
   "kimi-k2.5": {
    "input": 0.574,
    "output": 3.011,
@@ -3091,7 +2852,7 @@
    "cache_write": 0.7175,
    "meta": {
     "provider": "moonshotai",
-    "name": "Moonshot Kimi K2.5",
+    "name": "Kimi K2.5",
     "input": [
      "text",
      "image",
@@ -3249,22 +3010,21 @@
     "context": 1048576
    }
   },
-  "kimi/kimi-k2.5": {
-   "input": 0.6,
-   "output": 3,
-   "cache_read": 0.1,
+  "kimi/kimi-k3": {
+   "input": 3,
+   "output": 15,
+   "cache_read": 0.3,
    "meta": {
     "provider": "moonshotai",
-    "name": "kimi/kimi-k2.5",
+    "name": "Kimi K3",
     "input": [
      "text",
-     "image",
-     "video"
+     "image"
     ],
     "reasoning": true,
     "tools": true,
     "open": true,
-    "context": 262144
+    "context": 1048576
    }
   },
   "kimi/kimi-k3.1-pro-highspeed": {
@@ -3887,20 +3647,6 @@
     "context": 262144
    }
   },
-  "moonshot-kimi-k2-instruct": {
-   "input": 0.574,
-   "output": 2.294,
-   "meta": {
-    "provider": "moonshotai",
-    "name": "Moonshot Kimi K2 Instruct",
-    "input": [
-     "text"
-    ],
-    "tools": true,
-    "open": true,
-    "context": 131072
-   }
-  },
   "o3": {
    "input": 2,
    "output": 8,
@@ -3984,6 +3730,19 @@
     "context": 1000000
    }
   },
+  "qwen-flash-character": {
+   "input": 0.05,
+   "output": 0.4,
+   "cache_read": 0.01,
+   "meta": {
+    "provider": "alibaba",
+    "name": "Qwen Flash Character",
+    "input": [
+     "text"
+    ],
+    "context": 32768
+   }
+  },
   "qwen-long": {
    "input": 0.072,
    "output": 0.287,
@@ -3994,19 +3753,6 @@
      "text"
     ],
     "context": 10000000
-   }
-  },
-  "qwen-math-turbo": {
-   "input": 0.287,
-   "output": 0.861,
-   "meta": {
-    "provider": "alibaba",
-    "name": "Qwen Math Turbo",
-    "input": [
-     "text"
-    ],
-    "tools": true,
-    "context": 4096
    }
   },
   "qwen-max": {
@@ -4021,6 +3767,30 @@
     ],
     "tools": true,
     "context": 32768
+   }
+  },
+  "qwen-mt-flash": {
+   "input": 0.16,
+   "output": 0.49,
+   "meta": {
+    "provider": "alibaba",
+    "name": "Qwen-MT Flash",
+    "input": [
+     "text"
+    ],
+    "context": 16384
+   }
+  },
+  "qwen-mt-lite": {
+   "input": 0.12,
+   "output": 0.36,
+   "meta": {
+    "provider": "alibaba",
+    "name": "Qwen-MT Lite",
+    "input": [
+     "text"
+    ],
+    "context": 16384
    }
   },
   "qwen-mt-plus": {
@@ -4061,15 +3831,16 @@
    }
   },
   "qwen-plus-character": {
-   "input": 0.115,
-   "output": 0.287,
+   "input": 0.5,
+   "output": 1.4,
+   "cache_read": 0.1,
    "meta": {
     "provider": "alibaba",
     "name": "Qwen Plus Character",
     "input": [
      "text"
     ],
-    "context": 32768
+    "context": 131072
    }
   },
   "qwen-plus-character-ja": {
@@ -4287,6 +4058,38 @@
     "reasoning": true,
     "tools": true,
     "context": 1000000
+   }
+  },
+  "qwen3.5-omni-flash": {
+   "input": 0.4,
+   "output": 2.2,
+   "meta": {
+    "provider": "alibaba",
+    "name": "Qwen3.5 Omni Flash",
+    "input": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "tools": true,
+    "context": 262144
+   }
+  },
+  "qwen3.5-omni-plus": {
+   "input": 1.4,
+   "output": 8.3,
+   "meta": {
+    "provider": "alibaba",
+    "name": "Qwen3.5 Omni Plus",
+    "input": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "tools": true,
+    "context": 262144
    }
   },
   "qwen3.5-plus": {
@@ -4564,6 +4367,7 @@
     ],
     "reasoning": true,
     "tools": true,
+    "open": true,
     "context": 163840
    }
   },
@@ -4577,6 +4381,7 @@
      "text"
     ],
     "tools": true,
+    "open": true,
     "context": 163840
    }
   },
@@ -4605,6 +4410,7 @@
     ],
     "reasoning": true,
     "tools": true,
+    "open": true,
     "context": 163840
    }
   },
@@ -4672,6 +4478,23 @@
     "tools": true,
     "open": true,
     "context": 256000
+   }
+  },
+  "step-5": {
+   "input": 1.05043,
+   "output": 3.00124,
+   "cache_read": 0.10504,
+   "meta": {
+    "provider": "stepfun",
+    "name": "Step 5",
+    "input": [
+     "text",
+     "image",
+     "video"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1000000
    }
   },
   "step-5-preview": {
@@ -4822,22 +4645,6 @@
     "context": 1048576
    }
   },
-  "zai-glm-5-2": {
-   "input": 1.4,
-   "output": 4.4,
-   "cache_read": 0.14,
-   "meta": {
-    "provider": "zhipuai",
-    "name": "GLM-5.2",
-    "input": [
-     "text"
-    ],
-    "reasoning": true,
-    "tools": true,
-    "open": true,
-    "context": 1048576
-   }
-  },
   "zai-glm-5-3": {
    "input": 1.4,
    "output": 4.4,
@@ -4870,6 +4677,38 @@
     "tools": true,
     "open": true,
     "context": 1048576
+   }
+  },
+  "zhipu/glm-5.2": {
+   "input": 1.4,
+   "output": 4.4,
+   "cache_read": 0.26,
+   "meta": {
+    "provider": "zhipuai",
+    "name": "GLM-5.2",
+    "input": [
+     "text"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 1000000
+   }
+  },
+  "zhipu/glm-5.3": {
+   "input": 1.4,
+   "output": 4.4,
+   "cache_read": 0.26,
+   "meta": {
+    "provider": "zhipuai",
+    "name": "GLM-5.3",
+    "input": [
+     "text"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 1000000
    }
   },
   "zhipu/glm-5.3-flash": {
