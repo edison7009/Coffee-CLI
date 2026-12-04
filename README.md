@@ -5,8 +5,8 @@
 <h1 align="center">Coffee CLI</h1>
 
 <p align="center">
-  <strong>Coffee CLI 区别于其他网红工具，我们不魔改、不反代、不收集和卖数据。</strong><br/>
-  <strong>Unlike other hyped tools, Coffee CLI runs your CLIs as-is — no patched builds, no proxy in the middle, and we never collect or sell your data.</strong>
+  <strong>Coffee CLI 区别其他工具，不魔改、不反代、不收集和卖数据，永远 CLI 优先。</strong><br/>
+  <strong>Unlike other tools, Coffee CLI never patches, never proxies, never collects or sells your data. CLI first, always.</strong>
 </p>
 
 <p align="center">
