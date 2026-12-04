@@ -17,19 +17,6 @@
     "context": 1048576
    }
   },
-  "chatgpt-image-latest": {
-   "input": 5,
-   "output": 10,
-   "cache_read": 1.25,
-   "meta": {
-    "provider": "openai",
-    "name": "chatgpt-image-latest",
-    "input": [
-     "text",
-     "image"
-    ]
-   }
-  },
   "claude-fable-5": {
    "input": 10,
    "output": 50,
@@ -1516,7 +1503,7 @@
     "reasoning": true,
     "tools": true,
     "open": true,
-    "context": 204800
+    "context": 202752
    }
   },
   "glm-4.6v": {
@@ -1544,7 +1531,7 @@
     "reasoning": true,
     "tools": true,
     "open": true,
-    "context": 128000
+    "context": 131072
    }
   },
   "glm-4.6v-flash": {
@@ -1563,7 +1550,7 @@
     "reasoning": true,
     "tools": true,
     "open": true,
-    "context": 128000
+    "context": 131072
    }
   },
   "glm-4.7": {
@@ -1589,7 +1576,7 @@
     "reasoning": true,
     "tools": true,
     "open": true,
-    "context": 204800
+    "context": 202752
    }
   },
   "glm-4.7-flash": {
@@ -1606,7 +1593,7 @@
     "reasoning": true,
     "tools": true,
     "open": true,
-    "context": 200000
+    "context": 202752
    }
   },
   "glm-4.7-flashx": {
@@ -1623,7 +1610,7 @@
     "reasoning": true,
     "tools": true,
     "open": true,
-    "context": 200000
+    "context": 202752
    }
   },
   "glm-5": {
@@ -1649,7 +1636,7 @@
     "reasoning": true,
     "tools": true,
     "open": true,
-    "context": 204800
+    "context": 202752
    }
   },
   "glm-5-2-260617": {
@@ -1687,6 +1674,24 @@
     "context": 1000000
    }
   },
+  "glm-5-4-261123": {
+   "input": 1.19808,
+   "output": 4.19328,
+   "cache_read": 0.29952,
+   "meta": {
+    "provider": "zhipuai",
+    "name": "GLM-5.4",
+    "input": [
+     "text",
+     "image",
+     "video",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1000000
+   }
+  },
   "glm-5-turbo": {
    "input": 1.2,
    "output": 4,
@@ -1700,7 +1705,7 @@
     ],
     "reasoning": true,
     "tools": true,
-    "context": 200000
+    "context": 202752
    }
   },
   "glm-5.1": {
@@ -1726,7 +1731,7 @@
     "reasoning": true,
     "tools": true,
     "open": true,
-    "context": 200000
+    "context": 202752
    }
   },
   "glm-5.2": {
@@ -1838,6 +1843,25 @@
     "context": 1000000
    }
   },
+  "glm-5.4": {
+   "input": 1.19516,
+   "output": 4.18306,
+   "cache_read": 0.29879,
+   "cache_write": 0,
+   "meta": {
+    "provider": "zhipuai",
+    "name": "GLM-5.4",
+    "input": [
+     "text",
+     "image",
+     "video",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1000000
+   }
+  },
   "glm-5v-turbo": {
    "input": 0.74698,
    "output": 3.28669,
@@ -1863,7 +1887,7 @@
     ],
     "reasoning": true,
     "tools": true,
-    "context": 200000
+    "context": 202752
    }
   },
   "gpt-4.1": {
@@ -2659,19 +2683,6 @@
     "context": 400000
    }
   },
-  "gpt-image-1.5": {
-   "input": 5,
-   "output": 10,
-   "cache_read": 1.25,
-   "meta": {
-    "provider": "openai",
-    "name": "gpt-image-1.5",
-    "input": [
-     "text",
-     "image"
-    ]
-   }
-  },
   "grok-4.20-0309-non-reasoning": {
    "input": 1.25,
    "output": 2.5,
@@ -3328,6 +3339,22 @@
     "reasoning": true,
     "tools": true,
     "open": true,
+    "context": 1000000
+   }
+  },
+  "minimax-m4": {
+   "input": 0.8,
+   "output": 3.1,
+   "cache_read": 0.05,
+   "meta": {
+    "provider": "minimax",
+    "name": "MiniMax-M4",
+    "input": [
+     "text",
+     "image"
+    ],
+    "reasoning": true,
+    "tools": true,
     "context": 1000000
    }
   },
@@ -4396,6 +4423,7 @@
     ],
     "reasoning": true,
     "tools": true,
+    "open": true,
     "context": 163840
    }
   },
@@ -4676,6 +4704,22 @@
     "reasoning": true,
     "tools": true,
     "open": true,
+    "context": 1048576
+   }
+  },
+  "zai-glm-5-4": {
+   "input": 1.4,
+   "output": 4.4,
+   "cache_read": 0.14,
+   "meta": {
+    "provider": "zhipuai",
+    "name": "GLM-5.4",
+    "input": [
+     "text",
+     "image"
+    ],
+    "reasoning": true,
+    "tools": true,
     "context": 1048576
    }
   },
