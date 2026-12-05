@@ -10,8 +10,8 @@
 </p>
 
 <p align="center">
-  我们会在远程多端、易用性和界面美观上深度创新和优化...<br/>
-  We go deep on remote multi-device access, ease of use, and beautiful design...
+  不造轮子，只打磨体验、多智能体编排与视觉。<br/>
+  No reinvented wheels. Just better UX, multi-agent orchestration, and design.
 </p>
 
 <p align="center">
