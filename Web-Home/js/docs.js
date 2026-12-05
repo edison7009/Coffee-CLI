@@ -12,10 +12,10 @@
   function store(key, value) { try { localStorage.setItem(key, value); } catch (e) {} }
 
   // Screenshots: Chinese pages get the Chinese recordings, others English;
-  // light page → Glacier recordings, dark page → black ones.
+  // light page → Graphite light recordings, dark page → Graphite dark ones.
   var shotLang = /^zh/.test(root.getAttribute("data-lang") || "") ? "zh" : "en";
   function syncShots() {
-    var tone = root.getAttribute("data-theme") === "dark" ? "black" : "glacier";
+    var tone = root.getAttribute("data-theme") === "dark" ? "graphite-dark" : "graphite-light";
     document.querySelectorAll("img[data-shot]").forEach(function (img) {
       var src = "/demo/features/" + shotLang + "/" + tone + "/" + img.getAttribute("data-shot") + "-poster.webp";
       if (img.getAttribute("src") !== src) img.setAttribute("src", src);

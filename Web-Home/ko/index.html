@@ -45,13 +45,13 @@
   <link rel="stylesheet" href="/css/style.css?v=0.8.7">
   <link rel="stylesheet" href="/css/hero-features.css?v=3.9.5">
   <!-- Fetch the first hero clip's poster right away (same language / theme
-       rules as js/hero-features.js: light page → Glacier clips, dark → black). -->
+       rules as js/hero-features.js: light page → Graphite light clips, dark → Graphite dark). -->
   <script>
     (function () {
       try {
         var l = document.documentElement.getAttribute("data-lang") || "en";
         var th = localStorage.getItem("coffee-cli-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-        var href = "/demo/features/" + (/^zh/.test(l) ? "zh" : "en") + "/" + (th === "dark" ? "black" : "glacier") + "/split-drag-poster.webp";
+        var href = "/demo/features/" + (/^zh/.test(l) ? "zh" : "en") + "/" + (th === "dark" ? "graphite-dark" : "graphite-light") + "/split-drag-poster.webp";
         var link = document.createElement("link");
         link.rel = "preload"; link.as = "image"; link.href = href;
         document.head.appendChild(link);
@@ -191,7 +191,7 @@
     </div>
   </section>
 
-  <!-- Seven feature sections, clip and text alternating sides. Each clip
+  <!-- Twelve feature sections, clip and text alternating sides. Each clip
        (data-clip) is wired up and played on screen by js/hero-features.js. -->
   <section class="features" id="features" aria-label="Features">
     <article class="ft-row" data-reveal>
@@ -262,6 +262,56 @@
         <span class="ft-no">07</span>
         <h3 class="ft-title" data-i18n="ft-tasks-title">작업 목록, 클릭 한 번으로 전송</h3>
         <p class="ft-body" data-i18n="ft-tasks-body">오른쪽에 할 일을 적어 두고 클릭 한 번으로 AI에 보내세요.</p>
+      </div>
+    </article>
+    <article class="ft-row" data-reveal>
+      <div class="ft-media">
+        <div class="clip-frame"><video class="ft-video" data-clip="work-code-switch" width="960" height="540" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+      </div>
+      <div class="ft-text">
+        <span class="ft-no">08</span>
+        <h3 class="ft-title" data-i18n="ft-workcode-title">작업 모드 또는 코드 모드</h3>
+        <p class="ft-body" data-i18n="ft-workcode-body">작업 모드는 대화만 깔끔하게, 코드 모드는 탭·사이드바·터미널을 모두 보여 줍니다. "내 작업대" 제목 옆에서 바로 전환하세요.</p>
+      </div>
+    </article>
+    <article class="ft-row" data-reveal>
+      <div class="ft-media">
+        <div class="clip-frame"><video class="ft-video" data-clip="work-steps" width="960" height="540" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+      </div>
+      <div class="ft-text">
+        <span class="ft-no">09</span>
+        <h3 class="ft-title" data-i18n="ft-steps-title">작업 진행이 보입니다</h3>
+        <p class="ft-body" data-i18n="ft-steps-body">AI가 일하는 동안 대화와 세션 목록 모두에 지금 몇 단계인지 표시됩니다. 끝나면 파일 수정(파랑)과 실패(빨강)만 눈에 띕니다.</p>
+      </div>
+    </article>
+    <article class="ft-row" data-reveal>
+      <div class="ft-media">
+        <div class="clip-frame"><video class="ft-video" data-clip="composer-send" width="960" height="540" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+      </div>
+      <div class="ft-text">
+        <span class="ft-no">10</span>
+        <h3 class="ft-title" data-i18n="ft-composer-title">더 깔끔한 입력창</h3>
+        <p class="ft-body" data-i18n="ft-composer-body">비어 있으면 마이크만 보이고, 입력하면 리턴 아이콘이, AI가 일하는 중에는 정지 버튼이 나타납니다.</p>
+      </div>
+    </article>
+    <article class="ft-row" data-reveal>
+      <div class="ft-media">
+        <div class="clip-frame"><video class="ft-video" data-clip="model-menu" width="960" height="540" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+      </div>
+      <div class="ft-text">
+        <span class="ft-no">11</span>
+        <h3 class="ft-title" data-i18n="ft-model-title">입력창에서 바로 모델 전환</h3>
+        <p class="ft-body" data-i18n="ft-model-body">입력창 아래 모델 이름을 클릭하면 대화를 떠나지 않고 Sonnet, Opus 등 다른 모델로 바꿀 수 있습니다.</p>
+      </div>
+    </article>
+    <article class="ft-row" data-reveal>
+      <div class="ft-media">
+        <div class="clip-frame"><video class="ft-video" data-clip="code-copy" width="960" height="540" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+      </div>
+      <div class="ft-text">
+        <span class="ft-no">12</span>
+        <h3 class="ft-title" data-i18n="ft-copy-title">코드 한 번에 복사</h3>
+        <p class="ft-body" data-i18n="ft-copy-body">답변 속 코드 블록에 마우스를 올리면 오른쪽 위에 복사 버튼이 나타납니다.</p>
       </div>
     </article>
   </section>
@@ -357,6 +407,6 @@
 
 
   <script src="/js/main.js?v=0.10.6"></script>
-  <script src="/js/hero-features.js?v=3.4.9"></script>
+  <script src="/js/hero-features.js?v=3.5.0"></script>
 </body>
 </html>

@@ -5,7 +5,7 @@
  * Loaded right after main.js: it merges the hero copy into I18N_DICT before
  * main.js renders on DOMContentLoaded, and main.js's renderI18N() keeps it in
  * sync on language change via data-i18n. The clip is a real recording of the
- * app (960x540 window, Glacier theme), looped and muted.
+ * app (960x540 window, Graphite theme), looped and muted.
  */
 (function () {
   "use strict";
@@ -86,27 +86,42 @@
       agents: ["One lead, many helpers", "Claude Code breaks a big job into parts and hands them to helpers like DeepSeek Harness that work at the same time. The sidebar shows each helper's progress and ticks it off when done."],
       usage: ["Usage and balance at a glance", "Right next to the message box: the 5-hour and weekly limits for Claude and Codex, or your account balance with providers like DeepSeek. No more checking web dashboards."],
       themes: ["Themes × styles, hundreds of looks", "12 color themes in light, night or follow-system mode, combined with several interface styles. Pick one in Settings and it applies instantly."],
-      modes: ["Desktop mode or terminal mode", "Claude Code, Codex, OpenCode and Pi switch with one click on their launch card: a desktop chat view, or back to the native terminal."],
+      modes: ["Desktop mode or terminal mode", "Claude Code, Codex, OpenCode and Pi switch with one click on their launch card: IDE for a desktop chat view, CLI for the native terminal."],
       changes: ["See every change", "The right panel lists every file the AI changed; open one for a line-by-line diff, green added and red removed. The sidebar color-codes each session's pull request."],
-      tasks: ["To-do style prompts, one click to send", "Jot ideas into the task list on the right while the AI is busy, then send one with a click when it's free. Keep your favourite prompts ready too."]
+      tasks: ["To-do style prompts, one click to send", "Jot ideas into the task list on the right while the AI is busy, then send one with a click when it's free. Keep your favourite prompts ready too."],
+      workcode: ["Work mode or Code mode", "Work mode keeps just the conversation; Code mode brings back tabs, sidebars and terminals. Switch beside the title on My workbench."],
+      steps: ["See the work move", "While the AI works, the conversation and the session list both show which step it is on. Once done, only file edits (blue) and failures (red) stand out."],
+      composer: ["A cleaner message box", "Empty, it shows only the mic. Start typing and a return icon appears; while the AI works, it turns into a stop button."],
+      model: ["Switch models from the message box", "Click the model name under the message box to pick another one, such as Sonnet or Opus, without leaving the conversation."],
+      copy: ["Copy code in one click", "Hover a code block in a reply and a copy button appears in its top-right corner."]
     },
     zh: {
       split: ["拖拽分屏，最多四个会话同屏", "把侧栏里的会话直接拖到中间，就能左右或上下分屏。两个、三个、四个会话一起看，谁在干活一眼就知道。"],
       agents: ["一个主管，带一群帮手", "Claude Code 把大任务拆成几块，交给 DeepSeek Harness 等帮手同时去做。侧栏实时显示每个帮手的进度，做完自动打勾。"],
       usage: ["额度和余额，随时看得到", "输入框旁边直接显示当前工具还剩多少：Claude、Codex 的 5 小时和每周额度，DeepSeek 等服务商的账户余额，不用再去网页上查。"],
       themes: ["配色 × 风格，上百种个性界面", "12 种配色，白天、夜晚或跟随系统，再配上多种界面风格，组合出上百种样子。在设置里点一下，立刻生效。"],
-      modes: ["桌面模式，或者终端模式", "Claude Code、Codex、OpenCode、Pi 在启动卡片上一键切换：喜欢聊天窗口就用桌面模式，习惯命令行就回到原生终端。"],
+      modes: ["桌面模式，或者终端模式", "Claude Code、Codex、OpenCode、Pi 在启动卡片上点 IDE / CLI 一键切换：喜欢聊天窗口就选 IDE 桌面，习惯命令行就回到原生终端。"],
       changes: ["改了什么，一目了然", "右侧面板列出 AI 改过的每个文件，点开逐行对比：绿色是新增，红色是删除。侧栏还会用颜色标出每个会话的 PR 状态。"],
-      tasks: ["ToDo 式预输入，一键发给 AI", "想到要做的事，先写进右侧的任务列表，等 AI 忙完，点一下就发过去。常用的提示词也能提前存好。"]
+      tasks: ["ToDo 式预输入，一键发给 AI", "想到要做的事，先写进右侧的任务列表，等 AI 忙完，点一下就发过去。常用的提示词也能提前存好。"],
+      workcode: ["工作模式，或者代码模式", "工作模式只留对话，清清爽爽；代码模式带回标签页、侧栏和终端。在「我的工作台」标题旁一键切换。"],
+      steps: ["工作进度，看得见", "AI 干活时，对话里和左侧会话列表都显示正在第几步。做完后只突出改文件（蓝）和失败（红），做了什么一眼看清。"],
+      composer: ["输入框更简洁", "空着时只有话筒，输入文字就出现回车图标，AI 工作中变成停止按钮。"],
+      model: ["输入框下直接换模型", "点输入框下方的模型名，就能换成 Sonnet、Opus 等其他模型，不用离开对话。"],
+      copy: ["代码一键复制", "回复里的代码块，鼠标移上去，右上角就出现复制按钮。"]
     },
     "zh-TW": {
       split: ["拖曳分割，最多四個會話同畫面", "把側欄裡的會話直接拖到中間，就能左右或上下分割。兩個、三個、四個會話一起看，誰在工作一眼就知道。"],
       agents: ["一個主管，帶一群幫手", "Claude Code 把大任務拆成幾塊，交給 DeepSeek Harness 等幫手同時去做。側欄即時顯示每個幫手的進度，完成自動打勾。"],
       usage: ["額度和餘額，隨時看得到", "輸入框旁邊直接顯示目前工具還剩多少：Claude、Codex 的 5 小時與每週額度，DeepSeek 等服務商的帳戶餘額，不用再上網頁查。"],
       themes: ["配色 × 風格，上百種個性介面", "12 種配色，白天、夜晚或跟隨系統，再搭配多種介面風格，組合出上百種樣子。在設定裡點一下，立即生效。"],
-      modes: ["桌面模式，或是終端機模式", "Claude Code、Codex、OpenCode、Pi 在啟動卡片上一鍵切換：喜歡聊天視窗就用桌面模式，習慣命令列就回到原生終端機。"],
+      modes: ["桌面模式，或是終端機模式", "Claude Code、Codex、OpenCode、Pi 在啟動卡片上點 IDE / CLI 一鍵切換：喜歡聊天視窗就選 IDE 桌面，習慣命令列就回到原生終端機。"],
       changes: ["改了什麼，一目了然", "右側面板列出 AI 改過的每個檔案，點開逐行比對：綠色是新增，紅色是刪除。側欄還會用顏色標出每個會話的 PR 狀態。"],
-      tasks: ["ToDo 式預輸入，一鍵送給 AI", "想到要做的事，先寫進右側的任務清單，等 AI 忙完，點一下就送過去。常用的提示詞也能預先存好。"]
+      tasks: ["ToDo 式預輸入，一鍵送給 AI", "想到要做的事，先寫進右側的任務清單，等 AI 忙完，點一下就送過去。常用的提示詞也能預先存好。"],
+      workcode: ["工作模式，或者程式碼模式", "工作模式只留對話，清清爽爽；程式碼模式帶回分頁、側欄和終端機。在「我的工作台」標題旁一鍵切換。"],
+      steps: ["工作進度，看得見", "AI 工作時，對話裡和左側會話列表都顯示正在第幾步。完成後只突顯改檔案（藍）和失敗（紅），做了什麼一眼看清。"],
+      composer: ["輸入框更簡潔", "空著時只有麥克風，輸入文字就出現 Enter 圖示，AI 工作中變成停止按鈕。"],
+      model: ["輸入框下直接換模型", "點輸入框下方的模型名稱，就能換成 Sonnet、Opus 等其他模型，不用離開對話。"],
+      copy: ["程式碼一鍵複製", "回覆裡的程式碼區塊，滑鼠移上去，右上角就出現複製按鈕。"]
     },
     ja: {
       split: ["画面分割、最大4セッション", "サイドバーの会話を中央へドラッグ。2つでも4つでも同時に見られます。"],
@@ -115,7 +130,12 @@
       themes: ["好きな色、好きなスタイル", "12 色のテーマ、ライトもナイトも。クリックですぐ切り替え。"],
       modes: ["デスクトップモードとターミナルモード", "起動カードでワンクリック切り替え：チャット画面かターミナルか。"],
       changes: ["変更内容がひと目でわかる", "AI が変更したファイルを1行ずつ表示。緑は追加、赤は削除。"],
-      tasks: ["タスクリストからワンクリック送信", "右側に ToDo を書いておき、クリックで AI に送信。"]
+      tasks: ["タスクリストからワンクリック送信", "右側に ToDo を書いておき、クリックで AI に送信。"],
+      workcode: ["ワークモードとコードモード", "ワークモードは会話だけのすっきり画面、コードモードはタブ・サイドバー・ターミナルがそろった作業場。「マイワークベンチ」のタイトル横で切り替えます。"],
+      steps: ["作業の進み具合が見える", "AI の作業中は、会話とセッション一覧の両方に今のステップが表示されます。完了後はファイルの編集（青）と失敗（赤）だけが目立ちます。"],
+      composer: ["すっきりした入力欄", "空のときはマイクだけ。入力するとリターンのアイコンが出て、AI の作業中は停止ボタンになります。"],
+      model: ["入力欄からモデルを切り替え", "入力欄の下のモデル名をクリックすると、会話を離れずに Sonnet や Opus など別のモデルを選べます。"],
+      copy: ["コードをワンクリックでコピー", "返信内のコードブロックにマウスを乗せると、右上にコピーボタンが出ます。"]
     },
     ko: {
       split: ["화면 분할, 최대 4개 세션", "사이드바의 대화를 가운데로 끌어 두 개, 네 개를 함께 보세요."],
@@ -124,7 +144,12 @@
       themes: ["원하는 색, 원하는 스타일", "12가지 색상 테마, 라이트와 나이트. 클릭 한 번이면 바뀝니다."],
       modes: ["데스크톱 모드 또는 터미널 모드", "실행 카드에서 한 번에 전환: 채팅 창 또는 기본 터미널."],
       changes: ["무엇이 바뀌었는지 한눈에", "AI가 바꾼 파일을 한 줄씩: 초록은 추가, 빨강은 삭제."],
-      tasks: ["작업 목록, 클릭 한 번으로 전송", "오른쪽에 할 일을 적어 두고 클릭 한 번으로 AI에 보내세요."]
+      tasks: ["작업 목록, 클릭 한 번으로 전송", "오른쪽에 할 일을 적어 두고 클릭 한 번으로 AI에 보내세요."],
+      workcode: ["작업 모드 또는 코드 모드", "작업 모드는 대화만 깔끔하게, 코드 모드는 탭·사이드바·터미널을 모두 보여 줍니다. \"내 작업대\" 제목 옆에서 바로 전환하세요."],
+      steps: ["작업 진행이 보입니다", "AI가 일하는 동안 대화와 세션 목록 모두에 지금 몇 단계인지 표시됩니다. 끝나면 파일 수정(파랑)과 실패(빨강)만 눈에 띕니다."],
+      composer: ["더 깔끔한 입력창", "비어 있으면 마이크만 보이고, 입력하면 리턴 아이콘이, AI가 일하는 중에는 정지 버튼이 나타납니다."],
+      model: ["입력창에서 바로 모델 전환", "입력창 아래 모델 이름을 클릭하면 대화를 떠나지 않고 Sonnet, Opus 등 다른 모델로 바꿀 수 있습니다."],
+      copy: ["코드 한 번에 복사", "답변 속 코드 블록에 마우스를 올리면 오른쪽 위에 복사 버튼이 나타납니다."]
     },
     es: {
       split: ["Pantalla dividida, hasta cuatro sesiones", "Arrastra un chat de la barra lateral al centro y mira dos o cuatro a la vez."],
@@ -133,7 +158,12 @@
       themes: ["Tus colores, tu estilo", "12 temas de color, claro u oscuro. Un clic en Ajustes y listo."],
       modes: ["Modo escritorio o modo terminal", "Un interruptor en la tarjeta: ventana de chat o terminal clásica."],
       changes: ["Mira cada cambio", "Cada archivo que cambió la IA, línea a línea: verde añadido, rojo quitado."],
-      tasks: ["Lista de tareas, enviar con un clic", "Anota tus tareas a la derecha y envía una a la IA con un clic."]
+      tasks: ["Lista de tareas, enviar con un clic", "Anota tus tareas a la derecha y envía una a la IA con un clic."],
+      workcode: ["Modo trabajo o modo código", "El modo trabajo deja solo la conversación; el modo código trae pestañas, barras laterales y terminales. Cámbialo junto al título de Mi mesa de trabajo."],
+      steps: ["Mira avanzar el trabajo", "Mientras la IA trabaja, la conversación y la lista de sesiones muestran en qué paso va. Al terminar solo destacan los archivos editados (azul) y los fallos (rojo)."],
+      composer: ["Un cuadro de mensaje más limpio", "Vacío, solo muestra el micrófono. Al escribir aparece el icono de enviar; mientras la IA trabaja se convierte en un botón de parar."],
+      model: ["Cambia de modelo desde el cuadro de mensaje", "Haz clic en el nombre del modelo bajo el cuadro de mensaje para elegir otro, como Sonnet u Opus, sin salir de la conversación."],
+      copy: ["Copia código en un clic", "Pasa el ratón sobre un bloque de código de la respuesta y aparece un botón de copiar en su esquina."]
     },
     fr: {
       split: ["Écran partagé, jusqu'à quatre sessions", "Glissez une discussion au centre pour en voir deux ou quatre à la fois."],
@@ -142,7 +172,12 @@
       themes: ["Vos couleurs, votre style", "12 thèmes de couleur, clair ou sombre. Un clic et c'est appliqué."],
       modes: ["Mode bureau ou mode terminal", "Un interrupteur sur la carte : fenêtre de discussion ou terminal classique."],
       changes: ["Voyez chaque modification", "Chaque fichier modifié par l'IA, ligne par ligne : vert ajouté, rouge supprimé."],
-      tasks: ["Liste de tâches, envoi en un clic", "Notez vos tâches à droite et envoyez-en une à l'IA d'un clic."]
+      tasks: ["Liste de tâches, envoi en un clic", "Notez vos tâches à droite et envoyez-en une à l'IA d'un clic."],
+      workcode: ["Mode travail ou mode code", "Le mode travail ne garde que la conversation ; le mode code ramène onglets, barres latérales et terminaux. Basculez à côté du titre de Mon espace de travail."],
+      steps: ["Voyez le travail avancer", "Pendant que l'IA travaille, la conversation et la liste des sessions indiquent l'étape en cours. Une fois fini, seules les modifications de fichiers (bleu) et les échecs (rouge) ressortent."],
+      composer: ["Une zone de saisie épurée", "Vide, elle n'affiche que le micro. Dès que vous tapez, une icône d'envoi apparaît ; pendant que l'IA travaille, elle devient un bouton stop."],
+      model: ["Changez de modèle depuis la zone de saisie", "Cliquez sur le nom du modèle sous la zone de saisie pour en choisir un autre, comme Sonnet ou Opus, sans quitter la conversation."],
+      copy: ["Copiez le code en un clic", "Survolez un bloc de code dans une réponse : un bouton de copie apparaît dans son coin."]
     },
     de: {
       split: ["Geteilte Ansicht, bis zu vier Sitzungen", "Ziehe einen Chat aus der Seitenleiste in die Mitte und sieh zwei oder vier zugleich."],
@@ -151,7 +186,12 @@
       themes: ["Ihre Farben, Ihr Stil", "12 Farbthemen, hell oder dunkel. Ein Klick, und es wechselt."],
       modes: ["Desktop-Modus oder Terminal-Modus", "Ein Schalter auf der Startkarte: Chatfenster oder klassisches Terminal."],
       changes: ["Jede Änderung im Blick", "Jede von der KI geänderte Datei Zeile für Zeile: grün neu, rot entfernt."],
-      tasks: ["Aufgabenliste, mit einem Klick senden", "Aufgaben rechts notieren und mit einem Klick an die KI senden."]
+      tasks: ["Aufgabenliste, mit einem Klick senden", "Aufgaben rechts notieren und mit einem Klick an die KI senden."],
+      workcode: ["Arbeitsmodus oder Code-Modus", "Der Arbeitsmodus zeigt nur das Gespräch; der Code-Modus bringt Tabs, Seitenleisten und Terminals zurück. Umschalten neben dem Titel von Mein Arbeitsplatz."],
+      steps: ["Sieh die Arbeit voranschreiten", "Während die KI arbeitet, zeigen Gespräch und Sitzungsliste den aktuellen Schritt. Danach stechen nur Dateiänderungen (blau) und Fehler (rot) hervor."],
+      composer: ["Ein aufgeräumtes Eingabefeld", "Leer zeigt es nur das Mikrofon. Beim Tippen erscheint ein Senden-Symbol; während die KI arbeitet, wird es zur Stopp-Taste."],
+      model: ["Modell direkt im Eingabefeld wechseln", "Klicke auf den Modellnamen unter dem Eingabefeld und wähle ein anderes, etwa Sonnet oder Opus, ohne das Gespräch zu verlassen."],
+      copy: ["Code mit einem Klick kopieren", "Fahre über einen Codeblock in einer Antwort, und oben rechts erscheint eine Kopieren-Taste."]
     },
     pt: {
       split: ["Tela dividida, até quatro sessões", "Arraste um chat da barra lateral para o centro e veja dois ou quatro de uma vez."],
@@ -160,7 +200,12 @@
       themes: ["Suas cores, seu estilo", "12 temas de cor, claro ou escuro. Um clique e muda na hora."],
       modes: ["Modo desktop ou modo terminal", "Um botão no cartão: janela de chat ou o terminal clássico."],
       changes: ["Veja cada alteração", "Cada arquivo que a IA alterou, linha a linha: verde adicionado, vermelho removido."],
-      tasks: ["Lista de tarefas, envio com um clique", "Anote suas tarefas à direita e envie uma para a IA com um clique."]
+      tasks: ["Lista de tarefas, envio com um clique", "Anote suas tarefas à direita e envie uma para a IA com um clique."],
+      workcode: ["Modo trabalho ou modo código", "O modo trabalho mantém só a conversa; o modo código traz abas, barras laterais e terminais. Troque ao lado do título de Minha bancada."],
+      steps: ["Veja o trabalho andar", "Enquanto a IA trabalha, a conversa e a lista de sessões mostram em que passo ela está. Ao terminar, só as edições de arquivos (azul) e as falhas (vermelho) se destacam."],
+      composer: ["Uma caixa de mensagem mais limpa", "Vazia, mostra só o microfone. Ao digitar aparece o ícone de enviar; enquanto a IA trabalha, vira um botão de parar."],
+      model: ["Troque de modelo na caixa de mensagem", "Clique no nome do modelo abaixo da caixa de mensagem para escolher outro, como Sonnet ou Opus, sem sair da conversa."],
+      copy: ["Copie código com um clique", "Passe o mouse sobre um bloco de código na resposta e um botão de copiar aparece no canto."]
     },
     ru: {
       split: ["Разделённый экран, до четырёх сессий", "Перетащите чат из боковой панели в центр — два или четыре сразу."],
@@ -169,16 +214,21 @@
       themes: ["Ваши цвета, ваш стиль", "12 цветовых тем, светлые и тёмные. Один клик — и готово."],
       modes: ["Режим рабочего стола или терминала", "Один переключатель на карточке: окно чата или классический терминал."],
       changes: ["Все изменения на виду", "Каждый файл, изменённый ИИ, построчно: зелёное добавлено, красное удалено."],
-      tasks: ["Список задач — отправка в один клик", "Запишите задачи справа и отправьте одну ИИ одним кликом."]
+      tasks: ["Список задач — отправка в один клик", "Запишите задачи справа и отправьте одну ИИ одним кликом."],
+      workcode: ["Рабочий режим или режим кода", "Рабочий режим оставляет только диалог, режим кода возвращает вкладки, боковые панели и терминалы. Переключатель — рядом с заголовком «Моё рабочее место»."],
+      steps: ["Видно, как идёт работа", "Пока ИИ работает, и диалог, и список сессий показывают текущий шаг. После завершения выделяются только правки файлов (синие) и ошибки (красные)."],
+      composer: ["Аккуратное поле ввода", "Пустое — только микрофон. Начните печатать — появится значок отправки; пока ИИ работает, это кнопка остановки."],
+      model: ["Смена модели прямо в поле ввода", "Нажмите на название модели под полем ввода и выберите другую, например Sonnet или Opus, не покидая диалог."],
+      copy: ["Копирование кода в один клик", "Наведите курсор на блок кода в ответе — в его углу появится кнопка копирования."]
     }
   };
 
   // Seven feature names under the hero picture, as plain text tabs; clicking
   // one shows its clip (looped). Each feature also has a section further down
   // that plays the same clip. Clips live in
-  // demo/features/<zh|en>/<glacier|black>/<file>.(webm|mp4) + <file>-poster.webp:
+  // demo/features/<zh|en>/<graphite-light|graphite-dark>/<file>.(webm|mp4) + <file>-poster.webp:
   // zh / zh-TW visitors get the Chinese recordings, everyone else English;
-  // the light page uses the Glacier recordings, the dark page the black ones.
+  // the light page uses the Graphite light recordings, the dark page the Graphite dark ones.
   const FEATURES = [
     { id: "split", file: "split-drag" },
     { id: "agents", file: "multi-agent" },
@@ -190,8 +240,8 @@
   ];
 
   const clipLang = () => (currentLang === "zh" || currentLang === "zh-TW" ? "zh" : "en");
-  // Same tone as the page: light page → Glacier recordings, dark page → black.
-  const clipTheme = () => (document.documentElement.getAttribute("data-theme") === "dark" ? "black" : "glacier");
+  // Same tone as the page: light page → Graphite light, dark page → Graphite dark.
+  const clipTheme = () => (document.documentElement.getAttribute("data-theme") === "dark" ? "graphite-dark" : "graphite-light");
   const CAN_WEBM = (function () {
     try { return document.createElement("video").canPlayType('video/webm; codecs="vp9"') !== ""; } catch (e) { return false; }
   })();

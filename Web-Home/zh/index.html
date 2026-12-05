@@ -45,13 +45,13 @@
   <link rel="stylesheet" href="/css/style.css?v=0.8.7">
   <link rel="stylesheet" href="/css/hero-features.css?v=3.9.5">
   <!-- Fetch the first hero clip's poster right away (same language / theme
-       rules as js/hero-features.js: light page → Glacier clips, dark → black). -->
+       rules as js/hero-features.js: light page → Graphite light clips, dark → Graphite dark). -->
   <script>
     (function () {
       try {
         var l = document.documentElement.getAttribute("data-lang") || "en";
         var th = localStorage.getItem("coffee-cli-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-        var href = "/demo/features/" + (/^zh/.test(l) ? "zh" : "en") + "/" + (th === "dark" ? "black" : "glacier") + "/split-drag-poster.webp";
+        var href = "/demo/features/" + (/^zh/.test(l) ? "zh" : "en") + "/" + (th === "dark" ? "graphite-dark" : "graphite-light") + "/split-drag-poster.webp";
         var link = document.createElement("link");
         link.rel = "preload"; link.as = "image"; link.href = href;
         document.head.appendChild(link);
@@ -191,7 +191,7 @@
     </div>
   </section>
 
-  <!-- Seven feature sections, clip and text alternating sides. Each clip
+  <!-- Twelve feature sections, clip and text alternating sides. Each clip
        (data-clip) is wired up and played on screen by js/hero-features.js. -->
   <section class="features" id="features" aria-label="Features">
     <article class="ft-row" data-reveal>
@@ -241,7 +241,7 @@
       <div class="ft-text">
         <span class="ft-no">05</span>
         <h3 class="ft-title" data-i18n="ft-modes-title">桌面模式，或者终端模式</h3>
-        <p class="ft-body" data-i18n="ft-modes-body">Claude Code、Codex、OpenCode、Pi 在启动卡片上一键切换：喜欢聊天窗口就用桌面模式，习惯命令行就回到原生终端。</p>
+        <p class="ft-body" data-i18n="ft-modes-body">Claude Code、Codex、OpenCode、Pi 在启动卡片上点 IDE / CLI 一键切换：喜欢聊天窗口就选 IDE 桌面，习惯命令行就回到原生终端。</p>
       </div>
     </article>
     <article class="ft-row" data-reveal>
@@ -262,6 +262,56 @@
         <span class="ft-no">07</span>
         <h3 class="ft-title" data-i18n="ft-tasks-title">ToDo 式预输入，一键发给 AI</h3>
         <p class="ft-body" data-i18n="ft-tasks-body">想到要做的事，先写进右侧的任务列表，等 AI 忙完，点一下就发过去。常用的提示词也能提前存好。</p>
+      </div>
+    </article>
+    <article class="ft-row" data-reveal>
+      <div class="ft-media">
+        <div class="clip-frame"><video class="ft-video" data-clip="work-code-switch" width="960" height="540" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+      </div>
+      <div class="ft-text">
+        <span class="ft-no">08</span>
+        <h3 class="ft-title" data-i18n="ft-workcode-title">工作模式，或者代码模式</h3>
+        <p class="ft-body" data-i18n="ft-workcode-body">工作模式只留对话，清清爽爽；代码模式带回标签页、侧栏和终端。在「我的工作台」标题旁一键切换。</p>
+      </div>
+    </article>
+    <article class="ft-row" data-reveal>
+      <div class="ft-media">
+        <div class="clip-frame"><video class="ft-video" data-clip="work-steps" width="960" height="540" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+      </div>
+      <div class="ft-text">
+        <span class="ft-no">09</span>
+        <h3 class="ft-title" data-i18n="ft-steps-title">工作进度，看得见</h3>
+        <p class="ft-body" data-i18n="ft-steps-body">AI 干活时，对话里和左侧会话列表都显示正在第几步。做完后只突出改文件（蓝）和失败（红），做了什么一眼看清。</p>
+      </div>
+    </article>
+    <article class="ft-row" data-reveal>
+      <div class="ft-media">
+        <div class="clip-frame"><video class="ft-video" data-clip="composer-send" width="960" height="540" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+      </div>
+      <div class="ft-text">
+        <span class="ft-no">10</span>
+        <h3 class="ft-title" data-i18n="ft-composer-title">输入框更简洁</h3>
+        <p class="ft-body" data-i18n="ft-composer-body">空着时只有话筒，输入文字就出现回车图标，AI 工作中变成停止按钮。</p>
+      </div>
+    </article>
+    <article class="ft-row" data-reveal>
+      <div class="ft-media">
+        <div class="clip-frame"><video class="ft-video" data-clip="model-menu" width="960" height="540" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+      </div>
+      <div class="ft-text">
+        <span class="ft-no">11</span>
+        <h3 class="ft-title" data-i18n="ft-model-title">输入框下直接换模型</h3>
+        <p class="ft-body" data-i18n="ft-model-body">点输入框下方的模型名，就能换成 Sonnet、Opus 等其他模型，不用离开对话。</p>
+      </div>
+    </article>
+    <article class="ft-row" data-reveal>
+      <div class="ft-media">
+        <div class="clip-frame"><video class="ft-video" data-clip="code-copy" width="960" height="540" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+      </div>
+      <div class="ft-text">
+        <span class="ft-no">12</span>
+        <h3 class="ft-title" data-i18n="ft-copy-title">代码一键复制</h3>
+        <p class="ft-body" data-i18n="ft-copy-body">回复里的代码块，鼠标移上去，右上角就出现复制按钮。</p>
       </div>
     </article>
   </section>
@@ -357,6 +407,6 @@
 
 
   <script src="/js/main.js?v=0.10.6"></script>
-  <script src="/js/hero-features.js?v=3.4.9"></script>
+  <script src="/js/hero-features.js?v=3.5.0"></script>
 </body>
 </html>

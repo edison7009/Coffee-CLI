@@ -45,13 +45,13 @@
   <link rel="stylesheet" href="/css/style.css?v=0.8.7">
   <link rel="stylesheet" href="/css/hero-features.css?v=3.9.5">
   <!-- Fetch the first hero clip's poster right away (same language / theme
-       rules as js/hero-features.js: light page → Glacier clips, dark → black). -->
+       rules as js/hero-features.js: light page → Graphite light clips, dark → Graphite dark). -->
   <script>
     (function () {
       try {
         var l = document.documentElement.getAttribute("data-lang") || "en";
         var th = localStorage.getItem("coffee-cli-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-        var href = "/demo/features/" + (/^zh/.test(l) ? "zh" : "en") + "/" + (th === "dark" ? "black" : "glacier") + "/split-drag-poster.webp";
+        var href = "/demo/features/" + (/^zh/.test(l) ? "zh" : "en") + "/" + (th === "dark" ? "graphite-dark" : "graphite-light") + "/split-drag-poster.webp";
         var link = document.createElement("link");
         link.rel = "preload"; link.as = "image"; link.href = href;
         document.head.appendChild(link);
@@ -191,7 +191,7 @@
     </div>
   </section>
 
-  <!-- Seven feature sections, clip and text alternating sides. Each clip
+  <!-- Twelve feature sections, clip and text alternating sides. Each clip
        (data-clip) is wired up and played on screen by js/hero-features.js. -->
   <section class="features" id="features" aria-label="Features">
     <article class="ft-row" data-reveal>
@@ -262,6 +262,56 @@
         <span class="ft-no">07</span>
         <h3 class="ft-title" data-i18n="ft-tasks-title">Список задач — отправка в один клик</h3>
         <p class="ft-body" data-i18n="ft-tasks-body">Запишите задачи справа и отправьте одну ИИ одним кликом.</p>
+      </div>
+    </article>
+    <article class="ft-row" data-reveal>
+      <div class="ft-media">
+        <div class="clip-frame"><video class="ft-video" data-clip="work-code-switch" width="960" height="540" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+      </div>
+      <div class="ft-text">
+        <span class="ft-no">08</span>
+        <h3 class="ft-title" data-i18n="ft-workcode-title">Рабочий режим или режим кода</h3>
+        <p class="ft-body" data-i18n="ft-workcode-body">Рабочий режим оставляет только диалог, режим кода возвращает вкладки, боковые панели и терминалы. Переключатель — рядом с заголовком «Моё рабочее место».</p>
+      </div>
+    </article>
+    <article class="ft-row" data-reveal>
+      <div class="ft-media">
+        <div class="clip-frame"><video class="ft-video" data-clip="work-steps" width="960" height="540" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+      </div>
+      <div class="ft-text">
+        <span class="ft-no">09</span>
+        <h3 class="ft-title" data-i18n="ft-steps-title">Видно, как идёт работа</h3>
+        <p class="ft-body" data-i18n="ft-steps-body">Пока ИИ работает, и диалог, и список сессий показывают текущий шаг. После завершения выделяются только правки файлов (синие) и ошибки (красные).</p>
+      </div>
+    </article>
+    <article class="ft-row" data-reveal>
+      <div class="ft-media">
+        <div class="clip-frame"><video class="ft-video" data-clip="composer-send" width="960" height="540" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+      </div>
+      <div class="ft-text">
+        <span class="ft-no">10</span>
+        <h3 class="ft-title" data-i18n="ft-composer-title">Аккуратное поле ввода</h3>
+        <p class="ft-body" data-i18n="ft-composer-body">Пустое — только микрофон. Начните печатать — появится значок отправки; пока ИИ работает, это кнопка остановки.</p>
+      </div>
+    </article>
+    <article class="ft-row" data-reveal>
+      <div class="ft-media">
+        <div class="clip-frame"><video class="ft-video" data-clip="model-menu" width="960" height="540" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+      </div>
+      <div class="ft-text">
+        <span class="ft-no">11</span>
+        <h3 class="ft-title" data-i18n="ft-model-title">Смена модели прямо в поле ввода</h3>
+        <p class="ft-body" data-i18n="ft-model-body">Нажмите на название модели под полем ввода и выберите другую, например Sonnet или Opus, не покидая диалог.</p>
+      </div>
+    </article>
+    <article class="ft-row" data-reveal>
+      <div class="ft-media">
+        <div class="clip-frame"><video class="ft-video" data-clip="code-copy" width="960" height="540" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+      </div>
+      <div class="ft-text">
+        <span class="ft-no">12</span>
+        <h3 class="ft-title" data-i18n="ft-copy-title">Копирование кода в один клик</h3>
+        <p class="ft-body" data-i18n="ft-copy-body">Наведите курсор на блок кода в ответе — в его углу появится кнопка копирования.</p>
       </div>
     </article>
   </section>
@@ -357,6 +407,6 @@
 
 
   <script src="/js/main.js?v=0.10.6"></script>
-  <script src="/js/hero-features.js?v=3.4.9"></script>
+  <script src="/js/hero-features.js?v=3.5.0"></script>
 </body>
 </html>
