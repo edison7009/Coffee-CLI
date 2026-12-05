@@ -42,7 +42,7 @@
 </p>
 
 <p align="center">
-  <img src="screenshot/hero.gif" alt="Coffee CLI — Multiple AI CLI sessions in action" width="860" />
+  <img src="screenshot/features/en/work-code-switch.webp" alt="Coffee CLI — pick an agent and a folder, in Work mode or Code mode" width="860" />
 </p>
 
 ---
@@ -54,10 +54,6 @@
 Coffee CLI is a **native desktop workspace** for AI CLI agents — Claude Code, OpenAI Codex, Qwen Code, OpenCode, and more. Use desktop-style conversations or native terminals, run multiple agents in parallel tabs, and drive them with keyboard shortcuts via Gambit — all with a **fully localized interface in 11 languages**.
 
 This is not a web app. Not an Electron wrapper. A **true native desktop app** built with Tauri (Rust core), engineered for performance and low resource usage.
-
-<p align="center">
-  <img src="screenshot/split-screen.gif" alt="Coffee CLI — One-click split-screen workspace" width="860" />
-</p>
 
 ### Supported AI CLIs
 
@@ -80,7 +76,7 @@ Antigravity IDE mode uses the official `agy acp` interface for model, thinking-l
 
 ### Desktop & Terminal Modes
 
-**Claude Code and Codex CLI** offer `Desktop / Terminal` tabs on their launch cards. Desktop is the default for new installations; saved preferences are preserved. Desktop mode displays conversations, tool activity, permission/input cards, and conversation navigation while staying connected to the native background session.
+**Claude Code, Codex CLI, OpenCode and Pi** offer an `IDE / CLI` switch on their launch cards: IDE is the desktop conversation, CLI the native terminal. Desktop is the default for new installations; saved preferences are preserved. Desktop mode displays conversations, tool activity, permission/input cards, and conversation navigation while staying connected to the native background session.
 
 ---
 
@@ -99,27 +95,82 @@ Coffee CLI removes both barriers at once: **no terminal expertise required, no E
 
 ### See It In Action
 
-#### Theme Switching
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="screenshot/features/en/split-drag.webp" alt="Split view, up to four sessions" width="100%" /><br/>
+      <strong>Split view, up to four sessions</strong><br/>
+      Drag a chat from the sidebar into the middle to watch two, three or four sessions at once.
+    </td>
+    <td width="50%" valign="top">
+      <img src="screenshot/features/en/multi-agent.webp" alt="One lead, many helpers" width="100%" /><br/>
+      <strong>One lead, many helpers</strong><br/>
+      Claude Code splits a big job and hands parts to helpers like DeepSeek Harness, with progress in the sidebar.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="screenshot/features/en/work-code-switch.webp" alt="Work mode or Code mode" width="100%" /><br/>
+      <strong>Work mode or Code mode</strong><br/>
+      Work mode keeps just the conversation; Code mode brings back tabs, sidebars and terminals.
+    </td>
+    <td width="50%" valign="top">
+      <img src="screenshot/features/en/desktop-terminal.webp" alt="IDE or CLI, per tool" width="100%" /><br/>
+      <strong>IDE or CLI, per tool</strong><br/>
+      Claude Code, Codex, OpenCode and Pi switch on their launch card between a desktop chat and the native terminal.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="screenshot/features/en/work-steps.webp" alt="See the work move" width="100%" /><br/>
+      <strong>See the work move</strong><br/>
+      The conversation and the session list show which step the AI is on; file edits and failures stand out when done.
+    </td>
+    <td width="50%" valign="top">
+      <img src="screenshot/features/en/usage-meter.webp" alt="Usage and balance at a glance" width="100%" /><br/>
+      <strong>Usage and balance at a glance</strong><br/>
+      5-hour and weekly limits, or your provider balance, right next to the message box.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="screenshot/features/en/git-diff-pr.webp" alt="See every change" width="100%" /><br/>
+      <strong>See every change</strong><br/>
+      Every file the AI changed, with a line-by-line diff, and each session's pull request color-coded.
+    </td>
+    <td width="50%" valign="top">
+      <img src="screenshot/features/en/task-list-send.webp" alt="To-do style prompts" width="100%" /><br/>
+      <strong>To-do style prompts</strong><br/>
+      Jot the next step into the task list while the AI is busy, then send it with one click.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="screenshot/features/en/composer-send.webp" alt="A cleaner message box" width="100%" /><br/>
+      <strong>A cleaner message box</strong><br/>
+      Only the mic when empty, a return icon once you type, a stop button while the AI works.
+    </td>
+    <td width="50%" valign="top">
+      <img src="screenshot/features/en/model-menu.webp" alt="Switch models from the message box" width="100%" /><br/>
+      <strong>Switch models from the message box</strong><br/>
+      Click the model name under the message box to pick another without leaving the conversation.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="screenshot/features/en/code-copy.webp" alt="Copy code in one click" width="100%" /><br/>
+      <strong>Copy code in one click</strong><br/>
+      Hover a code block in a reply and a copy button appears in its corner.
+    </td>
+    <td width="50%" valign="top">
+      <img src="screenshot/features/en/themes-shapes.webp" alt="Themes × styles" width="100%" /><br/>
+      <strong>Themes × styles</strong><br/>
+      12 color themes in light, night or follow-system mode, combined with several interface styles.
+    </td>
+  </tr>
+</table>
 
-Coffee CLI ships with multiple built-in themes. Switch between them instantly — the entire interface, including the active terminal session, updates live. No restart, no flicker. Whether you prefer a dark workspace late at night or a lighter tone during a presentation, one click is all it takes.
-
----
-
-#### Task Board
-
-Your agent works fast. Keep up with it. The built-in task board lets you create and organize tasks into **To-Do / In Progress / Done** columns — right in the sidebar while the agent runs. No external tool, no tab switching. Everything the agent is doing and everything you still need it to do, visible at a glance.
-
----
-
-#### Session History
-
-Every conversation with every agent is automatically saved. The **History panel** gives you a full searchable log of past sessions — scroll back through what was said, what was built, what went wrong. Pick up any past session exactly where you left off, or use it as context for a new one.
-
----
-
-#### 11-Language Interface
-
-The Coffee CLI app ships with a fully localized UI in 11 languages — menus, dialogs, shortcuts, and every corner of the workspace speak English, 简体中文, 繁體中文, 日本語, 한국어, Español, Français, Deutsch, Português, Русский, or Tiếng Việt. Switch anytime from the settings.
+The same clips play on [coffeecli.com](https://coffeecli.com/#features), in light and dark.
 
 ---
 
@@ -127,7 +178,8 @@ The Coffee CLI app ships with a fully localized UI in 11 languages — menus, di
 
 | Feature | Description |
 |---|---|
-| **Desktop Conversations** | Claude Code and Codex CLI support Desktop or Terminal launch modes, with native background sessions |
+| **Desktop Conversations** | Claude Code, Codex CLI, OpenCode and Pi switch between IDE (desktop conversation) and CLI (native terminal), with native background sessions |
+| **Work & Code Modes** | Work mode keeps just the conversation; Code mode adds tabs, sidebars and terminals |
 | **Multi-Tab Sessions** | Run multiple agents side by side, each with its own independent process and context |
 | **Session History** | Every session auto-saved and searchable; resume any conversation from where you left off |
 | **Built-In File Explorer** | Browse your workspace, copy paths, drag references directly into your prompt |
@@ -188,7 +240,86 @@ Muse Code 目前支持在所选目录启动 `muse`，暂未接入 Coffee CLI 的
 
 ### 桌面式与终端式
 
-**Claude Code 和 Codex CLI** 的启动卡片提供 `Desktop / Terminal` 切换。新安装默认使用 Desktop，已有用户的选择会保留。桌面式支持对话、工具执行、权限/输入卡片和对话导航，并持续连接原生后台会话。
+**Claude Code、Codex CLI、OpenCode 和 Pi** 的启动卡片提供 `IDE / CLI` 切换：IDE 是桌面式对话，CLI 是原生终端。新安装默认使用 Desktop，已有用户的选择会保留。桌面式支持对话、工具执行、权限/输入卡片和对话导航，并持续连接原生后台会话。
+
+### 功能演示
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="screenshot/features/zh/split-drag.webp" alt="拖拽分屏，最多四个会话" width="100%" /><br/>
+      <strong>拖拽分屏，最多四个会话</strong><br/>
+      把侧栏里的会话拖到中间，两个、三个、四个会话一起看。
+    </td>
+    <td width="50%" valign="top">
+      <img src="screenshot/features/zh/multi-agent.webp" alt="一个主管，带一群帮手" width="100%" /><br/>
+      <strong>一个主管，带一群帮手</strong><br/>
+      Claude Code 把大任务拆开交给 DeepSeek Harness 等帮手同时做，侧栏实时显示进度。
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="screenshot/features/zh/work-code-switch.webp" alt="工作模式，或者代码模式" width="100%" /><br/>
+      <strong>工作模式，或者代码模式</strong><br/>
+      工作模式只留对话；代码模式带回标签页、侧栏和终端。
+    </td>
+    <td width="50%" valign="top">
+      <img src="screenshot/features/zh/desktop-terminal.webp" alt="每个工具都能选 IDE 或 CLI" width="100%" /><br/>
+      <strong>每个工具都能选 IDE 或 CLI</strong><br/>
+      Claude Code、Codex、OpenCode、Pi 在启动卡片上一键切换桌面对话或原生终端。
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="screenshot/features/zh/work-steps.webp" alt="工作进度，看得见" width="100%" /><br/>
+      <strong>工作进度，看得见</strong><br/>
+      对话里和会话列表都显示正在第几步，做完后只突出改文件和失败。
+    </td>
+    <td width="50%" valign="top">
+      <img src="screenshot/features/zh/usage-meter.webp" alt="额度和余额，随时看得到" width="100%" /><br/>
+      <strong>额度和余额，随时看得到</strong><br/>
+      输入框旁直接显示 5 小时和每周额度，或服务商账户余额。
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="screenshot/features/zh/git-diff-pr.webp" alt="改了什么，一目了然" width="100%" /><br/>
+      <strong>改了什么，一目了然</strong><br/>
+      AI 改过的每个文件都能逐行对比，侧栏用颜色标出每个会话的 PR 状态。
+    </td>
+    <td width="50%" valign="top">
+      <img src="screenshot/features/zh/task-list-send.webp" alt="ToDo 式预输入" width="100%" /><br/>
+      <strong>ToDo 式预输入</strong><br/>
+      AI 忙的时候先把下一步写进任务列表，空了点一下就发过去。
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="screenshot/features/zh/composer-send.webp" alt="输入框更简洁" width="100%" /><br/>
+      <strong>输入框更简洁</strong><br/>
+      空着时只有话筒，输入文字出现回车图标，工作中变成停止按钮。
+    </td>
+    <td width="50%" valign="top">
+      <img src="screenshot/features/zh/model-menu.webp" alt="输入框下直接换模型" width="100%" /><br/>
+      <strong>输入框下直接换模型</strong><br/>
+      点输入框下方的模型名就能换模型，不用离开对话。
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="screenshot/features/zh/code-copy.webp" alt="代码一键复制" width="100%" /><br/>
+      <strong>代码一键复制</strong><br/>
+      鼠标移到回复里的代码块上，右上角就出现复制按钮。
+    </td>
+    <td width="50%" valign="top">
+      <img src="screenshot/features/zh/themes-shapes.webp" alt="配色 × 风格" width="100%" /><br/>
+      <strong>配色 × 风格</strong><br/>
+      12 种配色，白天、夜晚或跟随系统，再配多种界面风格。
+    </td>
+  </tr>
+</table>
+
+官网 [coffeecli.com/zh](https://coffeecli.com/zh/#features) 上也能看到这些演示，浅色和深色都有。
 
 ### 为谁而生？
 
@@ -203,7 +334,7 @@ Coffee CLI 同时消除两道门槛：**不需要终端经验，不需要懂英�
 
 ### 核心功能
 
-**桌面式对话** · **多 Tab 会话** · **Gambit 快捷命令** · **会话历史** · **内置文件浏览器** · **任务板** · **Agent 安装器** · **多智能体协作与远程多端**（[工作原理](https://coffeecli.com/zh/docs/#orchestration)） · **远程终端** · **外部唤起** · **Hook 配置保留**
+**桌面式对话** · **工作模式 / 代码模式** · **多 Tab 会话** · **Gambit 快捷命令** · **会话历史** · **内置文件浏览器** · **任务板** · **Agent 安装器** · **多智能体协作与远程多端**（[工作原理](https://coffeecli.com/zh/docs/#orchestration)） · **远程终端** · **外部唤起** · **Hook 配置保留**
 
 原生支持 11 种语言，开箱即用。
 
