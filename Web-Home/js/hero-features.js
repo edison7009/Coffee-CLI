@@ -223,7 +223,7 @@
     }
   };
 
-  // Seven feature names under the hero picture, as plain text tabs; clicking
+  // Twelve feature names under the hero picture, as plain text tabs; clicking
   // one shows its clip (looped). Each feature also has a section further down
   // that plays the same clip. Clips live in
   // demo/features/<zh|en>/<graphite-light|graphite-dark>/<file>.(webm|mp4) + <file>-poster.webp:
@@ -236,7 +236,12 @@
     { id: "themes", file: "themes-shapes" },
     { id: "modes", file: "desktop-terminal" },
     { id: "changes", file: "git-diff-pr" },
-    { id: "tasks", file: "task-list-send" }
+    { id: "tasks", file: "task-list-send" },
+    { id: "workcode", file: "work-code-switch" },
+    { id: "steps", file: "work-steps" },
+    { id: "composer", file: "composer-send" },
+    { id: "model", file: "model-menu" },
+    { id: "copy", file: "code-copy" }
   ];
 
   const clipLang = () => (currentLang === "zh" || currentLang === "zh-TW" ? "zh" : "en");
@@ -330,16 +335,16 @@
 
   // One short label per clip.
   const LABELS = {
-    en: { split: "Split view", agents: "Multi-agent", usage: "Usage", themes: "Themes", modes: "Desktop mode", changes: "Diffs & PRs", tasks: "To-dos" },
-    zh: { split: "拖拽分屏", agents: "多智能体编排", usage: "额度显示", themes: "配色与风格", modes: "桌面或终端", changes: "改动对比", tasks: "ToDo 预输入" },
-    "zh-TW": { split: "拖曳分割", agents: "多智能體編排", usage: "額度顯示", themes: "配色與風格", modes: "桌面或終端機", changes: "改動對比", tasks: "ToDo 預輸入" },
-    ja: { split: "画面分割", agents: "マルチエージェント", usage: "利用枠", themes: "テーマ", modes: "デスクトップ", changes: "差分と PR", tasks: "ToDo" },
-    ko: { split: "화면 분할", agents: "멀티 에이전트", usage: "사용량", themes: "테마", modes: "데스크톱 모드", changes: "변경 비교", tasks: "할 일" },
-    es: { split: "Pantalla dividida", agents: "Multiagente", usage: "Uso", themes: "Temas", modes: "Modo escritorio", changes: "Cambios y PR", tasks: "Tareas" },
-    fr: { split: "Écran partagé", agents: "Multi-agents", usage: "Quotas", themes: "Thèmes", modes: "Mode bureau", changes: "Diffs et PR", tasks: "Tâches" },
-    de: { split: "Split-View", agents: "Multi-Agent", usage: "Kontingent", themes: "Themes", modes: "Desktop-Modus", changes: "Diffs & PRs", tasks: "To-dos" },
-    pt: { split: "Tela dividida", agents: "Multiagente", usage: "Uso", themes: "Temas", modes: "Modo desktop", changes: "Diffs e PRs", tasks: "Tarefas" },
-    ru: { split: "Сплит-экран", agents: "Мультиагенты", usage: "Лимиты", themes: "Темы", modes: "Режим стола", changes: "Диффы и PR", tasks: "Задачи" }
+    en: { split: "Split view", agents: "Multi-agent", usage: "Usage", themes: "Themes", modes: "Desktop mode", changes: "Diffs & PRs", tasks: "To-dos", workcode: "Work & Code", steps: "Step progress", composer: "Composer", model: "Model menu", copy: "Code copy" },
+    zh: { split: "拖拽分屏", agents: "多智能体编排", usage: "额度显示", themes: "配色与风格", modes: "桌面或终端", changes: "改动对比", tasks: "ToDo 预输入", workcode: "工作/代码模式", steps: "工作进度", composer: "简洁输入框", model: "切换模型", copy: "代码复制" },
+    "zh-TW": { split: "拖曳分割", agents: "多智能體編排", usage: "額度顯示", themes: "配色與風格", modes: "桌面或終端機", changes: "改動對比", tasks: "ToDo 預輸入", workcode: "工作/程式碼模式", steps: "工作進度", composer: "簡潔輸入框", model: "切換模型", copy: "程式碼複製" },
+    ja: { split: "画面分割", agents: "マルチエージェント", usage: "利用枠", themes: "テーマ", modes: "デスクトップ", changes: "差分と PR", tasks: "ToDo", workcode: "ワーク/コード", steps: "進み具合", composer: "入力欄", model: "モデル切替", copy: "コードコピー" },
+    ko: { split: "화면 분할", agents: "멀티 에이전트", usage: "사용량", themes: "테마", modes: "데스크톱 모드", changes: "변경 비교", tasks: "할 일", workcode: "작업/코드 모드", steps: "진행 단계", composer: "입력창", model: "모델 전환", copy: "코드 복사" },
+    es: { split: "Pantalla dividida", agents: "Multiagente", usage: "Uso", themes: "Temas", modes: "Modo escritorio", changes: "Cambios y PR", tasks: "Tareas", workcode: "Trabajo y código", steps: "Progreso", composer: "Mensaje", model: "Modelos", copy: "Copiar código" },
+    fr: { split: "Écran partagé", agents: "Multi-agents", usage: "Quotas", themes: "Thèmes", modes: "Mode bureau", changes: "Diffs et PR", tasks: "Tâches", workcode: "Travail et code", steps: "Progression", composer: "Saisie", model: "Modèles", copy: "Copier le code" },
+    de: { split: "Split-View", agents: "Multi-Agent", usage: "Kontingent", themes: "Themes", modes: "Desktop-Modus", changes: "Diffs & PRs", tasks: "To-dos", workcode: "Arbeit & Code", steps: "Fortschritt", composer: "Eingabefeld", model: "Modellwahl", copy: "Code kopieren" },
+    pt: { split: "Tela dividida", agents: "Multiagente", usage: "Uso", themes: "Temas", modes: "Modo desktop", changes: "Diffs e PRs", tasks: "Tarefas", workcode: "Trabalho e código", steps: "Progresso", composer: "Mensagem", model: "Modelos", copy: "Copiar código" },
+    ru: { split: "Сплит-экран", agents: "Мультиагенты", usage: "Лимиты", themes: "Темы", modes: "Режим стола", changes: "Диффы и PR", tasks: "Задачи", workcode: "Работа и код", steps: "Прогресс", composer: "Поле ввода", model: "Модели", copy: "Копия кода" }
   };
 
   if (typeof I18N_DICT === "object") {
