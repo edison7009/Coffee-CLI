@@ -170,7 +170,7 @@ Coffee CLI removes both barriers at once: **no terminal expertise required, no E
   </tr>
 </table>
 
-The same clips play on [coffeecli.com](https://coffeecli.com/#features), in light and dark.
+The same clips play on [coffeecli.com](https://coffeecli.com/#features) too.
 
 ---
 
@@ -319,7 +319,7 @@ Muse Code 目前支持在所选目录启动 `muse`，暂未接入 Coffee CLI 的
   </tr>
 </table>
 
-官网 [coffeecli.com/zh](https://coffeecli.com/zh/#features) 上也能看到这些演示，浅色和深色都有。
+官网 [coffeecli.com/zh](https://coffeecli.com/zh/#features) 上也能看到这些演示。
 
 ### 为谁而生？
 

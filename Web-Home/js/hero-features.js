@@ -226,9 +226,9 @@
   // Twelve feature names under the hero picture, as plain text tabs; clicking
   // one shows its clip (looped). Each feature also has a section further down
   // that plays the same clip. Clips live in
-  // demo/features/<zh|en>/<graphite-light|graphite-dark>/<file>.(webm|mp4) + <file>-poster.webp:
+  // demo/features/<zh|en>/graphite-dark/<file>.(webm|mp4) + <file>-poster.webp:
   // zh / zh-TW visitors get the Chinese recordings, everyone else English;
-  // the light page uses the Graphite light recordings, the dark page the Graphite dark ones.
+  // light and dark pages alike use the Graphite dark recordings.
   const FEATURES = [
     { id: "split", file: "split-drag" },
     { id: "agents", file: "multi-agent" },
@@ -245,8 +245,8 @@
   ];
 
   const clipLang = () => (currentLang === "zh" || currentLang === "zh-TW" ? "zh" : "en");
-  // Same tone as the page: light page → Graphite light, dark page → Graphite dark.
-  const clipTheme = () => (document.documentElement.getAttribute("data-theme") === "dark" ? "graphite-dark" : "graphite-light");
+  // Every page theme plays the Graphite dark recordings.
+  const clipTheme = () => "graphite-dark";
   const CAN_WEBM = (function () {
     try { return document.createElement("video").canPlayType('video/webm; codecs="vp9"') !== ""; } catch (e) { return false; }
   })();

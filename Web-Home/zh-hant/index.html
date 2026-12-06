@@ -45,13 +45,12 @@
   <link rel="stylesheet" href="/css/style.css?v=0.8.7">
   <link rel="stylesheet" href="/css/hero-features.css?v=3.9.5">
   <!-- Fetch the first hero clip's poster right away (same language / theme
-       rules as js/hero-features.js: light page → Graphite light clips, dark → Graphite dark). -->
+       rules as js/hero-features.js: Graphite dark clips on every theme). -->
   <script>
     (function () {
       try {
         var l = document.documentElement.getAttribute("data-lang") || "en";
-        var th = localStorage.getItem("coffee-cli-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-        var href = "/demo/features/" + (/^zh/.test(l) ? "zh" : "en") + "/" + (th === "dark" ? "graphite-dark" : "graphite-light") + "/split-drag-poster.webp";
+        var href = "/demo/features/" + (/^zh/.test(l) ? "zh" : "en") + "/graphite-dark/split-drag-poster.webp";
         var link = document.createElement("link");
         link.rel = "preload"; link.as = "image"; link.href = href;
         document.head.appendChild(link);
@@ -407,6 +406,6 @@
 
 
   <script src="/js/main.js?v=0.10.6"></script>
-  <script src="/js/hero-features.js?v=3.5.1"></script>
+  <script src="/js/hero-features.js?v=3.5.2"></script>
 </body>
 </html>
