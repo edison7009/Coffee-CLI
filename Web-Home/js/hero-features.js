@@ -230,8 +230,8 @@
   // zh / zh-TW visitors get the Chinese recordings, everyone else English;
   // light and dark pages alike use the Graphite dark recordings.
   const FEATURES = [
-    { id: "split", file: "split-drag" },
     { id: "agents", file: "multi-agent" },
+    { id: "split", file: "split-drag" },
     { id: "usage", file: "usage-meter" },
     { id: "themes", file: "themes-shapes" },
     { id: "modes", file: "desktop-terminal" },

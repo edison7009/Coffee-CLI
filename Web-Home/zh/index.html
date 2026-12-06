@@ -50,7 +50,7 @@
     (function () {
       try {
         var l = document.documentElement.getAttribute("data-lang") || "en";
-        var href = "/demo/features/" + (/^zh/.test(l) ? "zh" : "en") + "/graphite-dark/split-drag-poster.webp";
+        var href = "/demo/features/" + (/^zh/.test(l) ? "zh" : "en") + "/graphite-dark/multi-agent-poster.webp";
         var link = document.createElement("link");
         link.rel = "preload"; link.as = "image"; link.href = href;
         document.head.appendChild(link);
@@ -406,6 +406,6 @@
 
 
   <script src="/js/main.js?v=0.10.6"></script>
-  <script src="/js/hero-features.js?v=3.5.2"></script>
+  <script src="/js/hero-features.js?v=3.5.3"></script>
 </body>
 </html>

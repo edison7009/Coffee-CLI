@@ -42,7 +42,7 @@
 </p>
 
 <p align="center">
-  <img src="screenshot/features/en/work-code-switch.webp" alt="Coffee CLI — pick an agent and a folder, in Work mode or Code mode" width="860" />
+  <img src="screenshot/features/en/multi-agent.webp" alt="Coffee CLI — one lead conversation hands work to several helper agents" width="860" />
 </p>
 
 ---
