@@ -84,6 +84,7 @@
     en: {
       split: ["Split view, up to four sessions", "Drag a chat from the sidebar into the middle to split left/right or top/bottom. Watch two, three or four sessions at once and see who is working."],
       agents: ["One lead, many helpers", "Claude Code breaks a big job into parts and hands them to helpers like DeepSeek Harness that work at the same time. The sidebar shows each helper's progress and ticks it off when done."],
+      keeper: ["Memory Keeper, one chat for good", "No switching windows. Just talk to your Keeper: it remembers how the project got here, hands the work to the right conversation, and brings the results back."],
       usage: ["Usage and balance at a glance", "Right next to the message box: the 5-hour and weekly limits for Claude and Codex, or your account balance with providers like DeepSeek. No more checking web dashboards."],
       themes: ["Themes × styles, hundreds of looks", "12 color themes in light, night or follow-system mode, combined with several interface styles. Pick one in Settings and it applies instantly."],
       modes: ["Desktop mode or terminal mode", "Claude Code, Codex, OpenCode and Pi switch with one click on their launch card: IDE for a desktop chat view, CLI for the native terminal."],
@@ -98,6 +99,7 @@
     zh: {
       split: ["拖拽分屏，最多四个会话同屏", "把侧栏里的会话直接拖到中间，就能左右或上下分屏。两个、三个、四个会话一起看，谁在干活一眼就知道。"],
       agents: ["一个主管，带一群帮手", "Claude Code 把大任务拆成几块，交给 DeepSeek Harness 等帮手同时去做。侧栏实时显示每个帮手的进度，做完自动打勾。"],
+      keeper: ["主理人，陪你聊到底", "工作无需切换窗口。你只管和主理人说，它记得项目的来龙去脉，把活交给合适的对话去做，再把结果带回来。"],
       usage: ["额度和余额，随时看得到", "输入框旁边直接显示当前工具还剩多少：Claude、Codex 的 5 小时和每周额度，DeepSeek 等服务商的账户余额，不用再去网页上查。"],
       themes: ["配色 × 风格，上百种个性界面", "12 种配色，白天、夜晚或跟随系统，再配上多种界面风格，组合出上百种样子。在设置里点一下，立刻生效。"],
       modes: ["桌面模式，或者终端模式", "Claude Code、Codex、OpenCode、Pi 在启动卡片上点 IDE / CLI 一键切换：喜欢聊天窗口就选 IDE 桌面，习惯命令行就回到原生终端。"],
@@ -112,6 +114,7 @@
     "zh-TW": {
       split: ["拖曳分割，最多四個會話同畫面", "把側欄裡的會話直接拖到中間，就能左右或上下分割。兩個、三個、四個會話一起看，誰在工作一眼就知道。"],
       agents: ["一個主管，帶一群幫手", "Claude Code 把大任務拆成幾塊，交給 DeepSeek Harness 等幫手同時去做。側欄即時顯示每個幫手的進度，完成自動打勾。"],
+      keeper: ["主理人，陪你聊到底", "工作無需切換視窗。你只管和主理人說，它記得專案的來龍去脈，把工作交給合適的對話去做，再把結果帶回來。"],
       usage: ["額度和餘額，隨時看得到", "輸入框旁邊直接顯示目前工具還剩多少：Claude、Codex 的 5 小時與每週額度，DeepSeek 等服務商的帳戶餘額，不用再上網頁查。"],
       themes: ["配色 × 風格，上百種個性介面", "12 種配色，白天、夜晚或跟隨系統，再搭配多種介面風格，組合出上百種樣子。在設定裡點一下，立即生效。"],
       modes: ["桌面模式，或是終端機模式", "Claude Code、Codex、OpenCode、Pi 在啟動卡片上點 IDE / CLI 一鍵切換：喜歡聊天視窗就選 IDE 桌面，習慣命令列就回到原生終端機。"],
@@ -126,6 +129,7 @@
     ja: {
       split: ["画面分割、最大4セッション", "サイドバーの会話を中央へドラッグ。2つでも4つでも同時に見られます。"],
       agents: ["ひとりのリーダーと、たくさんのヘルパー", "Claude が大きな作業を分け、ヘルパーが同時に進めます。"],
+      keeper: ["Memory Keeper、ずっと話せる相手", "ウィンドウを切り替える必要はありません。Keeper に話すだけで、プロジェクトの経緯を覚えていて、作業を合う会話に任せ、結果を持ち帰ります。"],
       usage: ["利用枠と残高がひと目でわかる", "入力欄のすぐ横に、残りの利用枠と残高を表示します。"],
       themes: ["好きな色、好きなスタイル", "12 色のテーマ、ライトもナイトも。クリックですぐ切り替え。"],
       modes: ["デスクトップモードとターミナルモード", "起動カードでワンクリック切り替え：チャット画面かターミナルか。"],
@@ -140,6 +144,7 @@
     ko: {
       split: ["화면 분할, 최대 4개 세션", "사이드바의 대화를 가운데로 끌어 두 개, 네 개를 함께 보세요."],
       agents: ["리더 하나, 도우미 여럿", "Claude가 큰 일을 나누고 도우미들이 동시에 처리합니다."],
+      keeper: ["Memory Keeper, 끝까지 함께하는 대화", "창을 바꿀 필요가 없습니다. Keeper에게 말하기만 하면 프로젝트의 경위를 기억하고, 일을 알맞은 대화에 맡긴 뒤 결과를 가져옵니다."],
       usage: ["사용량과 잔액을 한눈에", "입력창 바로 옆에서 남은 한도와 잔액을 확인하세요."],
       themes: ["원하는 색, 원하는 스타일", "12가지 색상 테마, 라이트와 나이트. 클릭 한 번이면 바뀝니다."],
       modes: ["데스크톱 모드 또는 터미널 모드", "실행 카드에서 한 번에 전환: 채팅 창 또는 기본 터미널."],
@@ -154,6 +159,7 @@
     es: {
       split: ["Pantalla dividida, hasta cuatro sesiones", "Arrastra un chat de la barra lateral al centro y mira dos o cuatro a la vez."],
       agents: ["Un líder, muchos ayudantes", "Claude divide un trabajo grande y los ayudantes lo hacen a la vez."],
+      keeper: ["Memory Keeper, una charla para siempre", "Sin cambiar de ventana. Habla con tu Keeper: recuerda cómo llegó aquí el proyecto, da el trabajo a la conversación adecuada y te trae los resultados."],
       usage: ["Uso y saldo de un vistazo", "Mira la cuota o el saldo restante junto al cuadro de mensaje."],
       themes: ["Tus colores, tu estilo", "12 temas de color, claro u oscuro. Un clic en Ajustes y listo."],
       modes: ["Modo escritorio o modo terminal", "Un interruptor en la tarjeta: ventana de chat o terminal clásica."],
@@ -168,6 +174,7 @@
     fr: {
       split: ["Écran partagé, jusqu'à quatre sessions", "Glissez une discussion au centre pour en voir deux ou quatre à la fois."],
       agents: ["Un chef, plusieurs assistants", "Claude découpe un gros travail, les assistants s'y mettent en même temps."],
+      keeper: ["Memory Keeper, une seule conversation", "Plus besoin de changer de fenêtre. Parlez à votre Keeper : il se souvient de l’histoire du projet, confie le travail à la bonne conversation et vous rapporte les résultats."],
       usage: ["Quotas et solde d'un coup d'œil", "Le quota ou le solde restant s'affiche à côté de la zone de message."],
       themes: ["Vos couleurs, votre style", "12 thèmes de couleur, clair ou sombre. Un clic et c'est appliqué."],
       modes: ["Mode bureau ou mode terminal", "Un interrupteur sur la carte : fenêtre de discussion ou terminal classique."],
@@ -182,6 +189,7 @@
     de: {
       split: ["Geteilte Ansicht, bis zu vier Sitzungen", "Ziehe einen Chat aus der Seitenleiste in die Mitte und sieh zwei oder vier zugleich."],
       agents: ["Eine Leitung, viele Helfer", "Claude teilt eine große Aufgabe auf, Helfer arbeiten gleichzeitig daran."],
+      keeper: ["Memory Keeper, ein Gespräch für immer", "Kein Fensterwechsel. Sprich einfach mit deinem Keeper: Er kennt die Geschichte des Projekts, gibt die Arbeit an das passende Gespräch und bringt die Ergebnisse zurück."],
       usage: ["Kontingent und Guthaben auf einen Blick", "Restkontingent und Guthaben direkt neben dem Eingabefeld."],
       themes: ["Ihre Farben, Ihr Stil", "12 Farbthemen, hell oder dunkel. Ein Klick, und es wechselt."],
       modes: ["Desktop-Modus oder Terminal-Modus", "Ein Schalter auf der Startkarte: Chatfenster oder klassisches Terminal."],
@@ -196,6 +204,7 @@
     pt: {
       split: ["Tela dividida, até quatro sessões", "Arraste um chat da barra lateral para o centro e veja dois ou quatro de uma vez."],
       agents: ["Um líder, vários ajudantes", "O Claude divide um trabalho grande e os ajudantes fazem as partes ao mesmo tempo."],
+      keeper: ["Memory Keeper, uma conversa para sempre", "Sem trocar de janela. Fale com seu Keeper: ele lembra como o projeto chegou até aqui, passa o trabalho para a conversa certa e traz os resultados."],
       usage: ["Uso e saldo num relance", "Veja a cota ou o saldo restante ao lado da caixa de mensagem."],
       themes: ["Suas cores, seu estilo", "12 temas de cor, claro ou escuro. Um clique e muda na hora."],
       modes: ["Modo desktop ou modo terminal", "Um botão no cartão: janela de chat ou o terminal clássico."],
@@ -210,6 +219,7 @@
     ru: {
       split: ["Разделённый экран, до четырёх сессий", "Перетащите чат из боковой панели в центр — два или четыре сразу."],
       agents: ["Один руководитель, много помощников", "Claude делит большую задачу, помощники работают одновременно."],
+      keeper: ["Memory Keeper, один разговор навсегда", "Не нужно переключать окна. Просто говорите с Keeper: он помнит историю проекта, отдаёт работу подходящему разговору и приносит результат."],
       usage: ["Лимиты и баланс с первого взгляда", "Остаток лимита и баланс видны прямо рядом с полем ввода."],
       themes: ["Ваши цвета, ваш стиль", "12 цветовых тем, светлые и тёмные. Один клик — и готово."],
       modes: ["Режим рабочего стола или терминала", "Один переключатель на карточке: окно чата или классический терминал."],
@@ -223,7 +233,7 @@
     }
   };
 
-  // Twelve feature names under the hero picture, as plain text tabs; clicking
+  // Thirteen feature names under the hero picture, as plain text tabs; clicking
   // one shows its clip (looped). Each feature also has a section further down
   // that plays the same clip. Clips live in
   // demo/features/<zh|en>/graphite-dark/<file>.(webm|mp4) + <file>-poster.webp:
@@ -231,6 +241,7 @@
   // light and dark pages alike use the Graphite dark recordings.
   const FEATURES = [
     { id: "agents", file: "multi-agent" },
+    { id: "keeper", file: "keeper" },
     { id: "split", file: "split-drag" },
     { id: "usage", file: "usage-meter" },
     { id: "themes", file: "themes-shapes" },
@@ -335,16 +346,16 @@
 
   // One short label per clip.
   const LABELS = {
-    en: { split: "Split view", agents: "Multi-agent", usage: "Usage", themes: "Themes", modes: "Desktop mode", changes: "Diffs & PRs", tasks: "To-dos", workcode: "Work & Code", steps: "Step progress", composer: "Composer", model: "Model menu", copy: "Code copy" },
-    zh: { split: "拖拽分屏", agents: "多智能体编排", usage: "额度显示", themes: "配色与风格", modes: "桌面或终端", changes: "改动对比", tasks: "ToDo 预输入", workcode: "工作/代码模式", steps: "工作进度", composer: "简洁输入框", model: "切换模型", copy: "代码复制" },
-    "zh-TW": { split: "拖曳分割", agents: "多智能體編排", usage: "額度顯示", themes: "配色與風格", modes: "桌面或終端機", changes: "改動對比", tasks: "ToDo 預輸入", workcode: "工作/程式碼模式", steps: "工作進度", composer: "簡潔輸入框", model: "切換模型", copy: "程式碼複製" },
-    ja: { split: "画面分割", agents: "マルチエージェント", usage: "利用枠", themes: "テーマ", modes: "デスクトップ", changes: "差分と PR", tasks: "ToDo", workcode: "ワーク/コード", steps: "進み具合", composer: "入力欄", model: "モデル切替", copy: "コードコピー" },
-    ko: { split: "화면 분할", agents: "멀티 에이전트", usage: "사용량", themes: "테마", modes: "데스크톱 모드", changes: "변경 비교", tasks: "할 일", workcode: "작업/코드 모드", steps: "진행 단계", composer: "입력창", model: "모델 전환", copy: "코드 복사" },
-    es: { split: "Pantalla dividida", agents: "Multiagente", usage: "Uso", themes: "Temas", modes: "Modo escritorio", changes: "Cambios y PR", tasks: "Tareas", workcode: "Trabajo y código", steps: "Progreso", composer: "Mensaje", model: "Modelos", copy: "Copiar código" },
-    fr: { split: "Écran partagé", agents: "Multi-agents", usage: "Quotas", themes: "Thèmes", modes: "Mode bureau", changes: "Diffs et PR", tasks: "Tâches", workcode: "Travail et code", steps: "Progression", composer: "Saisie", model: "Modèles", copy: "Copier le code" },
-    de: { split: "Split-View", agents: "Multi-Agent", usage: "Kontingent", themes: "Themes", modes: "Desktop-Modus", changes: "Diffs & PRs", tasks: "To-dos", workcode: "Arbeit & Code", steps: "Fortschritt", composer: "Eingabefeld", model: "Modellwahl", copy: "Code kopieren" },
-    pt: { split: "Tela dividida", agents: "Multiagente", usage: "Uso", themes: "Temas", modes: "Modo desktop", changes: "Diffs e PRs", tasks: "Tarefas", workcode: "Trabalho e código", steps: "Progresso", composer: "Mensagem", model: "Modelos", copy: "Copiar código" },
-    ru: { split: "Сплит-экран", agents: "Мультиагенты", usage: "Лимиты", themes: "Темы", modes: "Режим стола", changes: "Диффы и PR", tasks: "Задачи", workcode: "Работа и код", steps: "Прогресс", composer: "Поле ввода", model: "Модели", copy: "Копия кода" }
+    en: { split: "Split view", agents: "Multi-agent", keeper: "Memory Keeper", usage: "Usage", themes: "Themes", modes: "Desktop mode", changes: "Diffs & PRs", tasks: "To-dos", workcode: "Work & Code", steps: "Step progress", composer: "Composer", model: "Model menu", copy: "Code copy" },
+    zh: { split: "拖拽分屏", agents: "多智能体编排", keeper: "主理人", usage: "额度显示", themes: "配色与风格", modes: "桌面或终端", changes: "改动对比", tasks: "ToDo 预输入", workcode: "工作/代码模式", steps: "工作进度", composer: "简洁输入框", model: "切换模型", copy: "代码复制" },
+    "zh-TW": { split: "拖曳分割", agents: "多智能體編排", keeper: "主理人", usage: "額度顯示", themes: "配色與風格", modes: "桌面或終端機", changes: "改動對比", tasks: "ToDo 預輸入", workcode: "工作/程式碼模式", steps: "工作進度", composer: "簡潔輸入框", model: "切換模型", copy: "程式碼複製" },
+    ja: { split: "画面分割", agents: "マルチエージェント", keeper: "Memory Keeper", usage: "利用枠", themes: "テーマ", modes: "デスクトップ", changes: "差分と PR", tasks: "ToDo", workcode: "ワーク/コード", steps: "進み具合", composer: "入力欄", model: "モデル切替", copy: "コードコピー" },
+    ko: { split: "화면 분할", agents: "멀티 에이전트", keeper: "Memory Keeper", usage: "사용량", themes: "테마", modes: "데스크톱 모드", changes: "변경 비교", tasks: "할 일", workcode: "작업/코드 모드", steps: "진행 단계", composer: "입력창", model: "모델 전환", copy: "코드 복사" },
+    es: { split: "Pantalla dividida", agents: "Multiagente", keeper: "Memory Keeper", usage: "Uso", themes: "Temas", modes: "Modo escritorio", changes: "Cambios y PR", tasks: "Tareas", workcode: "Trabajo y código", steps: "Progreso", composer: "Mensaje", model: "Modelos", copy: "Copiar código" },
+    fr: { split: "Écran partagé", agents: "Multi-agents", keeper: "Memory Keeper", usage: "Quotas", themes: "Thèmes", modes: "Mode bureau", changes: "Diffs et PR", tasks: "Tâches", workcode: "Travail et code", steps: "Progression", composer: "Saisie", model: "Modèles", copy: "Copier le code" },
+    de: { split: "Split-View", agents: "Multi-Agent", keeper: "Memory Keeper", usage: "Kontingent", themes: "Themes", modes: "Desktop-Modus", changes: "Diffs & PRs", tasks: "To-dos", workcode: "Arbeit & Code", steps: "Fortschritt", composer: "Eingabefeld", model: "Modellwahl", copy: "Code kopieren" },
+    pt: { split: "Tela dividida", agents: "Multiagente", keeper: "Memory Keeper", usage: "Uso", themes: "Temas", modes: "Modo desktop", changes: "Diffs e PRs", tasks: "Tarefas", workcode: "Trabalho e código", steps: "Progresso", composer: "Mensagem", model: "Modelos", copy: "Copiar código" },
+    ru: { split: "Сплит-экран", agents: "Мультиагенты", keeper: "Memory Keeper", usage: "Лимиты", themes: "Темы", modes: "Режим стола", changes: "Диффы и PR", tasks: "Задачи", workcode: "Работа и код", steps: "Прогресс", composer: "Поле ввода", model: "Модели", copy: "Копия кода" }
   };
 
   if (typeof I18N_DICT === "object") {

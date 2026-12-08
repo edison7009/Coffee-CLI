@@ -110,58 +110,65 @@ Coffee CLI removes both barriers at once: **no terminal expertise required, no E
   </tr>
   <tr>
     <td width="50%" valign="top">
+      <img src="screenshot/features/en/keeper.webp" alt="Memory Keeper" width="100%" /><br/>
+      <strong>Memory Keeper, one chat for good</strong><br/>
+      No switching windows: talk to your Keeper, which remembers the project, hands work to the right conversation and brings the results back.
+    </td>
+    <td width="50%" valign="top">
       <img src="screenshot/features/en/work-code-switch.webp" alt="Work mode or Code mode" width="100%" /><br/>
       <strong>Work mode or Code mode</strong><br/>
       Work mode keeps just the conversation; Code mode brings back tabs, sidebars and terminals.
     </td>
+  </tr>
+  <tr>
     <td width="50%" valign="top">
       <img src="screenshot/features/en/desktop-terminal.webp" alt="IDE or CLI, per tool" width="100%" /><br/>
       <strong>IDE or CLI, per tool</strong><br/>
       Claude Code, Codex, OpenCode and Pi switch on their launch card between a desktop chat and the native terminal.
     </td>
-  </tr>
-  <tr>
     <td width="50%" valign="top">
       <img src="screenshot/features/en/work-steps.webp" alt="See the work move" width="100%" /><br/>
       <strong>See the work move</strong><br/>
       The conversation and the session list show which step the AI is on; file edits and failures stand out when done.
     </td>
+  </tr>
+  <tr>
     <td width="50%" valign="top">
       <img src="screenshot/features/en/usage-meter.webp" alt="Usage and balance at a glance" width="100%" /><br/>
       <strong>Usage and balance at a glance</strong><br/>
       5-hour and weekly limits, or your provider balance, right next to the message box.
     </td>
-  </tr>
-  <tr>
     <td width="50%" valign="top">
       <img src="screenshot/features/en/git-diff-pr.webp" alt="See every change" width="100%" /><br/>
       <strong>See every change</strong><br/>
       Every file the AI changed, with a line-by-line diff, and each session's pull request color-coded.
     </td>
+  </tr>
+  <tr>
     <td width="50%" valign="top">
       <img src="screenshot/features/en/task-list-send.webp" alt="To-do style prompts" width="100%" /><br/>
       <strong>To-do style prompts</strong><br/>
       Jot the next step into the task list while the AI is busy, then send it with one click.
     </td>
-  </tr>
-  <tr>
     <td width="50%" valign="top">
       <img src="screenshot/features/en/composer-send.webp" alt="A cleaner message box" width="100%" /><br/>
       <strong>A cleaner message box</strong><br/>
       Only the mic when empty, a return icon once you type, a stop button while the AI works.
     </td>
+  </tr>
+  <tr>
     <td width="50%" valign="top">
       <img src="screenshot/features/en/model-menu.webp" alt="Switch models from the message box" width="100%" /><br/>
       <strong>Switch models from the message box</strong><br/>
       Click the model name under the message box to pick another without leaving the conversation.
     </td>
-  </tr>
-  <tr>
     <td width="50%" valign="top">
       <img src="screenshot/features/en/code-copy.webp" alt="Copy code in one click" width="100%" /><br/>
       <strong>Copy code in one click</strong><br/>
       Hover a code block in a reply and a copy button appears in its corner.
     </td>
+  </tr>
+  <tr>
     <td width="50%" valign="top">
       <img src="screenshot/features/en/themes-shapes.webp" alt="Themes × styles" width="100%" /><br/>
       <strong>Themes × styles</strong><br/>
@@ -259,58 +266,65 @@ Muse Code 目前支持在所选目录启动 `muse`，暂未接入 Coffee CLI 的
   </tr>
   <tr>
     <td width="50%" valign="top">
+      <img src="screenshot/features/zh/keeper.webp" alt="主理人" width="100%" /><br/>
+      <strong>主理人，陪你聊到底</strong><br/>
+      不用来回切换窗口，只管和主理人说：它记得项目的来龙去脉，把活交给合适的对话去做，再把结果带回来。
+    </td>
+    <td width="50%" valign="top">
       <img src="screenshot/features/zh/work-code-switch.webp" alt="工作模式，或者代码模式" width="100%" /><br/>
       <strong>工作模式，或者代码模式</strong><br/>
       工作模式只留对话；代码模式带回标签页、侧栏和终端。
     </td>
+  </tr>
+  <tr>
     <td width="50%" valign="top">
       <img src="screenshot/features/zh/desktop-terminal.webp" alt="每个工具都能选 IDE 或 CLI" width="100%" /><br/>
       <strong>每个工具都能选 IDE 或 CLI</strong><br/>
       Claude Code、Codex、OpenCode、Pi 在启动卡片上一键切换桌面对话或原生终端。
     </td>
-  </tr>
-  <tr>
     <td width="50%" valign="top">
       <img src="screenshot/features/zh/work-steps.webp" alt="工作进度，看得见" width="100%" /><br/>
       <strong>工作进度，看得见</strong><br/>
       对话里和会话列表都显示正在第几步，做完后只突出改文件和失败。
     </td>
+  </tr>
+  <tr>
     <td width="50%" valign="top">
       <img src="screenshot/features/zh/usage-meter.webp" alt="额度和余额，随时看得到" width="100%" /><br/>
       <strong>额度和余额，随时看得到</strong><br/>
       输入框旁直接显示 5 小时和每周额度，或服务商账户余额。
     </td>
-  </tr>
-  <tr>
     <td width="50%" valign="top">
       <img src="screenshot/features/zh/git-diff-pr.webp" alt="改了什么，一目了然" width="100%" /><br/>
       <strong>改了什么，一目了然</strong><br/>
       AI 改过的每个文件都能逐行对比，侧栏用颜色标出每个会话的 PR 状态。
     </td>
+  </tr>
+  <tr>
     <td width="50%" valign="top">
       <img src="screenshot/features/zh/task-list-send.webp" alt="ToDo 式预输入" width="100%" /><br/>
       <strong>ToDo 式预输入</strong><br/>
       AI 忙的时候先把下一步写进任务列表，空了点一下就发过去。
     </td>
-  </tr>
-  <tr>
     <td width="50%" valign="top">
       <img src="screenshot/features/zh/composer-send.webp" alt="输入框更简洁" width="100%" /><br/>
       <strong>输入框更简洁</strong><br/>
       空着时只有话筒，输入文字出现回车图标，工作中变成停止按钮。
     </td>
+  </tr>
+  <tr>
     <td width="50%" valign="top">
       <img src="screenshot/features/zh/model-menu.webp" alt="输入框下直接换模型" width="100%" /><br/>
       <strong>输入框下直接换模型</strong><br/>
       点输入框下方的模型名就能换模型，不用离开对话。
     </td>
-  </tr>
-  <tr>
     <td width="50%" valign="top">
       <img src="screenshot/features/zh/code-copy.webp" alt="代码一键复制" width="100%" /><br/>
       <strong>代码一键复制</strong><br/>
       鼠标移到回复里的代码块上，右上角就出现复制按钮。
     </td>
+  </tr>
+  <tr>
     <td width="50%" valign="top">
       <img src="screenshot/features/zh/themes-shapes.webp" alt="配色 × 风格" width="100%" /><br/>
       <strong>配色 × 风格</strong><br/>
