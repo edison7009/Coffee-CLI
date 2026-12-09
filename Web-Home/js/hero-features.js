@@ -19,12 +19,12 @@
       "hx-lead": "Claude Code, Codex, OpenCode, Pi and other agents get more than a terminal in Coffee CLI — a polished desktop too: a fully English interface, drag-to-split, multi-agent orchestration, usage meters, hundreds of looks from themes and styles, changes / diffs / PRs for developers, to-do style queued prompts…"
     },
     zh: {
-      "hx-eyebrow": "免费 · Windows / macOS / Linux / 鸿蒙",
+      "hx-eyebrow": "免费 · Windows / macOS / Linux / 鸿蒙 OS",
       "hx-title": L("让终端里的 AI Agent", "丝滑又<em>美得不可方物</em>"),
       "hx-lead": "Claude Code、Codex、OpenCode、Pi 等这些 Agent，在 Coffee CLI 不仅是终端体验，也可以是完美的桌面端：全中文界面、拖拽分屏、多智能体编排、额度显示、多种配色和风格组合上百种个性界面、开发者改动 / 对比 / PR、ToDo 式预输入…"
     },
     "zh-TW": {
-      "hx-eyebrow": "免費 · Windows / macOS / Linux / 鴻蒙",
+      "hx-eyebrow": "免費 · Windows / macOS / Linux / 鴻蒙 OS",
       "hx-title": L("讓終端機裡的 AI Agent", "絲滑又<em>美得不可方物</em>"),
       "hx-lead": "Claude Code、Codex、OpenCode、Pi 等這些 Agent，在 Coffee CLI 不只是終端機體驗，也可以是完美的桌面端：全繁體中文介面、拖曳分割、多智能體編排、額度顯示、多種配色和風格組合上百種個性介面、開發者改動 / 對比 / PR、ToDo 式預輸入…"
     },
@@ -68,8 +68,8 @@
   // Bottom install block: heading and the copy button label.
   const INSTALL_COPY = {
     en: { "hx-history": "Since 2026.03\u00a0\u00a0·\u00a0\u00a0Built in Rust from day one\u00a0\u00a0·\u00a0\u00a0Multi-agent orchestration 2026.04\u00a0\u00a0·\u00a0\u00a0Never tampers with your configs, collects no data", "download-intro": "Pick your platform, or install the way you know.", "more-downloads": "More downloads", "install-title": "Or install from the terminal", "copy-label": "Copy", "hx-install-link": "Install via terminal", "hx-more-link": "More versions", "dl-harmonyos": "HarmonyOS" },
-    zh: { "hx-history": "始于 2026 年 3 月\u00a0\u00a0·\u00a0\u00a0Rust 原生构建\u00a0\u00a0·\u00a0\u00a0多智能体编排 2026.04\u00a0\u00a0·\u00a0\u00a0不篡改配置，不收集数据", "download-intro": "选择你的平台，或用熟悉的方式安装。", "more-downloads": "更多下载", "install-title": "或者用命令一键安装", "copy-label": "复制", "hx-install-link": "命令安装", "hx-more-link": "更多版本", "dl-harmonyos": "鸿蒙" },
-    "zh-TW": { "hx-history": "始於 2026 年 3 月\u00a0\u00a0·\u00a0\u00a0Rust 原生打造\u00a0\u00a0·\u00a0\u00a0多智慧體編排 2026.04\u00a0\u00a0·\u00a0\u00a0不竄改設定，不收集資料", "download-intro": "選擇你的平台，或用熟悉的方式安裝。", "more-downloads": "更多下載", "install-title": "或者用命令一鍵安裝", "copy-label": "複製", "hx-install-link": "命令安裝", "hx-more-link": "更多版本", "dl-harmonyos": "鴻蒙" },
+    zh: { "hx-history": "始于 2026 年 3 月\u00a0\u00a0·\u00a0\u00a0Rust 原生构建\u00a0\u00a0·\u00a0\u00a0多智能体编排 2026.04\u00a0\u00a0·\u00a0\u00a0不篡改配置，不收集数据", "download-intro": "选择你的平台，或用熟悉的方式安装。", "more-downloads": "更多下载", "install-title": "或者用命令一键安装", "copy-label": "复制", "hx-install-link": "命令安装", "hx-more-link": "更多版本", "dl-harmonyos": "鸿蒙 OS" },
+    "zh-TW": { "hx-history": "始於 2026 年 3 月\u00a0\u00a0·\u00a0\u00a0Rust 原生打造\u00a0\u00a0·\u00a0\u00a0多智慧體編排 2026.04\u00a0\u00a0·\u00a0\u00a0不竄改設定，不收集資料", "download-intro": "選擇你的平台，或用熟悉的方式安裝。", "more-downloads": "更多下載", "install-title": "或者用命令一鍵安裝", "copy-label": "複製", "hx-install-link": "命令安裝", "hx-more-link": "更多版本", "dl-harmonyos": "鴻蒙 OS" },
     ja: { "hx-history": "2026.03 開始\u00a0\u00a0·\u00a0\u00a0最初から Rust で構築\u00a0\u00a0·\u00a0\u00a0マルチエージェント編成 2026.04\u00a0\u00a0·\u00a0\u00a0設定を改ざんせず、データも収集しない", "download-intro": "お使いのプラットフォームを選ぶか、慣れた方法でインストールできます。", "more-downloads": "その他のダウンロード", "install-title": "ターミナルからインストール", "copy-label": "コピー", "hx-install-link": "コマンドでインストール", "hx-more-link": "その他のバージョン", "dl-harmonyos": "HarmonyOS" },
     ko: { "hx-history": "2026.03 시작\u00a0\u00a0·\u00a0\u00a0처음부터 Rust로 개발\u00a0\u00a0·\u00a0\u00a0멀티 에이전트 오케스트레이션 2026.04\u00a0\u00a0·\u00a0\u00a0설정을 변조하지 않고, 데이터도 수집하지 않음", "download-intro": "플랫폼을 고르거나 익숙한 방법으로 설치하세요.", "more-downloads": "더 많은 다운로드", "install-title": "터미널로 설치하기", "copy-label": "복사", "hx-install-link": "명령어로 설치", "hx-more-link": "더 많은 버전", "dl-harmonyos": "HarmonyOS" },
     es: { "hx-history": "Desde 2026.03\u00a0\u00a0·\u00a0\u00a0Hecho en Rust desde el inicio\u00a0\u00a0·\u00a0\u00a0Orquestación multiagente 2026.04\u00a0\u00a0·\u00a0\u00a0No manipula tu configuración ni recopila datos", "download-intro": "Elige tu plataforma o instálalo como prefieras.", "more-downloads": "Más descargas", "install-title": "O instálalo desde la terminal", "copy-label": "Copiar", "hx-install-link": "Instalar por terminal", "hx-more-link": "Más versiones", "dl-harmonyos": "HarmonyOS" },
