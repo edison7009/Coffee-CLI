@@ -88,7 +88,8 @@ html[data-theme='dark'] .hx-lead { color: rgba(235, 235, 235, 0.78); }
   align-items: flex-start;
   text-align: left;
 }
-.hero-split .downloads-row { justify-content: flex-start; }
+/* Four platforms: an even 2×2 grid instead of a ragged 3+1 wrap. */
+.hero-split .downloads-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; gap: 12px; }
 /* Download buttons: plain and solid. The visitor's own OS (.is-primary,
    set in js) is a solid inverse button — white on the dark page, black on
    the light one; the others are thin outlines. Hover lifts with a soft
@@ -133,7 +134,7 @@ html:not([data-theme='dark']) .hero-split .download-btn.is-primary:hover { box-s
 }
 .hero-split .downloads-section { margin-top: 2.2rem; gap: 1.1rem; }
 /* The download buttons are the main CTA on the left now. */
-.hero-split .download-btn { padding: 0.8rem 1.35rem; font-size: 0.98rem; }
+.hero-split .download-btn { padding: 0.8rem 1.35rem; font-size: 0.98rem; justify-content: center; }
 
 /* ── Feature stage ─────────────────────────────────────────────────────── */
 .hero-fx {
