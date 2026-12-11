@@ -746,7 +746,7 @@ const CC = (() => {
       else if (act === 'power') setMode(s.mode === 'off' ? 'reuse' : 'off')
       else if (act === 'gallery') openGallery()
       else if (act === 'toggle') { s.open = !s.open; strategy() }
-      else if (['fix', 'commit', 'push'].includes(act)) { s.draft = `/2cmd:2cmd-review ${act}`; s.note = '입력창에 넣었어요. 덧붙여 보내세요'; strategy(); box() }
+      else if (['fix', 'commit', 'push'].includes(act)) { s.draft = `/review ${act}`; s.note = '입력창에 넣었어요. 덧붙여 보내세요'; strategy(); box() }
       else if (act === 'prefs') { s.note = '개인화: 표시할 데이터와 버튼, 테두리와 애니메이션 선택'; strategy() }
     })
     document.addEventListener('pointerdown', e => { if (s.gallery && !e.target.closest('.cc-gallery,.cc-prompt')) openGallery(false) })

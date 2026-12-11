@@ -746,7 +746,7 @@ const CC = (() => {
       else if (act === 'power') setMode(s.mode === 'off' ? 'reuse' : 'off')
       else if (act === 'gallery') openGallery()
       else if (act === 'toggle') { s.open = !s.open; strategy() }
-      else if (['fix', 'commit', 'push'].includes(act)) { s.draft = `/2cmd:2cmd-review ${act}`; s.note = '已放进输入框，可补充后发送'; strategy(); box() }
+      else if (['fix', 'commit', 'push'].includes(act)) { s.draft = `/review ${act}`; s.note = '已放进输入框，可补充后发送'; strategy(); box() }
       else if (act === 'prefs') { s.note = '个性化：选择显示哪些数据和按钮，以及彩边和动效'; strategy() }
     })
     document.addEventListener('pointerdown', e => { if (s.gallery && !e.target.closest('.cc-gallery,.cc-prompt')) openGallery(false) })

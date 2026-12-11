@@ -747,7 +747,7 @@ const CC = (() => {
       else if (act === 'power') setMode(s.mode === 'off' ? 'reuse' : 'off')
       else if (act === 'gallery') openGallery()
       else if (act === 'toggle') { s.open = !s.open; strategy() }
-      else if (['fix', 'commit', 'push'].includes(act)) { s.draft = `/2cmd:2cmd-review ${act}`; s.note = 'Ajouté au champ de message : complétez et envoyez'; strategy(); box() }
+      else if (['fix', 'commit', 'push'].includes(act)) { s.draft = `/review ${act}`; s.note = 'Ajouté au champ de message : complétez et envoyez'; strategy(); box() }
       else if (act === 'prefs') { s.note = 'Personnaliser : choisir chiffres, boutons, bord et animation'; strategy() }
     })
     document.addEventListener('pointerdown', e => { if (s.gallery && !e.target.closest('.cc-gallery,.cc-prompt')) openGallery(false) })

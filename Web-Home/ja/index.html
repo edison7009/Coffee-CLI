@@ -747,7 +747,7 @@ const CC = (() => {
       else if (act === 'power') setMode(s.mode === 'off' ? 'reuse' : 'off')
       else if (act === 'gallery') openGallery()
       else if (act === 'toggle') { s.open = !s.open; strategy() }
-      else if (['fix', 'commit', 'push'].includes(act)) { s.draft = `/2cmd:2cmd-review ${act}`; s.note = '入力欄に入れました。補足して送信できます'; strategy(); box() }
+      else if (['fix', 'commit', 'push'].includes(act)) { s.draft = `/review ${act}`; s.note = '入力欄に入れました。補足して送信できます'; strategy(); box() }
       else if (act === 'prefs') { s.note = 'パーソナライズ：表示するデータとボタン、縁取りとアニメーションを選ぶ'; strategy() }
     })
     document.addEventListener('pointerdown', e => { if (s.gallery && !e.target.closest('.cc-gallery,.cc-prompt')) openGallery(false) })
