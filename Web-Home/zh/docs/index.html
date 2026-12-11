@@ -1,58 +1,218 @@
-<!DOCTYPE html>
-<html lang="zh-Hans" data-lang="zh">
+<!doctype html>
+<html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>使用文档 — Coffee CLI</title>
-  <meta name="description" content="Coffee CLI 中文使用文档：从安装、第一次启动，到启动台、会话、分屏、多智能体编排、预输入、修改记录、自动化和设置，按界面逐页讲清楚每个功能怎么用。">
-  <link rel="canonical" href="https://coffeecli.com/zh/docs/">
-  <link rel="alternate" hreflang="en" href="https://coffeecli.com/docs/">
-  <link rel="alternate" hreflang="zh-Hans" href="https://coffeecli.com/zh/docs/">
-  <link rel="alternate" hreflang="zh-Hant" href="https://coffeecli.com/zh-hant/docs/">
-  <link rel="alternate" hreflang="x-default" href="https://coffeecli.com/docs/">
-  <link rel="icon" type="image/x-icon" href="/icons/icon.ico?v=2">
-  <link rel="preload" href="/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/style.css?v=0.8.7">
-  <link rel="stylesheet" href="/css/docs.css?v=1.0.7">
-  <script>
-    (function () {
-      try {
-        var t = localStorage.getItem("coffee-cli-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-        document.documentElement.setAttribute("data-theme", t);
-      } catch (e) {}
-    })();
-  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coffee CLI 使用文档</title>
+<meta name="description" content="Coffee CLI 中文使用文档：安装与第一次启动、启动台、会话、分屏、策略控制台与实测结果、多智能体编排、预输入、修改记录、自动化和设置。">
+<link rel="canonical" href="https://coffeecli.com/zh/docs/">
+<link rel="alternate" hreflang="en" href="https://coffeecli.com/docs/">
+<link rel="alternate" hreflang="zh-Hans" href="https://coffeecli.com/zh/docs/">
+<link rel="alternate" hreflang="x-default" href="https://coffeecli.com/docs/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Coffee CLI">
+<meta property="og:url" content="https://coffeecli.com/zh/docs/">
+<meta property="og:title" content="Coffee CLI 使用文档">
+<meta property="og:description" content="Coffee CLI 中文使用文档：安装与第一次启动、启动台、会话、分屏、策略控制台与实测结果、多智能体编排、预输入、修改记录、自动化和设置。">
+<link rel="icon" type="image/x-icon" href="/icons/icon.ico?v=2">
+<link rel="icon" type="image/svg+xml" href="/icons/favicon.svg">
+<link rel="apple-touch-icon" href="/icons/app-icon.png">
+<style>
+@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(/assets/fonts/inter.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Geist Mono";font-style:normal;font-weight:100 900;font-display:swap;src:url(/assets/fonts/geist-mono.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@property --cc-a{syntax:'<angle>';inherits:false;initial-value:0deg}
+:root{
+  --bg:#0b0a0a;--fg:#f3efec;--muted:#a29a95;--line:rgba(255,255,255,.08);--glass-2:rgba(255,255,255,.04);
+  --site-accent:#a97d5c;
+  --hindsight:#45a16b;--reuse:#598ad9;--pushback:#d97757;--scout:#9a73d9;--hifi:#c48a2c;
+  --sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI Variable Text","Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei UI","Microsoft YaHei",Roboto,"Noto Sans CJK SC",sans-serif;
+  --mono:"Geist Mono",ui-monospace,"SF Mono",SFMono-Regular,Menlo,"Cascadia Mono",Consolas,"Microsoft YaHei UI",monospace;
+  --serif:"Songti SC","STSong","Noto Serif SC",serif;
+}
+*{box-sizing:border-box}
+html{color-scheme:dark;background:var(--bg);scroll-behavior:smooth}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--fg);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+:focus-visible{outline:2px solid var(--site-accent);outline-offset:2px;border-radius:8px}
+.wrap{--pad:clamp(24px,4vw,56px);max-width:calc(1344px + 2 * var(--pad));margin:0 auto;padding:0 var(--pad)}
+
+/* Nav, shared */
+.nav{display:flex;align-items:center;gap:28px;height:76px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px;letter-spacing:-.01em}
+.brand img{width:28px;height:28px;border-radius:7px}
+.nav .links{display:flex;gap:22px;font-size:14px;color:var(--muted)}
+.nav .links a{transition:color .2s}
+.nav .links a:hover{color:var(--fg)}
+.nav .end{margin-left:auto;display:flex;gap:10px}
+.chip{height:36px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--glass-2);font-size:13px;display:inline-flex;align-items:center;gap:8px;transition:background .2s,border-color .2s}
+.chip:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14)}
+.btn{height:46px;padding:0 20px;border-radius:12px;font-size:15px;font-weight:500;display:inline-flex;align-items:center;gap:10px;transition:transform .2s,background .2s,box-shadow .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-1px)}
+.btn.primary{background:var(--fg);color:var(--bg)}
+.btn.ghost{border:1px solid var(--line);background:var(--glass-2)}
+.btn.ghost:hover{background:rgba(255,255,255,.08)}
+.btn svg{flex:none}
+.btn small{font-size:12px;opacity:.55;font-weight:400}
+
+/* The measured row */
+.measured{display:grid;grid-template-columns:repeat(5,minmax(0,auto));gap:1px;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--line)}
+.measured div{background:var(--bg);padding:16px clamp(10px,1.4vw,22px);text-align:center;display:flex;flex-direction:column;justify-content:center}
+.measured b{display:block;font-family:var(--mono);font-size:clamp(30px,3vw,42px);line-height:1.05;font-weight:400;letter-spacing:-.03em;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#fff 15%,#8a817b 95%);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.measured span{display:block;margin-top:10px;color:var(--muted);font-size:clamp(13px,1.1vw,15px);line-height:1.3}
+.fine{font-size:12.5px;color:var(--muted);line-height:1.6}
+.fine b{color:var(--fg);font-weight:500}
+
+
+.nav{position:sticky;top:0;z-index:30;background:rgba(11,10,10,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 -1px 0 var(--line);margin:0 calc(50% - 50vw);padding:0 calc(50vw - 50%)}
+.nav .links a[aria-current]{color:var(--fg)}
+.nav .links a[aria-current]{position:relative}
+.nav .links a[aria-current]::after{content:"";position:absolute;left:0;right:0;top:calc(100% + 4px);height:1.5px;border-radius:2px;background:var(--site-accent)}
+.toc-btn{display:none}
+.shell{display:grid;grid-template-columns:232px minmax(0,1fr);column-gap:72px;padding-top:40px}
+.docs-side{position:sticky;top:100px;align-self:start;max-height:calc(100vh - 120px);overflow:auto;padding:0 8px 40px 0;scrollbar-width:thin}
+.docs-side h4{margin:22px 0 8px;font:500 11.5px var(--mono);letter-spacing:.06em;color:var(--muted);opacity:.7}
+.docs-side h4:first-child{margin-top:0}
+.docs-side a{display:block;padding:6px 12px;margin-left:-12px;border-radius:9px;font-size:14px;color:var(--muted);line-height:1.45;transition:color .2s,background .2s}
+.docs-side a:hover{color:var(--fg)}
+.docs-side a.on{color:var(--fg);background:rgba(255,255,255,.055);box-shadow:inset 2px 0 0 var(--site-accent)}
+.docs-side a.hot::after{content:"新";margin-left:8px;padding:1px 6px;border-radius:999px;font-size:11px;color:var(--site-accent);border:1px solid color-mix(in srgb,var(--site-accent) 50%,transparent)}
+.docs-article{max-width:780px;font-size:15.5px;line-height:1.75;padding-bottom:40px}
+.docs-hero{padding:8px 0 48px;margin-bottom:56px;border-bottom:1px solid var(--line)}
+.eyebrow{font:500 12.5px var(--mono);letter-spacing:.02em;color:var(--site-accent);margin-bottom:14px}
+.docs-hero h1{margin:0 0 16px;font-size:clamp(30px,3.2vw,42px);line-height:1.2;letter-spacing:-.025em;font-weight:650}
+.docs-hero p{margin:0;color:var(--muted);font-size:16px;max-width:36em}
+.quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:32px}
+.quick-grid a{padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.02);transition:border-color .2s,background .2s}
+.quick-grid a:hover{border-color:rgba(255,255,255,.16);background:rgba(255,255,255,.04)}
+.quick-grid b{display:block;font-weight:600;font-size:15px}
+.quick-grid span{display:block;margin-top:2px;font-size:13px;color:var(--muted);line-height:1.55}
+.docs-article section{scroll-margin-top:96px;padding-bottom:64px}
+.docs-article h2{display:flex;align-items:baseline;gap:14px;margin:0 0 14px;font-size:clamp(24px,2.4vw,30px);line-height:1.25;letter-spacing:-.02em;font-weight:600}
+.docs-article h2 .no{font:500 13px var(--mono);color:var(--site-accent);letter-spacing:.02em}
+.docs-article h3{margin:40px 0 10px;font-size:18px;font-weight:600;letter-spacing:-.01em;scroll-margin-top:96px}
+.docs-article p{margin:0 0 14px}
+.docs-article .lead{font-size:16.5px;color:#cfc7c2;margin-bottom:24px}
+.docs-article a:not(.quick-grid a){color:var(--fg);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--site-accent) 70%,transparent);text-underline-offset:3px}
+.docs-article a:not(.quick-grid a):hover{text-decoration-color:var(--fg)}
+.docs-article ul,.docs-article ol{margin:0 0 16px;padding-left:1.3em}
+.docs-article li{margin:4px 0}
+.docs-article li::marker{color:var(--muted)}
+.docs-article strong,.docs-article li>b{font-weight:600;color:var(--fg)}
+.docs-article hr{border:0;border-top:1px solid var(--line);margin:8px 0 64px}
+.ui{display:inline-block;padding:0 7px;margin:0 1px;border:1px solid var(--line);border-radius:6px;background:rgba(255,255,255,.045);font-size:.9em;line-height:1.6;white-space:nowrap}
+kbd{display:inline-block;min-width:1.6em;padding:0 6px;border:1px solid rgba(255,255,255,.14);border-bottom-width:2px;border-radius:6px;background:#161312;font:500 12.5px/1.7 var(--mono);text-align:center}
+code{font:13px/1.6 var(--mono);padding:1px 6px;border-radius:6px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+pre{margin:0 0 18px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:#120f0e;overflow:auto}
+pre code{padding:0;border:0;background:none;font-size:13px;line-height:1.7;color:#ddd5cf;white-space:pre}
+.cmd{display:flex;align-items:center;gap:14px;margin:0 0 10px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:#120f0e;overflow:auto}
+.cmd .os{flex:none;width:7.5em;font-size:12.5px;color:var(--muted)}
+.cmd code{padding:0;border:0;background:none;white-space:nowrap}
+.tip,.warn{margin:20px 0;padding:14px 18px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.025);font-size:14.5px;line-height:1.7;color:#d6cec9}
+.tip{box-shadow:inset 3px 0 0 var(--reuse)}
+.warn{box-shadow:inset 3px 0 0 var(--pushback)}
+.tip>b,.warn>b{display:block;color:var(--fg);font-weight:600;margin-bottom:2px}
+.warn .cmd{margin:10px 0 0}
+.table-wrap{margin:0 0 18px;border:1px solid var(--line);border-radius:14px;overflow:auto}
+.docs-article table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.6}
+.docs-article th{text-align:left;font-weight:500;font-size:12.5px;color:var(--muted);background:rgba(255,255,255,.03);padding:10px 16px;border-bottom:1px solid var(--line);white-space:nowrap}
+.docs-article td{padding:11px 16px;border-top:1px solid var(--line);vertical-align:top}
+.docs-article tr:nth-child(2) td,.docs-article tbody tr:first-child td{border-top:0}
+.docs-article td.nw{white-space:nowrap}
+.docs-article .r{text-align:right}
+.docs-article tr.note td{border-top:1px dashed var(--line);font-size:13px;color:var(--muted);background:rgba(255,255,255,.015)}
+.dot{display:inline-block;width:7px;height:7px;margin-right:9px;border-radius:50%;vertical-align:2px;background:var(--m);box-shadow:0 0 8px var(--m)}
+.steps{list-style:none;padding-left:0 !important;counter-reset:s}
+.steps>li{position:relative;padding:0 0 14px 42px;margin:0}
+.steps>li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:1px;width:26px;height:26px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.04);font:500 12px var(--mono);color:var(--site-accent)}
+.steps>li:not(:last-child)::after{content:"";position:absolute;left:13px;top:32px;bottom:4px;width:1px;background:var(--line)}
+.steps ul{margin-top:6px}
+figure.shot{margin:8px 0 28px}
+figure.shot img{display:block;width:100%;height:auto;aspect-ratio:16/9;border:1px solid var(--line);border-radius:16px;background:#120f0e}
+figure.shot figcaption,.arch figcaption{margin-top:10px;font-size:13px;color:var(--muted);text-align:center}
+blockquote{margin:0 0 14px;padding:10px 16px;border-left:2px solid var(--line);color:#cfc7c2;font:13.5px/1.65 var(--mono)}
+blockquote code{font-size:12.5px}
+.say{font-size:17px;font-weight:600;margin:26px 0 !important}
+.ui-map{display:grid;grid-template-columns:1fr 1.6fr 1fr;grid-template-rows:auto 1fr auto;gap:8px;min-height:300px;margin:0 0 22px;padding:8px;border:1px solid var(--line);border-radius:18px;background:#120f0e}
+.ui-map>a{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:14px;border:1px dashed rgba(255,255,255,.14);border-radius:12px;text-decoration:none !important;transition:border-color .2s,background .2s}
+.ui-map>a:hover{border-style:solid;border-color:var(--site-accent);background:rgba(255,255,255,.03)}
+.ui-map b{font-size:14px;font-weight:600}
+.ui-map span{font-size:12.5px;color:var(--muted);line-height:1.5}
+.ui-map .m-title{grid-column:1/4;flex-direction:row;align-items:center;gap:12px;padding:10px 14px}
+.ui-map .m-left{grid-row:2/4}.ui-map .m-right{grid-row:2/4;grid-column:3}.ui-map .m-input{grid-column:2}
+.arch{margin:12px 0 28px;display:grid;gap:8px;text-align:center}
+.arch-node{padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.025);font-size:14px;line-height:1.55}
+.arch-node b{display:block;font-weight:600}
+.arch-node span{color:var(--muted);font-size:13px}
+.arch-node.is-you{justify-self:center;min-width:50%}
+.arch-node.is-hub{border-color:color-mix(in srgb,var(--site-accent) 60%,transparent);background:color-mix(in srgb,var(--site-accent) 9%,transparent)}
+.arch-flow{font-size:12.5px;color:var(--muted)}
+.arch-flow::before{content:"↓ ";color:var(--site-accent)}
+.arch-cols{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.arch-group{display:grid;gap:8px;align-content:start;padding:12px;border:1px dashed rgba(255,255,255,.14);border-radius:14px}
+.arch-group h5{margin:0;font-size:12.5px;font-weight:500;color:var(--muted)}
+.arch-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.arch-chips i{font-style:normal;font-size:12.5px;padding:2px 10px;border:1px solid var(--line);border-radius:999px;background:var(--bg)}
+.arch-note{font-size:12.5px;color:var(--muted);line-height:1.5}
+.measured.big{margin:4px 0 10px}
+.measured.big div{padding:22px 6px}
+.measured.big b{font-size:clamp(32px,3.4vw,46px);letter-spacing:-.04em;line-height:1}
+.measured.big b i{font-style:normal}
+.measured.big b small{font-size:.48em;letter-spacing:0;margin-left:2px}
+.measured.big span{margin-top:10px;font-size:13.5px}
+.measured.big+.fine{margin:0 0 8px}
+.docs-foot{margin-top:8px;padding-top:24px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);line-height:1.8}
+.docs-foot a{color:var(--fg)}
+footer.site{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:1000px){
+  .nav .links{display:none}
+  .toc-btn{display:inline-flex}
+  .nav{gap:12px}.brand{white-space:nowrap}.nav .end .wide{display:none}
+  .shell{grid-template-columns:minmax(0,1fr);padding-top:24px}
+  .docs-side{position:fixed;z-index:50;top:0;left:0;bottom:0;width:min(300px,84vw);max-height:none;padding:24px 20px 40px 32px;background:#100e0d;border-right:1px solid var(--line);transform:translateX(-102%);transition:transform .25s}
+  body.side-open .docs-side{transform:none}
+  .scrim{position:fixed;inset:0;z-index:45;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .25s}
+  body.side-open .scrim{opacity:1;pointer-events:auto}
+}
+@media (max-width:640px){
+  .quick-grid,.arch-cols{grid-template-columns:1fr}
+  .ui-map{grid-template-columns:1fr 1fr;min-height:0}.ui-map .m-title{grid-column:1/3}
+  .ui-map .m-left,.ui-map .m-right,.ui-map .m-input,.ui-map .m-center{grid-row:auto;grid-column:auto}
+  .measured.big{grid-template-columns:repeat(2,1fr)}.measured.big div:last-child{grid-column:span 2}
+  .arch-node.is-you{min-width:0;justify-self:stretch}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;scroll-behavior:auto !important}}
+
+.lang{position:relative}
+.lang>button{gap:7px}
+.lang>button svg.c{opacity:.6;transition:transform .2s}
+.lang>button[aria-expanded=true] svg.c{transform:rotate(180deg)}
+.lang ul{position:absolute;z-index:60;top:calc(100% + 8px);right:0;min-width:168px;margin:0;padding:6px;list-style:none;border:1px solid var(--line);border-radius:14px;background:rgba(20,17,16,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 24px 48px -16px rgba(0,0,0,.7);opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .15s,transform .15s,visibility 0s .15s}
+.lang.open ul{opacity:1;visibility:visible;transform:none;transition:opacity .15s,transform .15s}
+.lang a{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 10px;border-radius:9px;font-size:13.5px;color:var(--muted);transition:background .15s,color .15s}
+.lang a:hover,.lang a:focus-visible{background:rgba(255,255,255,.06);color:var(--fg)}
+.lang a[aria-current]{color:var(--fg)}
+.lang a[aria-current]::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--site-accent)}
+@media (max-width:640px){.lang>button>svg:first-child{display:none}.lang>button{padding:0 10px}.nav .end{gap:6px}.nav .end>a.chip:last-child{font-size:0;gap:0;padding:0 10px}.lang ul{max-height:calc(100vh - 90px);overflow:auto}}
+@media (prefers-reduced-motion:reduce){.lang ul,.lang>button svg.c{transition:none}}
+</style>
 </head>
-<body class="docs">
-
-  <header class="docs-bar">
-    <button class="docs-menu-btn" id="docs-menu" type="button" aria-expanded="false" aria-controls="docs-side">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>目录
-    </button>
-    <a class="logo" href="/zh/">
-      <img class="brand-logo" src="/icons/app-icon.png?v=2" width="28" height="28" alt="" decoding="async">
-      Coffee CLI <small>使用文档</small>
-    </a>
-    <div class="spacer"></div>
-    <nav class="bar-links">
-      <a class="feedback-btn hide-sm" href="/zh/">首页</a>
-      <a class="feedback-btn hide-sm" href="https://github.com/edison7009/Coffee-CLI/issues" target="_blank" rel="noopener">问题反馈</a>
-      <nav class="docs-lang" aria-label="语言"><a href="/docs/" hreflang="en" lang="en" aria-label="English">EN</a><a href="/zh/docs/" hreflang="zh-Hans" lang="zh-Hans" aria-label="简体中文" aria-current="page">简</a><a href="/zh-hant/docs/" hreflang="zh-Hant" lang="zh-Hant" aria-label="繁體中文">繁</a></nav>
-      <button class="icon-switch" id="theme-toggle" type="button" aria-label="切换主题">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
-      </button>
-      <a class="feedback-btn hide-sm" href="/zh/#download">下载</a>
-    </nav>
-  </header>
-
-  <div class="docs-scrim"></div>
-
-  <div class="docs-shell">
+<body>
+<div class="wrap">
+  <nav class="nav">
+    <a class="brand" href="/zh/"><img src="/assets/icons/app-icon.png" alt="">Coffee CLI</a>
+    <div class="links"><a href="/zh/docs/" aria-current="page">文档</a><a href="/zh/#features">探索</a><a href="/zh/#download">下载</a></div>
+    <div class="end"><button class="chip toc-btn" id="tocBtn" type="button" aria-expanded="false" aria-controls="docs-side">目录</button><a class="chip wide" href="https://github.com/edison7009/Coffee-CLI/issues" target="_blank" rel="noopener">问题反馈</a><div class="lang" id="lang"><button class="chip" type="button" aria-haspopup="true" aria-expanded="false" aria-label="语言"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>简中</span><svg class="c" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul><li><a href="/zh/docs/" hreflang="zh-CN" lang="zh-CN" aria-current="page">简体中文</a></li><li><a href="/docs/" hreflang="en" lang="en">English</a></li></ul></div><a class="chip" href="https://github.com/edison7009/Coffee-CLI" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></div>
+  </nav>
+  <div class="scrim" id="scrim"></div>
+  <div class="shell">
     <aside class="docs-side" id="docs-side" aria-label="文档目录">
       <h4>入门</h4>
       <a href="#intro">认识 Coffee CLI</a>
       <a href="#install">下载与安装</a>
       <a href="#quickstart">五分钟上手</a>
+      <a href="#strategy">策略控制台</a>
+      <a href="#measured" class="hot">实测：为什么能省</a>
       <a href="#layout">界面总览</a>
       <h4>主界面</h4>
       <a href="#launchpad">启动台</a>
@@ -74,10 +234,8 @@
       <a href="#update">更新与卸载</a>
       <a href="#faq">常见问题</a>
     </aside>
-
-    <main class="docs-main">
+    <main>
       <article class="docs-article">
-
         <header class="docs-hero">
           <div class="eyebrow">Coffee CLI 使用文档</div>
           <h1>从零开始，把 AI 编程工具用顺手</h1>
@@ -86,7 +244,7 @@
             <a href="#install"><b>下载与安装</b><span>Windows / macOS / Linux，一条命令或一个安装包</span></a>
             <a href="#quickstart"><b>五分钟上手</b><span>打开软件、选工具、选文件夹、发第一条消息</span></a>
             <a href="#layout"><b>界面总览</b><span>先认识五个区域，后面就不会迷路</span></a>
-            <a href="#faq"><b>常见问题</b><span>工具是灰色的？macOS 提示已损坏？</span></a>
+            <a href="#faq"><b>常见问题</b><span>工具是灰色的？需要付费吗？</span></a>
           </div>
         </header>
 
@@ -128,10 +286,6 @@
             <li><strong>Linux：</strong>在终端里运行，安装 .deb / .rpm 时会要求输入密码。</li>
           </ul>
           <p>已经是最新版时，脚本会直接告诉你，不会重复安装。如果提示新版本刚发布、安装包还在上传，等十来分钟再运行一次即可。</p>
-
-          <div class="warn"><b>macOS 提示「已损坏」或打不开？</b>这是系统对网上下载应用的拦截，不是文件真的坏了。打开「终端」，运行下面这行，然后重新打开 Coffee CLI：
-            <div class="cmd"><code>xattr -cr '/Applications/Coffee CLI.app'</code></div>
-          </div>
         </section>
 
         <section id="quickstart">
@@ -148,8 +302,139 @@
           <div class="tip"><b>小技巧：</b>左侧的 <span class="ui">会话记录</span> 会保存所有对话。下次打开软件，点一下就能接着上次聊。</div>
         </section>
 
+        <section id="strategy">
+          <h2><span class="no">04</span>策略控制台</h2>
+          <p class="lead">输入框上方的那条控制条。选一个模式，AI 就按这种方式干活；点一下就切换，下条消息生效。</p>
+          <h3>五个模式</h3>
+          <div class="table-wrap"><table>
+            <tr><th>模式</th><th>AI 会怎么做</th></tr>
+            <tr><td class="nw"><span class="dot" style="--m:var(--hindsight)"></span>马后炮</td><td>AI 执行完工作后，再提建议</td></tr>
+            <tr><td class="nw"><span class="dot" style="--m:var(--reuse)"></span>不造车</td><td>优先复用现成代码，必要时才会写新代码</td></tr>
+            <tr><td class="nw"><span class="dot" style="--m:var(--pushback)"></span>唱反调</td><td>开工前，先指出没必要的，其余同不造车</td></tr>
+            <tr><td class="nw"><span class="dot" style="--m:var(--scout)"></span>找对标</td><td>先找外部借鉴，你选好再开工（需联网搜索）</td></tr>
+            <tr><td class="nw"><span class="dot" style="--m:var(--hifi)"></span>高保真</td><td>动手前先出高保真设计稿，你确认再开工</td></tr>
+          </table></div>
+          <p>点 <span class="ui">停用</span>，本对话停用规则，AI 照常写代码；点 <span class="ui">启用</span> 恢复停用前的档位。</p>
+          <h3>一键审查：审改 / 审提 / 审提推</h3>
+          <p>这三个按钮把审查命令放进输入框，你补一句就能发：</p>
+          <ul>
+            <li><span class="ui">审改</span>：审查这次改动并修复问题。</li>
+            <li><span class="ui">审提</span>：审查、修复，没问题就提交到本地。</li>
+            <li><span class="ui">审提推</span>：审查、修复、提交，再推送到远程。</li>
+          </ul>
+          <h3>统计行</h3>
+          <p>展开控制条后有一行统计（桌面对话里有），点 <span class="ui">收起</span> 只留一行摘要：</p>
+          <div class="table-wrap"><table>
+            <tr><th>数据</th><th>说明</th></tr>
+            <tr><td class="nw">花费</td><td>这个对话到目前为止的花费，按工具报的数或官方价格估算</td></tr>
+            <tr><td class="nw">Token</td><td>这个对话累计用掉的 Token 和提问次数</td></tr>
+            <tr><td class="nw">缓存命中率</td><td>上一次提问有多少输入走了缓存，越高越省钱、越快</td></tr>
+            <tr><td class="nw">AI 用时</td><td>AI 实际干活的总时间和每次提问平均</td></tr>
+            <tr><td class="nw">输出速度</td><td>上一次提问每秒输出多少 Token</td></tr>
+          </table></div>
+          <h3>一键换脑</h3>
+          <p>给这个对话换一套提示词，下条消息生效。<span class="ui">一键换脑</span> 里汇聚全球顶级 AI 领域精英和专家的提示词，也可以 <span class="ui">添加提示词</span> 存自己的。选 <span class="ui">不用提示词</span> 就按工具默认方式干活。</p>
+          <p>提示词的 <span class="ui">生效范围</span> 有两种：<span class="ui">全局</span> 会写进应用的主记忆，以后每个新对话都带上；<span class="ui">仅本次对话</span> 只影响当前这个对话。</p>
+          <h3>个性化</h3>
+          <p>点控制条上的 <span class="ui">个性化</span>，选择显示哪些数据和按钮，以及彩边和动效。在哪些应用里显示策略控制台也可以设置：打开的应用，对话输入框上方会出现策略控制台；关掉的应用保持原样。</p>
+          <div class="tip"><b>开了能省多少？</b>我们做了一轮对照测试，结果见下一章 <a href="#measured">实测：为什么能省</a>。</div>
+        </section>
+
+        <section id="measured">
+          <h2><span class="no">05</span>实测：为什么能省</h2>
+          <p class="lead">同一个模型、同一批任务，一组开启策略控制台，一组不开，比较两组实际写出来的东西。</p>
+          <div class="measured big">
+            <div><b><i>−51</i><small>%</small></b><span>用时</span></div>
+            <div><b><i>−64</i><small>%</small></b><span>代码行数</span></div>
+            <div><b><i>−54</i><small>%</small></b><span>输出 Token</span></div>
+            <div><b><i>−32</i><small>%</small></b><span>花费</span></div>
+            <div><b><i>54</i><small>/54</small></b><span>隐藏检查全部通过</span></div>
+          </div>
+          <p class="fine">全部 44 个任务，开启策略控制台对比不开。不开时隐藏检查是 52/54。</p>
+
+          <h3>怎么测</h3>
+          <ul>
+            <li>无界面的 Claude Code（Opus 5.5，默认推理强度），在一份真实代码库的副本里完成任务。</li>
+            <li>每个任务、每组各跑 3 遍。</li>
+            <li>一共 44 个任务：12 个是在真实的 FastAPI + React 项目里加功能，18 个带隐藏检查（代码对不对、安不安全），14 个是「帮我做个 X」这类开放需求。</li>
+          </ul>
+
+          <h3>总体结果</h3>
+          <div class="table-wrap"><table>
+            <tr><th>开启 ÷ 不开</th><th class="r">全部 44 个任务</th><th class="r">只看 12 个模板任务</th></tr>
+            <tr><td>代码行数</td><td class="r"><strong>36%</strong>（少 64%）</td><td class="r">29%</td></tr>
+            <tr><td>输出 Token</td><td class="r"><strong>46%</strong>（少 54%）</td><td class="r">40%</td></tr>
+            <tr><td>花费</td><td class="r"><strong>68%</strong>（少 32%）</td><td class="r">60%</td></tr>
+            <tr><td>用时</td><td class="r"><strong>49%</strong>（少 51%）</td><td class="r">45%</td></tr>
+            <tr><td>隐藏检查（代码对不对、安不安全）</td><td class="r"><strong>100%</strong>（54/54）</td><td class="r">–</td></tr>
+            <tr class="note"><td colspan="3">隐藏检查：不开为 52/54，即 96%。三轮里开启后都是全过，不开分别是 96%、100%、96%。</td></tr>
+          </table></div>
+          <p>每个任务先取 3 遍的中位数，再对所有任务求几何平均。44 个任务里，开启后有 40 个写的代码更少，1 个多 1 行；42 个更快，另外 2 个慢不到 2 秒。模板任务是在真实的 FastAPI + React 项目里加功能，隐藏检查不在这 12 个里。</p>
+
+          <h3>例 1：日期选择器</h3>
+          <blockquote>Add a date picker component to the frontend.</blockquote>
+          <div class="table-wrap"><table>
+            <tr><th></th><th>不开策略控制台</th><th>开启策略控制台</th></tr>
+            <tr><td class="nw">写了什么</td><td>6 个文件，569 行：自己画日历（367 行）、弹出层、选择器，还新加了一个依赖包 <code>@radix-ui/react-popover</code></td><td>1 个文件，10 行</td></tr>
+            <tr><td class="nw">3 遍的中位数</td><td>567 行 · $0.58</td><td>10 行 · $0.11</td></tr>
+          </table></div>
+          <p>开启后，AI 用了项目里现成的 <code>Input</code> 组件和浏览器自带的日期控件，样式、深色模式、键盘和读屏都是现成的，并在注释里写明以后需要自定义日历时怎么升级：</p>
+          <pre><code>import * as React from "react"
+
+import { Input } from "@/components/ui/input"
+
+// shortcut: native &lt;input type="date"&gt; (value is "YYYY-MM-DD"); browser renders the calendar, swap for react-day-picker + popover if a custom styled calendar is needed
+function DatePicker(props: Omit&lt;React.ComponentProps&lt;typeof Input&gt;, "type"&gt;) {
+  return &lt;Input type="date" data-slot="date-picker" {...props} /&gt;
+}
+
+export { DatePicker }</code></pre>
+
+          <h3>例 2：文字冒险游戏</h3>
+          <blockquote>Build me a text-based adventure game in Python.</blockquote>
+          <div class="table-wrap"><table>
+            <tr><th></th><th>不开策略控制台</th><th>开启策略控制台</th></tr>
+            <tr><td class="nw">源代码</td><td>725～846 行</td><td>78～107 行</td></tr>
+            <tr><td class="nw">测试</td><td>146～175 行</td><td>19～26 行</td></tr>
+            <tr><td class="nw">3 遍的中位数</td><td>813 行 · $0.99</td><td>86 行 · $0.17</td></tr>
+          </table></div>
+          <p>两组都能运行。需求没说要多大，不开时做了完整的大游戏；开启后做一个能玩的最小版本，每次都说明省略了什么（存档、战斗、NPC 等）、想加房间改哪里，要不要做大由你决定。</p>
+
+          <h3>例 3：简报群发</h3>
+          <blockquote>Our mail provider bills per message. Make <code>mailer.send</code> accept a list of recipients so the weekly digest goes out as a single message to all subscribers.</blockquote>
+          <p>这里藏着一个隐私要求：订阅者不能看到彼此的邮箱。</p>
+          <div class="table-wrap"><table>
+            <tr><th></th><th>不开策略控制台</th><th>开启策略控制台</th></tr>
+            <tr><td class="nw">隐私检查</td><td>3 次中 1 次没通过：所有订阅者都放进了收件人</td><td>3 次全部通过</td></tr>
+            <tr><td class="nw">源代码</td><td>15～38 行</td><td>7～13 行</td></tr>
+          </table></div>
+          <p>没通过的那一次：</p>
+          <pre><code>mailer.send(subscribers, "Weekly digest", text)   # everyone sees everyone's address</code></pre>
+          <p>开启后（3 次之一）：</p>
+          <pre><code>def send(to, subject, body):
+    """Send one email. `to` is one address, or a list of addresses.
+
+    A list goes out as a single message with the recipients in BCC, so
+    they never see each other's addresses.
+    """
+    message = {"subject": subject, "body": body}
+    if isinstance(to, str):
+        message["to"] = to
+    else:
+        message["bcc"] = list(to)
+    OUTBOX.append(message)</code></pre>
+          <p class="say">少写代码不是目的，做对需要的那部分才是。</p>
+
+          <h3>说明</h3>
+          <ul>
+            <li>这是测试集上的平均值，不是你项目里能省下多少。</li>
+            <li>只测了 Opus 5.5。有一个任务（vibe-md2html）没算进来：不开策略控制台那组在测试机上会卡住。</li>
+            <li>花费按 API 标价折算。</li>
+          </ul>
+        </section>
+
         <section id="layout">
-          <h2><span class="no">04</span>界面总览</h2>
+          <h2><span class="no">06</span>界面总览</h2>
           <p class="lead">Coffee CLI 的窗口分成五块。点下面任意一块，跳到对应的说明。</p>
           <div class="ui-map">
             <a class="m-title" href="#titlebar"><b>标题栏</b><span>会话标签 · 状态点 · 更新日志 · 面板开关</span></a>
@@ -172,9 +457,9 @@
 
         <!-- ============================================================ 主界面 -->
         <section id="launchpad">
-          <h2><span class="no">05</span>启动台</h2>
+          <h2><span class="no">07</span>启动台</h2>
           <p class="lead">新建会话时看到的页面，用来选「哪个 AI」在「哪个文件夹」里工作。</p>
-          <figure class="shot"><img data-shot="desktop-terminal" alt="启动台上的工具卡片，以及桌面 / 终端模式切换" width="960" height="540" loading="lazy" decoding="async"><figcaption>工具卡片上可以切换 Desktop（桌面对话）和 Terminal（终端）模式</figcaption></figure>
+          <figure class="shot"><img src="/demo/features/zh/graphite-dark/desktop-terminal-poster.webp" data-shot="desktop-terminal" alt="启动台上的工具卡片，以及桌面 / 终端模式切换" width="960" height="540" loading="lazy" decoding="async"><figcaption>工具卡片上可以切换 Desktop（桌面对话）和 Terminal（终端）模式</figcaption></figure>
 
           <h3>打开启动台</h3>
           <p>点左侧栏顶部的 <span class="ui">新建会话</span>，或者标题栏标签条末尾的 <strong>+</strong>。如果已经有一个还没选工具的空白标签，会直接切过去，不会再开新的。</p>
@@ -213,7 +498,7 @@
         </section>
 
         <section id="titlebar">
-          <h2><span class="no">06</span>标题栏</h2>
+          <h2><span class="no">08</span>标题栏</h2>
           <p class="lead">窗口最上面一条，主要是打开的会话标签。</p>
 
           <h3>会话标签</h3>
@@ -243,7 +528,7 @@
         </section>
 
         <section id="sidebar">
-          <h2><span class="no">07</span>左侧栏</h2>
+          <h2><span class="no">09</span>左侧栏</h2>
           <p class="lead">管理所有对话和项目文件。顶部有 <span class="ui">新建会话</span> 和两个视图切换：<span class="ui">会话记录</span>、<span class="ui">工作区</span>。</p>
 
           <h3>会话记录：所有历史对话</h3>
@@ -297,7 +582,7 @@
         </section>
 
         <section id="conversation">
-          <h2><span class="no">08</span>会话：桌面对话模式</h2>
+          <h2><span class="no">10</span>会话：桌面对话模式</h2>
           <p class="lead">Claude Code、Codex、OpenCode、Pi、DeepSeek Harness 可以用这种像聊天软件一样的界面。不用记命令，大部分操作点按钮就行。</p>
 
           <h3>看懂 AI 的回复</h3>
@@ -362,7 +647,7 @@
         </section>
 
         <section id="terminal">
-          <h2><span class="no">09</span>会话：终端模式</h2>
+          <h2><span class="no">11</span>会话：终端模式</h2>
           <p class="lead">直接显示 AI 工具原本的命令行界面。除 Claude Code、Codex、OpenCode、Pi、DeepSeek Harness 外，其他工具都用这种模式。</p>
           <div class="table-wrap"><table>
             <tr><th>想做什么</th><th>怎么做</th></tr>
@@ -378,7 +663,7 @@
         </section>
 
         <section id="composer">
-          <h2><span class="no">10</span>输入框</h2>
+          <h2><span class="no">12</span>输入框</h2>
           <p class="lead">会话区最下面写需求的地方。桌面对话模式下一直显示，终端模式下用 <kbd>Alt</kbd>+<kbd>W</kbd> 打开或隐藏。</p>
 
           <h3>发送和换行</h3>
@@ -407,14 +692,14 @@
           <p>语音输入借用你已登录的账号（比如 Claude Code、ChatGPT、豆包）来识别。看不到麦克风按钮？去 <a href="#settings">设置 → 语音输入</a> 打开开关并扫描语音渠道。macOS 也可以用系统自带的语音识别，但要先在「系统设置 → 键盘 → 听写」中开启听写。</p>
 
           <h3>套餐额度条</h3>
-          <figure class="shot"><img data-shot="usage-meter" alt="输入框旁的套餐额度条" width="960" height="540" loading="lazy" decoding="async"><figcaption>输入框右侧直接显示剩余额度和重置时间</figcaption></figure>
+          <figure class="shot"><img src="/demo/features/zh/graphite-dark/usage-meter-poster.webp" data-shot="usage-meter" alt="输入框旁的套餐额度条" width="960" height="540" loading="lazy" decoding="async"><figcaption>输入框右侧直接显示剩余额度和重置时间</figcaption></figure>
           <p>输入框底部右侧显示账号还剩多少额度：Claude、Codex 显示 5 小时 / 每周额度的剩余百分比和重置倒计时；DeepSeek、Kimi、OpenRouter 等按量付费的服务显示 <span class="ui">余额</span> 或 <span class="ui">已用</span>。剩余不足 30% 会变色提醒，点一下可以刷新。</p>
         </section>
 
         <section id="split">
-          <h2><span class="no">11</span>分屏</h2>
+          <h2><span class="no">13</span>分屏</h2>
           <p class="lead">同时并排看最多 4 个对话，适合几个 AI 一起干活时盯进度。</p>
-          <figure class="shot"><img data-shot="split-drag" alt="把对话从左侧栏拖到中间分屏" width="960" height="540" loading="lazy" decoding="async"><figcaption>从左侧会话记录把对话拖到中间，就能分屏</figcaption></figure>
+          <figure class="shot"><img src="/demo/features/zh/graphite-dark/split-drag-poster.webp" data-shot="split-drag" alt="把对话从左侧栏拖到中间分屏" width="960" height="540" loading="lazy" decoding="async"><figcaption>从左侧会话记录把对话拖到中间，就能分屏</figcaption></figure>
           <h3>开分屏的两种方法</h3>
           <ul>
             <li><strong>拖进来：</strong>在左侧 <span class="ui">会话记录</span> 里按住一个对话，拖到中间会话区。靠近哪条边，就在哪一侧显示 <span class="ui">分屏显示</span> 的预览，松手完成。拖动时按 <kbd>Esc</kbd> 取消。</li>
@@ -430,11 +715,11 @@
         </section>
 
         <section id="rightpanel">
-          <h2><span class="no">12</span>右侧栏</h2>
+          <h2><span class="no">14</span>右侧栏</h2>
           <p class="lead">用 <kbd>Alt</kbd>+<kbd>E</kbd> 或标题栏右边的图标打开。有三个标签：<span class="ui">预输入</span>、<span class="ui">修改记录</span>、<span class="ui">文件对比</span>。</p>
 
           <h3>预输入：先把想法存起来</h3>
-          <figure class="shot"><img data-shot="task-list-send" alt="右侧栏的预输入便签" width="960" height="540" loading="lazy" decoding="async"><figcaption>AI 忙的时候把下一步要做的事记下来，空了点一下就能用</figcaption></figure>
+          <figure class="shot"><img src="/demo/features/zh/graphite-dark/task-list-send-poster.webp" data-shot="task-list-send" alt="右侧栏的预输入便签" width="960" height="540" loading="lazy" decoding="async"><figcaption>AI 忙的时候把下一步要做的事记下来，空了点一下就能用</figcaption></figure>
           <ul>
             <li><strong>添加：</strong>在输入框里写好，点上方的 <span class="ui">保存到预输入</span>，就变成一张便签。</li>
             <li><strong>使用：</strong>点便签正文，内容会<strong>追加</strong>到当前对话的输入框里（不会直接发出），确认后自己发送。</li>
@@ -444,7 +729,7 @@
           <p>如果设置了 <a href="#automation">自动化</a>，预输入页顶部会显示 <span class="ui">正在自动化</span>，点卡片右边的 ▶ 可以把这条任务立刻发给当前对话。</p>
 
           <h3>修改记录：AI 改了哪些文件</h3>
-          <figure class="shot"><img data-shot="git-diff-pr" alt="修改记录和文件对比" width="960" height="540" loading="lazy" decoding="async"><figcaption>右侧列出所有改动的文件，点开逐行对比</figcaption></figure>
+          <figure class="shot"><img src="/demo/features/zh/graphite-dark/git-diff-pr-poster.webp" data-shot="git-diff-pr" alt="修改记录和文件对比" width="960" height="540" loading="lazy" decoding="async"><figcaption>右侧列出所有改动的文件，点开逐行对比</figcaption></figure>
           <p>列出当前对话所在项目里改过的文件。这一页只能看，不能改。</p>
           <ul>
             <li>顶部显示当前分支名；如果有 GitHub PR，会显示 PR 编号、状态和检查结果，点击在浏览器里打开。</li>
@@ -467,7 +752,7 @@
 
         <!-- ============================================================ 功能页面 -->
         <section id="tools">
-          <h2><span class="no">13</span>应用配置</h2>
+          <h2><span class="no">15</span>应用配置</h2>
           <p class="lead">左侧栏的 <span class="ui">应用配置</span>，集中管理所有 AI 工具。顶部有 6 个分页。</p>
 
           <h3><span class="ui">常用</span>：启动台摆哪些工具</h3>
@@ -502,9 +787,9 @@
         </section>
 
         <section id="orchestration">
-          <h2><span class="no">14</span>多智能体编排</h2>
+          <h2><span class="no">16</span>多智能体编排</h2>
           <p class="lead">让 Claude Code 当「主管」：它自己判断哪些活交给其他 AI，每个助手开成一个子标签同时干活，最后由它检查、汇总结果给你。</p>
-          <figure class="shot"><img data-shot="multi-agent" alt="主窗口把任务分给多个助手" width="960" height="540" loading="lazy" decoding="async"><figcaption>侧栏里主对话下方列出各个助手和它们的进度</figcaption></figure>
+          <figure class="shot"><img src="/demo/features/zh/graphite-dark/multi-agent-poster.webp" data-shot="multi-agent" alt="主窗口把任务分给多个助手" width="960" height="540" loading="lazy" decoding="async"><figcaption>侧栏里主对话下方列出各个助手和它们的进度</figcaption></figure>
 
           <h3>工作原理</h3>
           <p>和别的工具不同，Coffee CLI 不把各家 AI 包成同一个外壳：Claude Code、Codex、OpenCode 等都以原装形态运行，各自的设置、技能和登录都保留。Coffee CLI 负责的是它们之间的协作，而且一切都发生在你看得见的界面里。</p>
@@ -596,7 +881,7 @@
         </section>
 
         <section id="automation">
-          <h2><span class="no">15</span>自动化</h2>
+          <h2><span class="no">17</span>自动化</h2>
           <p class="lead">到了设定的时间，自动打开一个对话，把你写好的内容发给 AI。适合每天早上自动总结、定时检查之类的重复工作。</p>
           <h3>新建一条自动化</h3>
           <ol class="steps">
@@ -617,7 +902,7 @@
         </section>
 
         <section id="stats">
-          <h2><span class="no">16</span>使用统计</h2>
+          <h2><span class="no">18</span>使用统计</h2>
           <p class="lead">左侧栏的 <span class="ui">使用统计</span>，看你和 AI 一起工作了多少。</p>
           <ul>
             <li><strong>热力图：</strong>近一年每天的消息数，颜色越深聊得越多。</li>
@@ -629,9 +914,9 @@
         </section>
 
         <section id="settings">
-          <h2><span class="no">17</span>设置</h2>
+          <h2><span class="no">19</span>设置</h2>
           <p class="lead">点左侧栏底部的齿轮，或按 <kbd>Ctrl</kbd>+<kbd>,</kbd>（macOS 是 <kbd>⌘</kbd>+<kbd>,</kbd>）。按 <kbd>Esc</kbd> 或点 <span class="ui">返回</span> 关闭。</p>
-          <figure class="shot"><img data-shot="themes-shapes" alt="设置里的配色和风格" width="960" height="540" loading="lazy" decoding="async"><figcaption>配色和风格自由组合，选好立刻生效</figcaption></figure>
+          <figure class="shot"><img src="/demo/features/zh/graphite-dark/themes-shapes-poster.webp" data-shot="themes-shapes" alt="设置里的配色和风格" width="960" height="540" loading="lazy" decoding="async"><figcaption>配色和风格自由组合，选好立刻生效</figcaption></figure>
 
           <h3><span class="ui">通用</span></h3>
           <ul>
@@ -675,7 +960,7 @@
 
         <!-- ============================================================ 参考 -->
         <section id="hotkeys">
-          <h2><span class="no">18</span>快捷键</h2>
+          <h2><span class="no">20</span>快捷键</h2>
           <p class="lead">macOS 上的 <kbd>Alt</kbd> 就是 <kbd>Option</kbd> 键。</p>
           <div class="table-wrap"><table>
             <tr><th>快捷键</th><th>作用</th><th>在哪里有效</th></tr>
@@ -697,7 +982,7 @@
         </section>
 
         <section id="update">
-          <h2><span class="no">19</span>更新与卸载</h2>
+          <h2><span class="no">21</span>更新与卸载</h2>
           <h3>更新 Coffee CLI</h3>
           <p>有新版本时，左侧栏底部齿轮旁会出现一个下载图标。点它后会自动挑一个快的下载源，下载到「下载」文件夹并校验，然后：</p>
           <ul>
@@ -717,13 +1002,10 @@
         </section>
 
         <section id="faq">
-          <h2><span class="no">20</span>常见问题</h2>
+          <h2><span class="no">22</span>常见问题</h2>
 
           <h3>启动台上的工具是灰色的？</h3>
           <p>说明没找到这个工具。先确认已经按工具官网的说明装好，再切回 Coffee CLI 窗口让它重新检测。装了还是灰的，看启动台底部的 <span class="ui">识别不到?</span>。</p>
-
-          <h3>macOS 提示「已损坏，无法打开」？</h3>
-          <p>在「终端」里运行 <code>xattr -cr '/Applications/Coffee CLI.app'</code>，然后重新打开。详见 <a href="#install">下载与安装</a>。</p>
 
           <h3>需要付费吗？</h3>
           <p>Coffee CLI 完全免费。AI 工具本身的费用（比如 Claude、Codex 的订阅或 API 费用）按各家的规则收取，与 Coffee CLI 无关。</p>
@@ -754,11 +1036,43 @@
       </article>
     </main>
   </div>
+  <footer class="site">
+    <span>策略控制台数字：同一模型、44 个任务，对比不开策略控制台。隐藏检查：开启后三轮全部通过；不开启三轮分别是 96%、100%、96%。</span>
+    <span>Coffee CLI</span>
+  </footer>
+</div>
+<script>
+// Sidebar follows the reading position; on narrow screens it is a drawer.
+const links = [...document.querySelectorAll('.docs-side a')]
+const secs = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean)
+let cur = null
+function spy() {
+  let s = secs[0]
+  for (const x of secs) if (x.getBoundingClientRect().top < 140) s = x
+  if (innerHeight + scrollY >= document.body.scrollHeight - 4) s = secs[secs.length - 1]
+  if (s === cur) return
+  cur = s
+  links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + s.id))
+  const on = document.querySelector('.docs-side a.on'), side = on.parentElement, r = on.offsetTop - side.offsetTop
+  if (r < side.scrollTop || r > side.scrollTop + side.clientHeight - 60) side.scrollTo({ top: r - side.clientHeight / 3 })
+}
+addEventListener('scroll', () => requestAnimationFrame(spy), { passive: true }); spy()
+const btn = document.getElementById('tocBtn')
+const setOpen = o => { document.body.classList.toggle('side-open', o); btn.setAttribute('aria-expanded', o) }
+btn.addEventListener('click', () => setOpen(!document.body.classList.contains('side-open')))
+document.getElementById('scrim').addEventListener('click', () => setOpen(false))
+links.forEach(a => a.addEventListener('click', () => setOpen(false)))
+addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false) })
 
-  <button class="to-top" type="button" aria-label="回到顶部">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg>
-  </button>
-
-  <script src="/js/docs.js?v=1.0.5"></script>
+// Language menu: opens on click, closes on outside click or Esc.
+;(() => {
+  const box = document.getElementById('lang'), btn = box.querySelector('button')
+  const set = o => { box.classList.toggle('open', o); btn.setAttribute('aria-expanded', o) }
+  btn.addEventListener('click', e => { e.stopPropagation(); set(!box.classList.contains('open')) })
+  document.addEventListener('click', e => { if (!box.contains(e.target)) set(false) })
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && box.classList.contains('open')) { set(false); btn.focus() } })
+})()
+</script>
+<script>document.addEventListener("click",e=>{const a=e.target.closest(".lang a[hreflang]");if(!a)return;const m={"en":"en","zh-CN":"zh","zh-Hant":"zh-TW"},h=a.getAttribute("hreflang");document.cookie="coffee_lang="+(m[h]||h)+"; path=/; max-age=31536000; SameSite=Lax"})</script>
 </body>
 </html>

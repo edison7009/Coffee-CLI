@@ -184,8 +184,7 @@ async function getLatestAssets(env) {
   return assets
 }
 
-// Homepage languages: dictionary code → path (same table as js/main.js and
-// scripts/build-web-i18n.mjs).
+// Homepage languages: dictionary code → path (same paths as the language menu on the pages).
 const LANG_PATH = {
   "en": "/", "zh": "/zh/", "zh-TW": "/zh-hant/", "ja": "/ja/", "ko": "/ko/",
   "es": "/es/", "fr": "/fr/", "de": "/de/", "pt": "/pt/", "ru": "/ru/",
@@ -329,8 +328,8 @@ export default {
     if (pathname.startsWith("/lang-packs/")) {
       return new Response(
         "Coffee CLI language packs have been retired.\n" +
-        "See Coffee 101 for installation and usage guides:\n" +
-        "  https://coffeecli.com/courses/claude-code\n",
+        "See the docs for installation and usage guides:\n" +
+        "  https://coffeecli.com/docs/\n",
         {
           status: 410,
           headers: {

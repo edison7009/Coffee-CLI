@@ -30,8 +30,7 @@
 <p align="center">
   <strong>Docs:</strong>
   <a href="https://coffeecli.com/docs/">English</a> ·
-  <a href="https://coffeecli.com/zh/docs/">简体中文</a> ·
-  <a href="https://coffeecli.com/zh-hant/docs/">繁體中文</a><br/>
+  <a href="https://coffeecli.com/zh/docs/">简体中文</a><br/>
   How to use every feature lives on the website. / 功能与用法以官网文档为准。
 </p>
 
@@ -382,9 +381,9 @@ Coffee CLI 同時消除兩道門檻：**不需要終端經驗，不需要懂英�
 
 Claude Code 與 Codex CLI 支援 `Desktop / Terminal` 兩種啟動方式。既有的使用者、第三方與舊版 Coffee CLI 狀態 Hook 及相關外掛會原樣保留，不會安裝、遷移或清理。
 
-**核心功能：** 即時終端翻譯 · 多 Tab 會話 · 會話歷史 · 內建檔案瀏覽器 · 任務板 · Agent 安裝器 · 遠端終端 · 多智能體協作與遠端多端（[運作原理](https://coffeecli.com/zh-hant/docs/#orchestration)）
+**核心功能：** 即時終端翻譯 · 多 Tab 會話 · 會話歷史 · 內建檔案瀏覽器 · 任務板 · Agent 安裝器 · 遠端終端 · 多智能體協作與遠端多端（[運作原理](https://coffeecli.com/zh/docs/#orchestration)）
 
-每個功能的詳細用法，請看 [Coffee CLI 使用文件](https://coffeecli.com/zh-hant/docs/)。
+每個功能的詳細用法，請看 [Coffee CLI 使用文件](https://coffeecli.com/zh/docs/)。
 
 原生支援 11 種語言，開箱即用。
 
