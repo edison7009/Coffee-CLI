@@ -1,0 +1,171 @@
+name: Verify Windows update
+
+# Builds the Windows installer of the private desktop source and updates the latest published version to it the way
+# users do: the published app itself runs the downloaded installer while an outside tool still runs coffee-cli.exe.
+# Nothing is published or uploaded. Trigger: Actions → "Verify Windows update" → Run workflow.
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Branch, tag or commit of the private desktop source to check
+        required: false
+        default: main
+
+permissions:
+  contents: read
+
+jobs:
+  update:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    env:
+      TEST_VERSION: 4.99.0
+    steps:
+      - name: Check out desktop source
+        uses: actions/checkout@v5
+        with:
+          repository: edison7009/Coffee-CLI-secret-
+          ref: ${{ inputs.ref }}
+          ssh-key: ${{ secrets.PRO_DEPLOY_KEY }}
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: pro/ui/package-lock.json
+      - name: Build frontend
+        working-directory: pro/ui
+        run: |
+          npm ci
+          npm run build
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: swatinem/rust-cache@v2
+        with:
+          key: verify-windows-update
+      - name: Install Tauri CLI
+        run: cargo install tauri-cli --version "2.12.2" --locked
+      - name: Build the installer as a newer version
+        run: |
+          '{"version":"${{ env.TEST_VERSION }}"}' | Set-Content -Encoding ascii "$env:RUNNER_TEMP\version.json"
+          cargo tauri build --bundles nsis --features pro --config "$env:RUNNER_TEMP\version.json"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+
+      - name: Set up the test helpers
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download --repo ${{ github.repository }} --pattern '*_Windows_x64-setup.exe' --dir "$env:RUNNER_TEMP\old"
+          @'
+          $ErrorActionPreference = 'Stop'
+          $new = (Get-ChildItem target\release\bundle\nsis\*-setup.exe | Select-Object -First 1).FullName
+          $old = (Get-ChildItem "$env:RUNNER_TEMP\old\*-setup.exe" | Select-Object -First 1).FullName
+          function Install-Old($dir) {
+            $done = Start-Process $old -ArgumentList "/S /D=$dir" -Wait -PassThru
+            if ($done.ExitCode) { throw "installing the published version exited with $($done.ExitCode)" }
+          }
+          # What an outside tool runs: the same program as an MCP server, waiting on its stdin.
+          function Start-Helper($exe) {
+            $info = [Diagnostics.ProcessStartInfo]::new($exe, '__team_mcp 1 test')
+            $info.UseShellExecute = $false; $info.RedirectStandardInput = $true; $info.RedirectStandardOutput = $true
+            $helper = [Diagnostics.Process]::Start($info)
+            Start-Sleep 2
+            if ($helper.HasExited) { throw 'the helper did not stay running' }
+            $helper
+          }
+          function Version-Of($exe) { (Get-Item $exe).VersionInfo.ProductVersion }
+          function Assert($condition, $message) { if (-not $condition) { throw "FAILED: $message" }; Write-Host "ok $message" }
+          '@ | Set-Content "$env:RUNNER_TEMP\helpers.ps1"
+          @'
+          // Presses "Install" in the running published app through its own command.
+          import { createRequire } from 'node:module';
+          const { chromium } = createRequire(process.env.UI_PACKAGE)('playwright-core');
+          let browser;
+          for (let i = 0; i < 60 && !browser; i++) {
+            browser = await chromium.connectOverCDP('http://127.0.0.1:9222').catch(() => null);
+            if (!browser) await new Promise(resolve => setTimeout(resolve, 1000));
+          }
+          if (!browser) throw new Error('the app did not open its window');
+          let page;
+          for (let i = 0; i < 60 && !page; i++) {
+            for (const each of browser.contexts().flatMap(context => context.pages())) {
+              if (await each.evaluate(() => !!window.__TAURI_INTERNALS__).catch(() => false)) page = each;
+            }
+            if (!page) await new Promise(resolve => setTimeout(resolve, 1000));
+          }
+          if (!page) throw new Error('the app page did not load');
+          // The app exits while this call is pending, so a lost connection is the expected end.
+          const answer = await page.evaluate(version => window.__TAURI_INTERNALS__.invoke('install_downloaded_update', { version }), process.env.TEST_VERSION)
+            .catch(error => String(error));
+          console.log('install_downloaded_update:', answer);
+          if (answer === false) throw new Error('the app did not accept the downloaded installer');
+          process.exit(0);
+          '@ | Set-Content "$env:RUNNER_TEMP\press-install.mjs"
+
+      - name: Update from the app while an outside tool runs a helper
+        run: |
+          . "$env:RUNNER_TEMP\helpers.ps1"
+          $dir = 'C:\Coffee Test\Coffee CLI'; $exe = "$dir\coffee-cli.exe"
+          Install-Old $dir
+          $before = Version-Of $exe
+          Assert ($before -ne $env:TEST_VERSION) "the published version $before is installed"
+          $helper = Start-Helper $exe
+
+          # The receipt the app writes after its download
+          New-Item -ItemType Directory -Force "$HOME\.coffee-cli" | Out-Null
+          @{ version = $env:TEST_VERSION; path = $new; size = (Get-Item $new).Length; sha256 = (Get-FileHash $new).Hash } |
+            ConvertTo-Json | Set-Content -Encoding utf8NoBOM "$HOME\.coffee-cli\self-update.json"
+          $env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = '--remote-debugging-port=9222'
+          $app = Start-Process $exe -PassThru
+          $env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = ''
+          $env:UI_PACKAGE = "$PWD\pro\ui\package.json"
+          node "$env:RUNNER_TEMP\press-install.mjs"
+          if ($LASTEXITCODE) { throw 'could not start the update from the app' }
+
+          $running = $null
+          foreach ($i in 1..60) {
+            Start-Sleep 1
+            $running = Get-Process coffee-cli -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $exe -and $_.Id -notin $app.Id, $helper.Id }
+            if ($running -and (Version-Of $exe) -eq $env:TEST_VERSION) { break }
+          }
+          Get-Process | Where-Object { $_.Name -match 'coffee|setup' } | Format-Table Id, Name, Path | Out-String | Write-Host
+          Get-ChildItem $dir | Format-Table Name, Length | Out-String | Write-Host
+          Assert ((Version-Of $exe) -eq $env:TEST_VERSION) 'the program is the new version'
+          $entry = Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\Coffee CLI'
+          Assert ($entry.DisplayVersion -eq $env:TEST_VERSION) 'Windows lists the new version'
+          Assert $running 'the new version opened by itself'
+          Assert $app.HasExited 'the old window closed'
+          Assert (-not $helper.HasExited) "the outside tool's helper was left running"
+          Assert (-not (Get-Process | Where-Object { $_.Name -like '*-setup' })) 'no installer window was left open'
+          Assert (@(Get-ChildItem "$dir\*.old-*").Count -eq 1) 'the file in use stepped aside'
+          Start-Sleep 5
+          Assert (-not $running.HasExited) 'the new version stays open'
+
+          $helper.Kill(); $running | Stop-Process -Force; Start-Sleep 2
+          $done = Start-Process $new -ArgumentList '/S /R' -Wait -PassThru
+          Assert ($done.ExitCode -eq 0) 'the next update succeeds'
+          Assert (@(Get-ChildItem "$dir\*.old-*").Count -eq 0) 'and removes the old files'
+          Get-Process coffee-cli -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 2
+
+      - name: A failed update puts the old version back
+        run: |
+          . "$env:RUNNER_TEMP\helpers.ps1"
+          # A small disk too full for the new program
+          @"
+          create vdisk file="$env:RUNNER_TEMP\small.vhdx" maximum=400 type=expandable
+          attach vdisk
+          create partition primary
+          format fs=ntfs quick
+          assign letter=V
+          "@ | Set-Content -Encoding ascii "$env:RUNNER_TEMP\disk.txt"
+          diskpart /s "$env:RUNNER_TEMP\disk.txt"
+          if ($LASTEXITCODE) { throw 'could not create the small disk' }
+          $dir = 'V:\Coffee CLI'; $exe = "$dir\coffee-cli.exe"
+          Install-Old $dir
+          $before = (Get-FileHash $exe).Hash
+          fsutil file createnew V:\fill ((Get-PSDrive V).Free - 4MB)
+          if ($LASTEXITCODE) { throw 'could not fill the small disk' }
+          $done = Start-Process $new -ArgumentList '/S /R' -Wait -PassThru
+          Get-ChildItem $dir | Format-Table Name, Length | Out-String | Write-Host
+          Assert ($done.ExitCode -ne 0) "the installer reports the failure (exit $($done.ExitCode))"
+          Assert ((Test-Path $exe) -and (Get-FileHash $exe).Hash -eq $before) 'the old program is back'
+          Assert (@(Get-ChildItem "$dir\*.old-*").Count -eq 0) 'nothing is left aside'
