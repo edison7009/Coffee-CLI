@@ -158,6 +158,7 @@ jobs:
           Assert ($done.ExitCode -eq 0) 'the next update succeeds'
           Assert (@(Get-ChildItem "$dir\*.old-*").Count -eq 0) 'and removes the old files'
           Get-Process coffee-cli -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 2
+          Add-Content "$env:RUNNER_TEMP\finished" 'update'
 
       - name: A failed update puts the old version back
         if: ${{ !cancelled() }}
@@ -184,33 +185,48 @@ jobs:
           Assert ($done.ExitCode -ne 0) "the installer reports the failure (exit $($done.ExitCode))"
           Assert ((Test-Path $exe) -and (Get-FileHash $exe).Hash -eq $before) 'the old program is back'
           Assert (@(Get-ChildItem "$dir\*.old-*").Count -eq 0) 'nothing is left aside'
+          Add-Content "$env:RUNNER_TEMP\finished" 'full disk'
 
       - name: A blocked new program puts the old version back
         if: ${{ !cancelled() }}
         run: |
           . "$env:RUNNER_TEMP\helpers.ps1"
           Get-Process coffee-cli -ErrorAction SilentlyContinue | Stop-Process -Force
-          # Like a virus scanner: takes the program's name the moment the old one is moved aside, and lets nobody write it.
+          # Like a virus scanner refusing the new program: the moment the old one is moved aside, a file nobody may write
+          # takes its name. It is not held open, as the installer closes whatever program holds it, this script included.
           Add-Type -TypeDefinition @'
           using System; using System.IO; using System.Threading.Tasks;
           public static class Blocker {
-            public static Task<FileStream> Take(string path) => Task.Run(() => {
+            public static Task Place(string blocked, string path) => Task.Run(() => {
               var end = DateTime.UtcNow.AddMinutes(2);
               while (File.Exists(path)) if (DateTime.UtcNow > end) throw new TimeoutException("the old program was never moved aside");
-              return new FileStream(path, FileMode.CreateNew, FileAccess.Read | FileAccess.Write, FileShare.Read | FileShare.Delete);
+              File.Move(blocked, path);
             });
           }
           '@
           $dir = 'C:\Coffee Blocked\Coffee CLI'; $exe = "$dir\coffee-cli.exe"
           Install-Old $dir
           $before = (Get-FileHash $exe).Hash
-          $blocker = [Blocker]::Take($exe)
+          Set-Content "$dir\blocked" 'blocked'
+          icacls "$dir\blocked" /deny '*S-1-1-0:(WD,AD)'
+          if ($LASTEXITCODE) { throw 'could not forbid writing the file' }
+          $writable = try { [IO.File]::Open("$dir\blocked", 'Create', 'Write').Dispose(); $true } catch { $false }
+          Assert (-not $writable) 'the blocking file cannot be written'
+          $blocker = [Blocker]::Place("$dir\blocked", $exe)
           $done = Update-Silently
-          # Throws if the installer opened the file first, so a pass always means it was blocked.
-          $held = $blocker.GetAwaiter().GetResult()
+          # Throws if the installer created the file first, so a pass always means it was blocked.
+          $blocker.GetAwaiter().GetResult()
           Write-Host 'ok the new program was blocked'
-          $held.Dispose()
           Get-ChildItem $dir | Format-Table Name, Length | Out-String | Write-Host
           Assert ($done.ExitCode -ne 0) "the installer reports the failure (exit $($done.ExitCode))"
           Assert ((Test-Path $exe) -and (Get-FileHash $exe).Hash -eq $before) 'the old program is back'
           Assert (@(Get-ChildItem "$dir\*.old-*").Count -eq 0) 'nothing is left aside'
+          Add-Content "$env:RUNNER_TEMP\finished" 'blocked'
+
+      - name: Every test ran to its end
+        if: ${{ !cancelled() }}
+        run: |
+          # A script closed by the installer exits with 0, which would pass for success.
+          $finished = @(Get-Content "$env:RUNNER_TEMP\finished" -ErrorAction SilentlyContinue)
+          Write-Host "finished: $($finished -join ', ')"
+          if ($finished.Count -ne 3) { throw 'a test stopped before its end' }
