@@ -184,3 +184,33 @@ jobs:
           Assert ($done.ExitCode -ne 0) "the installer reports the failure (exit $($done.ExitCode))"
           Assert ((Test-Path $exe) -and (Get-FileHash $exe).Hash -eq $before) 'the old program is back'
           Assert (@(Get-ChildItem "$dir\*.old-*").Count -eq 0) 'nothing is left aside'
+
+      - name: A blocked new program puts the old version back
+        if: ${{ !cancelled() }}
+        run: |
+          . "$env:RUNNER_TEMP\helpers.ps1"
+          Get-Process coffee-cli -ErrorAction SilentlyContinue | Stop-Process -Force
+          # Like a virus scanner: takes the program's name the moment the old one is moved aside, and lets nobody write it.
+          Add-Type -TypeDefinition @'
+          using System; using System.IO; using System.Threading.Tasks;
+          public static class Blocker {
+            public static Task<FileStream> Take(string path) => Task.Run(() => {
+              var end = DateTime.UtcNow.AddMinutes(2);
+              while (File.Exists(path)) if (DateTime.UtcNow > end) throw new TimeoutException("the old program was never moved aside");
+              return new FileStream(path, FileMode.CreateNew, FileAccess.Read | FileAccess.Write, FileShare.Read | FileShare.Delete);
+            });
+          }
+          '@
+          $dir = 'C:\Coffee Blocked\Coffee CLI'; $exe = "$dir\coffee-cli.exe"
+          Install-Old $dir
+          $before = (Get-FileHash $exe).Hash
+          $blocker = [Blocker]::Take($exe)
+          $done = Update-Silently
+          # Throws if the installer opened the file first, so a pass always means it was blocked.
+          $held = $blocker.GetAwaiter().GetResult()
+          Write-Host 'ok the new program was blocked'
+          $held.Dispose()
+          Get-ChildItem $dir | Format-Table Name, Length | Out-String | Write-Host
+          Assert ($done.ExitCode -ne 0) "the installer reports the failure (exit $($done.ExitCode))"
+          Assert ((Test-Path $exe) -and (Get-FileHash $exe).Hash -eq $before) 'the old program is back'
+          Assert (@(Get-ChildItem "$dir\*.old-*").Count -eq 0) 'nothing is left aside'
