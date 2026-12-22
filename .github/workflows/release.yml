@@ -163,6 +163,14 @@ jobs:
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
+      # macos-15 defaults to Xcode 16.4 (macOS 15 SDK). Keep the macOS 26 SDK the
+      # Apple Silicon package has shipped with, so native controls look the same.
+      - name: Select Xcode 26 (Apple Silicon)
+        if: matrix.platform == 'macos-15'
+        run: |
+          sudo xcode-select -s /Applications/Xcode_26.3.app
+          xcrun --show-sdk-version | grep '^26\.'
+
       - name: Install system dependencies (Linux)
         if: startsWith(matrix.platform, 'ubuntu-')
         run: |
