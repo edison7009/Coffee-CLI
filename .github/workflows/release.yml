@@ -119,7 +119,7 @@ jobs:
           - platform: windows-latest
             args: ''
             label: Windows x64
-          - platform: macos-latest
+          - platform: macos-15
             args: '--target aarch64-apple-darwin'
             target: aarch64-apple-darwin
             label: macOS Apple Silicon
