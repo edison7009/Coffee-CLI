@@ -277,6 +277,24 @@
     "context": 1000000
    }
   },
+  "claude-opus-5-6": {
+   "input": 4,
+   "output": 20,
+   "cache_read": 0.2,
+   "cache_write": 5,
+   "meta": {
+    "provider": "anthropic",
+    "name": "Claude Opus 5.6",
+    "input": [
+     "text",
+     "image",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1000000
+   }
+  },
   "claude-sonnet-4-6": {
    "input": 3,
    "output": 15,
@@ -321,6 +339,24 @@
    "meta": {
     "provider": "anthropic",
     "name": "Claude Sonnet 5.5",
+    "input": [
+     "text",
+     "image",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1000000
+   }
+  },
+  "claude-sonnet-5-6": {
+   "input": 2,
+   "output": 10,
+   "cache_read": 0.1,
+   "cache_write": 2.5,
+   "meta": {
+    "provider": "anthropic",
+    "name": "Claude Sonnet 5.6",
     "input": [
      "text",
      "image",
@@ -1029,9 +1065,9 @@
    }
   },
   "gemini-2.5-pro": {
-   "input": 0.75,
-   "output": 3.75,
-   "cache_read": 0.075,
+   "input": 1.5,
+   "output": 7.5,
+   "cache_read": 0.15,
    "meta": {
     "provider": "google",
     "name": "Gemini 2.5 Pro",
@@ -1140,7 +1176,6 @@
      "pdf"
     ],
     "reasoning": true,
-    "tools": true,
     "context": 65536
    }
   },
@@ -1170,7 +1205,6 @@
     "input": [
      "text"
     ],
-    "reasoning": true,
     "context": 8192
    }
   },
@@ -1279,9 +1313,9 @@
    }
   },
   "gemini-3.6-flash": {
-   "input": 0.75,
-   "output": 3.75,
-   "cache_read": 0.075,
+   "input": 1.5,
+   "output": 7.5,
+   "cache_read": 0.15,
    "meta": {
     "provider": "google",
     "name": "Gemini 3.6 Flash",
@@ -1298,9 +1332,9 @@
    }
   },
   "gemini-3.7-flash": {
-   "input": 0.75,
-   "output": 3.75,
-   "cache_read": 0.075,
+   "input": 1.5,
+   "output": 7.5,
+   "cache_read": 0.15,
    "meta": {
     "provider": "google",
     "name": "Gemini 3.7 Flash",
@@ -1317,9 +1351,9 @@
    }
   },
   "gemini-3.8-flash": {
-   "input": 0.75,
-   "output": 3.75,
-   "cache_read": 0.075,
+   "input": 1.5,
+   "output": 7.5,
+   "cache_read": 0.15,
    "meta": {
     "provider": "google",
     "name": "Gemini 3.8 Flash",
@@ -1440,9 +1474,9 @@
    }
   },
   "gemini-flash-latest": {
-   "input": 0.75,
-   "output": 3.75,
-   "cache_read": 0.075,
+   "input": 1.5,
+   "output": 7.5,
+   "cache_read": 0.15,
    "meta": {
     "provider": "google",
     "name": "Gemini Flash Latest",
@@ -1653,7 +1687,7 @@
     "reasoning": true,
     "tools": true,
     "open": true,
-    "context": 64000
+    "context": 65536
    }
   },
   "glm-4.6": {
