@@ -42,6 +42,7 @@ jobs:
       - uses: swatinem/rust-cache@v2
         with:
           key: verify-windows-update
+          cache-on-failure: true
       - name: Install Tauri CLI
         run: cargo install tauri-cli --version "2.12.2" --locked
       - name: Build the installer as a newer version
@@ -114,12 +115,17 @@ jobs:
           New-Item -ItemType Directory -Force "$HOME\.coffee-cli" | Out-Null
           @{ version = $env:TEST_VERSION; path = $new; size = (Get-Item $new).Length; sha256 = (Get-FileHash $new).Hash } |
             ConvertTo-Json | Set-Content -Encoding utf8NoBOM "$HOME\.coffee-cli\self-update.json"
-          $env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = '--remote-debugging-port=9222'
+          # The runner is an administrator, for whom WebView2 ignores its environment variables but not this policy.
+          $policy = 'HKLM:\Software\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments'
+          New-Item -Path $policy -Force | Out-Null
+          New-ItemProperty -Path $policy -Name 'coffee-cli.exe' -Value '--remote-debugging-port=9222' | Out-Null
           $app = Start-Process $exe -PassThru
-          $env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = ''
           $env:UI_PACKAGE = "$PWD\pro\ui\package.json"
           node "$env:RUNNER_TEMP\press-install.mjs"
-          if ($LASTEXITCODE) { throw 'could not start the update from the app' }
+          if ($LASTEXITCODE) {
+            Get-CimInstance Win32_Process | Where-Object { $_.Name -match 'coffee|webview' } | Format-List ProcessId, Name, CommandLine | Out-String | Write-Host
+            throw 'could not start the update from the app'
+          }
 
           $running = $null
           foreach ($i in 1..60) {
@@ -147,8 +153,10 @@ jobs:
           Get-Process coffee-cli -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 2
 
       - name: A failed update puts the old version back
+        if: ${{ !cancelled() }}
         run: |
           . "$env:RUNNER_TEMP\helpers.ps1"
+          Get-Process coffee-cli -ErrorAction SilentlyContinue | Stop-Process -Force
           # A small disk too full for the new program
           @"
           create vdisk file="$env:RUNNER_TEMP\small.vhdx" maximum=400 type=expandable
