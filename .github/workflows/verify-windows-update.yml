@@ -64,6 +64,13 @@ jobs:
             $done = Start-Process $old -ArgumentList "/S /D=$dir" -Wait -PassThru
             if ($done.ExitCode) { throw "installing the published version exited with $($done.ExitCode)" }
           }
+          # Start-Process -Wait would also wait for the app that the installer opens.
+          function Update-Silently {
+            $done = Start-Process $new -ArgumentList '/S /R' -PassThru
+            $null = $done.Handle # keeps the exit code readable
+            if (-not $done.WaitForExit(120000)) { throw 'the installer did not finish in 2 minutes' }
+            $done
+          }
           # What an outside tool runs: the same program as an MCP server, waiting on its stdin.
           function Start-Helper($exe) {
             $info = [Diagnostics.ProcessStartInfo]::new($exe, '__team_mcp 1 test')
@@ -147,7 +154,7 @@ jobs:
           Assert (-not $running.HasExited) 'the new version stays open'
 
           $helper.Kill(); $running | Stop-Process -Force; Start-Sleep 2
-          $done = Start-Process $new -ArgumentList '/S /R' -Wait -PassThru
+          $done = Update-Silently
           Assert ($done.ExitCode -eq 0) 'the next update succeeds'
           Assert (@(Get-ChildItem "$dir\*.old-*").Count -eq 0) 'and removes the old files'
           Get-Process coffee-cli -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 2
@@ -172,7 +179,7 @@ jobs:
           $before = (Get-FileHash $exe).Hash
           fsutil file createnew V:\fill ((Get-PSDrive V).Free - 4MB)
           if ($LASTEXITCODE) { throw 'could not fill the small disk' }
-          $done = Start-Process $new -ArgumentList '/S /R' -Wait -PassThru
+          $done = Update-Silently
           Get-ChildItem $dir | Format-Table Name, Length | Out-String | Write-Host
           Assert ($done.ExitCode -ne 0) "the installer reports the failure (exit $($done.ExitCode))"
           Assert ((Test-Path $exe) -and (Get-FileHash $exe).Hash -eq $before) 'the old program is back'
