@@ -1264,7 +1264,7 @@
   },
   "gemini-3.5-flash": {
    "input": 1.5,
-   "output": 9,
+   "output": 7.5,
    "cache_read": 0.15,
    "meta": {
     "provider": "google",
@@ -1890,6 +1890,7 @@
     ],
     "reasoning": true,
     "tools": true,
+    "open": true,
     "context": 1048576
    }
   },
@@ -2076,6 +2077,7 @@
     ],
     "reasoning": true,
     "tools": true,
+    "open": true,
     "context": 1000000
    }
   },
@@ -3295,7 +3297,8 @@
     "name": "Kimi K3",
     "input": [
      "text",
-     "image"
+     "image",
+     "video"
     ],
     "reasoning": true,
     "tools": true,
@@ -3692,17 +3695,9 @@
    }
   },
   "minimax/minimax-m3": {
-   "input": 0.314607,
-   "output": 1.258428,
-   "cache_read": 0.062921,
-   "tiers": [
-    {
-     "size": 512000,
-     "input": 0.629214,
-     "output": 2.516857,
-     "cache_read": 0.125843
-    }
-   ],
+   "input": 0.62574,
+   "output": 2.502961,
+   "cache_read": 0.125148,
    "meta": {
     "provider": "minimax",
     "name": "MiniMax-M3",
@@ -5159,6 +5154,7 @@
     ],
     "reasoning": true,
     "tools": true,
+    "open": true,
     "context": 1048576
    }
   },
@@ -5246,6 +5242,7 @@
     ],
     "reasoning": true,
     "tools": true,
+    "open": true,
     "context": 1048576
    }
   }
