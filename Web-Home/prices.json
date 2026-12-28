@@ -3468,6 +3468,25 @@
     "context": 1048576
    }
   },
+  "mindlab/macaron-v1.1-venti-max": {
+   "input": 4,
+   "output": 20,
+   "cache_read": 0.2,
+   "cache_write": 4,
+   "meta": {
+    "provider": "alibaba",
+    "name": "Macaron V1.1 Venti Max",
+    "input": [
+     "text",
+     "image",
+     "video"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 1048576
+   }
+  },
   "mindlab/macaron-v1.1-venti-pro": {
    "input": 2,
    "output": 10,
@@ -3479,6 +3498,25 @@
     "input": [
      "text",
      "image"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "open": true,
+    "context": 1048576
+   }
+  },
+  "mindlab/macaron-v1.1-venti-ultra": {
+   "input": 4,
+   "output": 20,
+   "cache_read": 0.2,
+   "cache_write": 4,
+   "meta": {
+    "provider": "alibaba",
+    "name": "Macaron V1.1 Venti Ultra",
+    "input": [
+     "text",
+     "image",
+     "video"
     ],
     "reasoning": true,
     "tools": true,
