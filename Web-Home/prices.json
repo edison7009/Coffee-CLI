@@ -18,9 +18,9 @@
    }
   },
   "antdigital/ling-3.2-air": {
-   "input": 0.299153,
-   "output": 0.897458,
-   "cache_read": 0.059831,
+   "input": 0.074786,
+   "output": 0.224359,
+   "cache_read": 0.014957,
    "meta": {
     "provider": "alibaba",
     "name": "Ling 3.2 Air",
@@ -3233,6 +3233,25 @@
     "context": 1048576
    }
   },
+  "kimi-k3-2-flash-261221": {
+   "input": 0.29888,
+   "output": 1.19553,
+   "cache_read": 0.00598,
+   "cache_write": 0.29888,
+   "meta": {
+    "provider": "moonshotai",
+    "name": "Kimi K3.2 Flash",
+    "input": [
+     "text",
+     "image",
+     "video",
+     "pdf"
+    ],
+    "reasoning": true,
+    "tools": true,
+    "context": 1048576
+   }
+  },
   "kimi-k3.1-pro": {
    "input": 2,
    "output": 10,
@@ -3280,11 +3299,30 @@
     "name": "Kimi K3.1 Pro Prime",
     "input": [
      "text",
-     "image"
+     "image",
+     "video"
     ],
     "reasoning": true,
     "tools": true,
     "open": true,
+    "context": 1048576
+   }
+  },
+  "kimi-k3.2-flash": {
+   "input": 0.3,
+   "output": 1.2,
+   "cache_read": 0.006,
+   "cache_write": 0.3,
+   "meta": {
+    "provider": "moonshotai",
+    "name": "Kimi K3.2 Flash",
+    "input": [
+     "text",
+     "image",
+     "video"
+    ],
+    "reasoning": true,
+    "tools": true,
     "context": 1048576
    }
   },
