@@ -3142,9 +3142,9 @@
    }
   },
   "kimi-k2.6": {
-   "input": 0.95,
-   "output": 4,
-   "cache_read": 0.16,
+   "input": 0.9711,
+   "output": 4.0337,
+   "cache_read": 0.1643,
    "meta": {
     "provider": "moonshotai",
     "name": "Kimi K2.6",
@@ -3160,9 +3160,9 @@
    }
   },
   "kimi-k2.7-code": {
-   "input": 0.95,
-   "output": 4,
-   "cache_read": 0.19,
+   "input": 0.9711,
+   "output": 4.0337,
+   "cache_read": 0.1942,
    "meta": {
     "provider": "moonshotai",
     "name": "Kimi K2.7 Code",
@@ -3178,9 +3178,9 @@
    }
   },
   "kimi-k2.7-code-highspeed": {
-   "input": 1.9,
-   "output": 8,
-   "cache_read": 0.38,
+   "input": 1.9421,
+   "output": 8.0673,
+   "cache_read": 0.3884,
    "meta": {
     "provider": "moonshotai",
     "name": "Kimi K2.7 Code HighSpeed",
